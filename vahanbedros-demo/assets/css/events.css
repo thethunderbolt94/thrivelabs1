@@ -1,4 +1,4 @@
-/* Events page: a heading, then one card per event (a date block beside the details). */
+/* Events page: a heading, then one entry per event (its date in a doorway, the details beside it). */
 
 #events { padding-top: calc(var(--header-h) + clamp(40px, 8vh, 96px)); }
 #events::before {
@@ -13,41 +13,63 @@
 #events .ev__head { max-width: 44rem; margin-bottom: clamp(36px, 6vw, 72px); }
 #events .ev__title { margin-bottom: clamp(14px, 2vw, 24px); }
 
+/* One event: its date stands in a doorway (the same arch and pool of light as the Temple of Speak door on
+   the homepage), the details sit beside it on the room itself. No box around the pair. */
 #events .ev-card {
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-  border-radius: 22px;
-  background: rgba(8, 22, 36, .5);
-  box-shadow: inset 0 0 0 1px rgba(212, 168, 75, .45), 0 30px 70px -40px rgba(2, 6, 11, .9);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  padding-top: clamp(28px, 4vw, 56px);
+  border-top: 1px solid var(--rule);
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
-#events .ev-card__date {
+#events .ev-door {
+  position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: .2rem;
-  padding: clamp(24px, 3vw, 44px);
-  background: linear-gradient(160deg, rgba(212, 168, 75, .2), rgba(212, 168, 75, .05));
-  border-right: 1px solid rgba(212, 168, 75, .3);
+  gap: .5rem;
+  aspect-ratio: 4 / 5.2;
+  padding-bottom: 12%;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(ellipse 84% 36% at 50% 100%, rgba(224, 178, 84, .4), rgba(212, 168, 75, .12) 52%, transparent 78%),
+    linear-gradient(180deg, #060f1b 0%, #0a1a2c 52%, #123150 100%);
+  box-shadow: inset 0 0 0 1px rgba(183, 161, 122, .4);
+  text-align: center;
 }
-#events .ev-card__month {
-  font-size: .82rem;
+/* the speaker's mark on the doorway floor */
+#events .ev-door::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  width: 46%;
+  height: 7.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--tungsten), var(--stage-gold) 52%, transparent 100%);
+  transform: translateX(-50%);
+}
+#events .ev-door__month {
+  font-size: .78rem;
   font-weight: 500;
-  letter-spacing: .2em;
+  letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--stage-gold);
 }
-#events .ev-card__year {
+#events .ev-door__year {
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 2rem + 4vw, 5.4rem);
+  font-size: clamp(3.2rem, 2rem + 3.4vw, 4.8rem);
   font-weight: 340;
   font-variation-settings: "opsz" 144;
   line-height: .95;
+  letter-spacing: -.02em;
   color: var(--tungsten);
 }
 
-#events .ev-card__body { padding: clamp(24px, 3.4vw, 48px); min-width: 0; }
+#events .ev-card__body { min-width: 0; }
 #events .ev-card__chip { margin: 0 0 1.1rem; }
 #events .ev-card__dot {
   flex: none;
@@ -58,7 +80,7 @@
   box-shadow: 0 0 0 3px rgba(212, 168, 75, .2);
 }
 #events .ev-card__title { margin: 0 0 .9rem; }
-#events .ev-card__text { margin: 0 0 1.6rem; max-width: 40rem; color: var(--fg-soft); }
+#events .ev-card__text { margin: 0 0 1.6rem; max-width: 60ch; color: var(--fg-soft); text-wrap: pretty; }
 
 #events .ev-facts {
   display: grid;
@@ -81,13 +103,12 @@
 #events .ev-card__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.4rem; }
 #events .ev-card__more { margin: 0; }
 
-#events .ev-also { max-width: 44rem; margin-top: clamp(40px, 6vw, 72px); }
-#events .ev-also__text { margin: .8rem 0 0; color: var(--fg-soft); }
+#events .ev-also { margin-top: clamp(48px, 7vw, 96px); padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--rule); }
+#events .ev-also__text { margin: .8rem 0 0; max-width: 60ch; color: var(--fg-soft); text-wrap: pretty; }
 
 @media (max-width: 759.98px) {
-  #events .ev-card { grid-template-columns: minmax(0, 1fr); }
-  #events .ev-card__date { flex-direction: row; align-items: baseline; gap: .7rem; border-right: 0; border-bottom: 1px solid rgba(212, 168, 75, .3); }
-  #events .ev-card__year { font-size: 2.6rem; }
+  #events .ev-card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #events .ev-door { width: min(62%, 13rem); }
   #events .ev-facts { grid-template-columns: minmax(0, 1fr); }
   #events .ev-card__ctas .btn { width: 100%; }
 }

@@ -173,5 +173,4 @@ html.notes-on #voices .vc__card--empty[data-tbc] { outline: 1.5px dashed var(--n
   #voices .vc__list { scroll-behavior: auto; }
 }
 /* Testimonials page: the close, pointing at the next cohort. */
-#next .tn__inner { max-width: calc(52rem + var(--gutter-l) + var(--gutter-r)); }
 #next .tn__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: clamp(20px, 3vw, 32px); }
