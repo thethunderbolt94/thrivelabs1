@@ -1202,7 +1202,10 @@ html:not(.js) #mirror .play .sent__expr .wd {
   line-height: 1.2;
   color: var(--fg);
 }
-#temple .tmp-next strong { font-weight: 600; color: var(--stage-gold); }
+#temple .tmp-cohort { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem); line-height: 1.2; color: var(--fg); }
+#temple .tmp-cohort__link { font-weight: 600; color: var(--stage-gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+#temple .tmp-cohort__link:hover { color: var(--tungsten); }
+#temple .tmp-next { font-family: var(--font-body, inherit); font-size: .95rem; color: var(--fg-soft); }
 
 /* ---------- The door ---------- */
 
@@ -1346,49 +1349,14 @@ html:not(.js) #mirror .play .sent__expr .wd {
 #temple .tmp-door:hover .tmp-door__go svg,
 #temple .tmp-door:focus-visible .tmp-door__go svg { transform: translateX(.35rem); }
 
-/* ---------- What members say: a slow band of cards, then the photo strip ---------- */
+/* ---------- Link to the Testimonials page, then the photo strip ---------- */
 
-/* not Vahan's words, so roman, never italic */
-#temple .tmp-voices {
-  --marquee-gap: clamp(14px, 1.6vw, 22px);
+#temple .tmp-said {
   position: relative;
   z-index: 1;
-  margin: clamp(3.5rem, 7vw, 6rem) 0 0;
-}
-#temple .tmp-voices .marquee__group { align-items: stretch; }
-#temple .tmp-voice {
-  display: flex;
-  flex-direction: column;
-  width: clamp(17.5rem, 29vw, 26rem);
-  padding: clamp(1.3rem, 2vw, 1.8rem) clamp(1.3rem, 2vw, 1.9rem);
-  border: 1px solid var(--rule-strong);
-  border-radius: 3px;
-  background: rgba(8, 22, 36, .38);
-  white-space: normal;
-}
-#temple .tmp-voice__q { margin: 0 0 1.4rem; }
-#temple .tmp-voice__q p {
-  margin: 0;
-  font-family: var(--font-display);
-  font-variation-settings: "opsz" 36;
-  font-size: clamp(1.06rem, .96rem + .4vw, 1.3rem);
-  line-height: 1.42;
-  color: var(--linen);
-}
-#temple .tmp-voice__q p::before { content: "\201C"; }
-#temple .tmp-voice__q p::after { content: "\201D"; }
-#temple .tmp-voice__by {
-  margin: auto 0 0;
-  font-size: .8rem;
-  color: var(--fg-soft);
-}
-#temple .tmp-voice__name {
-  display: block;
-  margin-bottom: .2rem;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--stage-gold);
+  max-width: calc(72rem + var(--gutter-l) + var(--gutter-r));
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  padding-inline: var(--gutter-l) var(--gutter-r);
 }
 
 #temple .tmp-strip {

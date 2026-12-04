@@ -18,7 +18,7 @@
  *                                          sized by CSS (position:absolute; inset:0; width:100%; height:100%).
  *   VB.clamp(v, a, b), VB.smooth(a, b, v), VB.refresh()          small helpers
  *   VB.notes.on() / .off() / .count                              the Open questions layer
- *   VB.menu.open() / .close() / .isOpen                          the full-screen menu overlay (below 1024px)
+ *   VB.menu.open() / .close() / .isOpen                          the full-screen menu overlay (below 1120px)
  *
  * Rolling banners: [data-marquee] > .marquee__track > .marquee__group (see initMarquee for the data- options).
  *
@@ -36,7 +36,7 @@
  *   [data-slowdown] toggles html.slow + aria-pressed, remembered in localStorage, GSAP timeScale 0.55.
  *   [data-menu-open] opens #site-menu (the overlay behind the header's Menu button): html.menu-open locks page scroll,
  *                   aria-expanded follows, focus moves in and is trapped (everything else is made inert), Escape / the
- *                   [data-menu-close] button / any link inside close it and give focus back. It closes itself at 1024px+.
+ *                   [data-menu-close] button / any link inside close it and give focus back. It closes itself at 1120px+.
  *   .site-header.is-solid after 40px of scroll; .bottom-bar.is-shown after the first scene (or 70vh) has gone by.
  *
  * Failsafes: everything above or inside the viewport is snapped to its finished state 0.9 s, 2.5 s and 6 s after
@@ -614,7 +614,7 @@
     if (marquees.length) marqueeKick();
   }
 
-  // ---------------------------------------------------------------- Menu (full-screen overlay below 1024px)
+  // ---------------------------------------------------------------- Menu (full-screen overlay below 1120px)
   var menuApi = { isOpen: false, open: function () {}, close: function () {} };
   VB.menu = menuApi;
 
@@ -624,7 +624,7 @@
     if (!menu || !openers.length) return;
     var closers = all('[data-menu-close]', menu);
     var wide = null;
-    try { wide = win.matchMedia('(min-width: 1024px)'); } catch (e) { /* ignore */ }
+    try { wide = win.matchMedia('(min-width: 1120px)'); } catch (e) { /* ignore */ }
     var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     var inerted = [], returnTo = null, settleTimer = 0;
 
@@ -706,12 +706,12 @@
       if (f.length) { try { f[0].focus(); } catch (err) { /* ignore */ } }
     });
 
-    // The overlay only exists below 1024px: if the window grows past it (rotate, resize) there is nothing left to show.
+    // The overlay only exists below 1120px: if the window grows past it (rotate, resize) there is nothing left to show.
     var onWide = function () { if (wide && wide.matches) close(false); };
     if (wide) {
       if (wide.addEventListener) wide.addEventListener('change', onWide);
       else if (wide.addListener) wide.addListener(onWide);
-    } else win.addEventListener('resize', function () { if (win.innerWidth >= 1024) close(false); });
+    } else win.addEventListener('resize', function () { if (win.innerWidth >= 1120) close(false); });
     win.addEventListener('pageshow', function () { if (isOpen()) close(false); });   // back/forward cache
   }
 

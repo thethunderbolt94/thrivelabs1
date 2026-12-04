@@ -615,8 +615,8 @@ html.js .bottom-bar:not(.is-shown) {
   transition: transform var(--t-med) var(--ease), visibility 0s linear var(--t-med);
 }
 
-/* Header at 1023px and below: the nav collapses into the Menu button (35-nav.css). Slow down moves into the menu. */
-@media (max-width: 1023.98px) {
+/* Header at 1119px and below: the nav collapses into the Menu button (35-nav.css). Slow down moves into the menu. */
+@media (max-width: 1119.98px) {
   .site-header { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
   .site-actions .slow-toggle { display: none; }
 }
@@ -749,12 +749,12 @@ html.js .bottom-bar:not(.is-shown) {
 /* Navigation: the desktop links, the Menu button and the full-screen menu overlay.
 
    Header markup lives in header.html; core.js drives the overlay (VB.menu):
-     <button data-menu-open aria-expanded aria-controls="site-menu">   opens it (below 1024px only)
+     <button data-menu-open aria-expanded aria-controls="site-menu">   opens it (below 1120px only)
      <div id="site-menu" class="menu" role="dialog" aria-modal="true">  .is-open while open, .is-settled 1.6 s later
-   core.js also puts html.menu-open on the page while it is open (page scroll locked). From 1024px up the overlay is
+   core.js also puts html.menu-open on the page while it is open (page scroll locked). From 1120px up the overlay is
    display:none and the nav sits in the header. Without JS there is no Menu button, and the footer lists every page. */
 
-/* ---------- Desktop nav (1024px and up) ---------- */
+/* ---------- Desktop nav (1120px and up: six links need the room) ---------- */
 
 .site-nav {
   justify-self: center;
@@ -840,7 +840,7 @@ html.js .bottom-bar:not(.is-shown) {
 .menu.is-open .menu-toggle__icon::before { top: 4.25px; transform: rotate(45deg); }
 .menu.is-open .menu-toggle__icon::after { top: 4.25px; transform: rotate(-45deg); }
 
-@media (max-width: 1023.98px) {
+@media (max-width: 1119.98px) {
   .site-nav { display: none; }
   .menu-toggle { display: inline-flex; }
 }
@@ -878,7 +878,7 @@ html.menu-open { overflow: hidden; scrollbar-gutter: stable; }
   pointer-events: auto;
   transition: opacity var(--t-med) var(--ease), visibility 0s;
 }
-@media (min-width: 1024px) { .menu { display: none; } }
+@media (min-width: 1120px) { .menu { display: none; } }
 html:not(.js) .menu { display: none; }
 
 /* the same strip as the header, so the wordmark stays put and Menu turns into Close */

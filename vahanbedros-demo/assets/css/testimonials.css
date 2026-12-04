@@ -1,0 +1,177 @@
+/* Room 6: Voices from the room.
+   A ring of ten chairs beside three testimonials and one empty seat. As each voice comes into view its
+   chair lights gold and stays lit; the empty seat is a dashed gold outline. Desktop: the ring sticks while
+   the voices scroll. Phones: the voices become a scroll-snap row under a smaller ring.
+   The markup is the finished state (voice chairs lit); 06-voices.js makes the lighting progressive. */
+
+#voices { background: var(--temple-navy); padding-top: calc(var(--header-h) + clamp(40px, 8vh, 96px)); }
+#voices::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(46% 40% at 22% 62%, rgba(212, 168, 75, .1), transparent 72%);
+  pointer-events: none;
+}
+
+#voices .vc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.6fr) minmax(0, 7fr);
+  column-gap: clamp(40px, 7vw, 112px);
+}
+#voices .vc__side { min-width: 0; }
+#voices .vc__sticky { position: sticky; top: calc(var(--header-h) + clamp(20px, 7vh, 80px)); }
+
+#voices .vc__title {
+  font-size: clamp(2.3rem, .9rem + 3.8vw, 4.4rem);
+  line-height: 1;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+#voices .vc__lede { margin: 0 0 clamp(20px, 3vw, 36px); max-width: 26rem; }
+#voices .vc__ring { width: min(100%, 25rem); }
+#voices .vc__ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+#voices .vc__swipe { display: none; }
+
+/* ---------- Ring ---------- */
+
+#voices .vc__track { fill: none; stroke: var(--brass); stroke-opacity: .24; stroke-width: 1.2; stroke-dasharray: 1 8; stroke-linecap: round; }
+#voices .vc__mark { fill: none; stroke: var(--stage-gold); stroke-opacity: .6; stroke-width: 1.4; }
+
+#voices .vc__chair { opacity: .74; transition: opacity var(--t-med) var(--ease); }
+#voices .vc__seat { fill: var(--temple-navy); stroke: rgba(183, 161, 122, .6); stroke-width: 2.2; transition: fill var(--t-med) var(--ease), stroke var(--t-med) var(--ease); }
+#voices .vc__back { fill: none; stroke: rgba(183, 161, 122, .5); stroke-width: 7; stroke-linecap: round; transition: stroke var(--t-med) var(--ease); }
+#voices .vc__arm { fill: none; stroke: rgba(183, 161, 122, .45); stroke-width: 4.4; stroke-linecap: round; transition: stroke var(--t-med) var(--ease); }
+#voices .vc__chair.is-lit .vc__arm { stroke: var(--stage-gold); }
+#voices .vc__chair.is-active .vc__arm { stroke: var(--tungsten); }
+#voices .vc__chair.is-empty.is-lit .vc__arm { stroke-dasharray: 2 6; }
+#voices .vc__halo { fill: rgba(212, 168, 75, .22); fill: url(#vc-halo) rgba(212, 168, 75, .22); opacity: 0; transition: opacity var(--t-med) var(--ease); pointer-events: none; }
+
+#voices .vc__chair.is-lit { opacity: 1; }
+#voices .vc__chair.is-lit .vc__seat { fill: #D4A84B; fill: url(#vc-gold) #D4A84B; stroke: var(--tungsten); }
+#voices .vc__chair.is-lit .vc__back { stroke: var(--stage-gold); }
+#voices .vc__chair.is-lit .vc__halo { opacity: .55; }
+#voices .vc__chair.is-active .vc__halo { opacity: 1; }
+#voices .vc__chair.is-active .vc__back { stroke: var(--tungsten); }
+
+/* the empty seat: an outline waiting for a voice */
+#voices .vc__chair.is-empty.is-lit .vc__seat { fill: rgba(212, 168, 75, .06); stroke: var(--stage-gold); stroke-dasharray: 5 4; }
+#voices .vc__chair.is-empty.is-lit .vc__back { stroke: var(--stage-gold); stroke-dasharray: 3 7; }
+#voices .vc__chair.is-empty.is-lit .vc__halo { opacity: .22; }
+#voices .vc__chair.is-empty.is-active .vc__halo { opacity: .6; }
+
+/* ---------- Voices ---------- */
+
+#voices .vc__list { min-width: 0; display: grid; gap: clamp(20px, 2.6vw, 32px); }
+
+#voices .vc__card {
+  position: relative;
+  padding: clamp(28px, 3.2vw, 44px) clamp(22px, 3.4vw, 48px) clamp(24px, 2.8vw, 36px);
+  border-radius: 22px;
+  background: rgba(8, 22, 36, .38);
+  box-shadow: inset 0 0 0 1px rgba(183, 161, 122, .2);
+  transition: box-shadow var(--t-slow) var(--ease), background-color var(--t-slow) var(--ease);
+}
+#voices .vc__card::before {
+  content: "\201C" / "";
+  position: absolute;
+  left: clamp(22px, 3.4vw, 48px);
+  top: clamp(14px, 1.8vw, 22px);
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 340;
+  font-variation-settings: "opsz" 144;
+  line-height: 1;
+  color: var(--stage-gold);
+  opacity: .75;
+}
+#voices .vc__card.is-active {
+  background: rgba(8, 22, 36, .62);
+  box-shadow: inset 0 0 0 1px rgba(212, 168, 75, .55), 0 24px 60px -30px rgba(2, 6, 11, .8);
+}
+
+#voices .vc__quote { padding-top: 2.8rem; }
+#voices .vc__quote p {
+  margin: 0 0 1em;
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, .98rem + .3vw, 1.24rem);
+  font-weight: 340;
+  font-variation-settings: "opsz" 30;
+  line-height: 1.62;
+  letter-spacing: .002em;
+  color: rgba(245, 233, 200, .9);
+  text-wrap: pretty;
+}
+#voices .vc__quote p:last-child { margin-bottom: 0; }
+#voices .vc__quote em { font-style: normal; font-weight: 440; color: var(--tungsten); }
+
+#voices .vc__by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: clamp(20px, 2.4vw, 28px);
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+#voices .vc__name { font-size: .98rem; font-weight: 600; letter-spacing: .02em; color: var(--linen); }
+#voices .vc__when { font-size: .8rem; letter-spacing: .08em; color: var(--accent-text); }
+
+/* the empty seat */
+#voices .vc__card--empty {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  background: transparent;
+  box-shadow: none;
+  outline: 1.5px dashed rgba(212, 168, 75, .5);
+  outline-offset: -1px;
+}
+#voices .vc__card--empty::before { display: none; }
+#voices .vc__card--empty.is-active { background: rgba(212, 168, 75, .06); box-shadow: none; }
+#voices .vc__empty {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem);
+  font-weight: 340;
+  font-variation-settings: "opsz" 96;
+  line-height: 1.1;
+  color: var(--tungsten);
+}
+html.notes-on #voices .vc__card--empty[data-tbc] { outline: 1.5px dashed var(--note); outline-offset: 4px; }
+
+/* ---------- Phones: scroll-snap row under a smaller ring ---------- */
+
+@media (max-width: 759.98px) {
+  #voices .vc__grid { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  #voices .vc__sticky { position: static; }
+  #voices .vc__title { font-size: clamp(2.3rem, 11vw, 3rem); margin-bottom: 14px; }
+  #voices .vc__ring { width: min(66%, 14rem); margin-top: 6px; }
+  #voices .vc__swipe { display: block; margin: 16px 0 0; letter-spacing: .04em; }
+
+  #voices .vc__list {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-inline: calc(var(--gutter-l) * -1) calc(var(--gutter-r) * -1);
+    padding: 12px var(--gutter-r) 20px var(--gutter-l);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter-l);
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #voices .vc__list::-webkit-scrollbar { display: none; }
+  #voices .vc__card { flex: 0 0 min(86vw, 24rem); scroll-snap-align: start; padding: 26px 20px 22px; }
+  #voices .vc__card::before { left: 20px; top: 12px; font-size: 6rem; }
+  #voices .vc__quote { padding-top: 2.5rem; }
+  #voices .vc__card--empty { flex-basis: min(64vw, 15rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #voices .vc__list { scroll-behavior: auto; }
+}
+/* Testimonials page: the close, pointing at the next cohort. */
+#next .tn__inner { max-width: calc(52rem + var(--gutter-l) + var(--gutter-r)); }
+#next .tn__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: clamp(20px, 3vw, 32px); }
