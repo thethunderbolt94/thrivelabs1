@@ -930,7 +930,7 @@
       margin: 0 8px
     }
 
-    /* ─── WORK — proof-of-craft showcase (Pocket Director AI) ─── */
+    /* ─── WORK — proof-of-craft showcase (Pocket Chief) ─── */
     .work-section {
       padding: 120px 48px;
       background: var(--bg);
@@ -1027,8 +1027,10 @@
       gap: 10px;
     }
 
-    /* Visual mock — replace .work-card-visual contents with an <img src="assets/pocketdirector-product.png">
-       once a real screenshot is available. The mock below is CSS-only so the page ships without dependencies. */
+    /* Product visual: browser frame around a real screenshot, linked to the live site. */
+    .work-card-visual.work-card-shot { display: block; aspect-ratio: auto; text-decoration: none; transition: border-color .25s ease, transform .25s ease; }
+    .work-card-visual.work-card-shot img { display: block; width: 100%; height: auto; }
+    .work-card-shot:hover, .work-card-shot:focus-visible { border-color: rgba(255, 176, 32, 0.55); transform: translateY(-3px); }
     .work-card-visual {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -2939,7 +2941,7 @@
     </div>
   </section>
 
-  <!-- WORK — proof-of-craft (Pocket Director AI) -->
+  <!-- WORK — proof-of-craft (Pocket Chief) -->
   <section class="work-section reveal" id="work">
     <div class="section-header reveal">
       <span class="sect-label">Built By Thrive Labs</span>
@@ -2952,7 +2954,7 @@
         <span class="work-badge">Live in production</span>
         <h3>Pocket Chief</h3>
         <p class="work-card-tagline">One voice note in. A LinkedIn post in your own voice out, published only when you approve.</p>
-        <p class="work-card-body">A done for you LinkedIn growth system for fractional executives and independent consultants, with a human strategist checking every draft. Built end-to-end by Thrive Labs.</p>
+        <p class="work-card-body">A done-for-you LinkedIn growth system for fractional executives and independent consultants, with a human strategist checking every draft. Built end-to-end by Thrive Labs.</p>
         <a href="https://pocketchief.app" target="_blank" rel="noopener" class="btn-ghost magnetic-btn work-card-cta">
           <span>Visit pocketchief.app</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2961,52 +2963,14 @@
         </a>
       </div>
 
-      <!-- Visual: CSS-only mock. Replace this whole div with
-           <img src="assets/pocketdirector-product.png" alt="Pocket Director AI product preview"
-                class="work-card-visual" style="aspect-ratio: 4 / 3; object-fit: cover;">
-           once a real screenshot is available. -->
-      <div class="work-card-visual" aria-hidden="true">
+      <a class="work-card-visual work-card-shot" href="https://pocketchief.app" target="_blank" rel="noopener" aria-label="Open pocketchief.app in a new tab">
         <div class="work-mock-chrome">
           <span></span><span></span><span></span>
           <div class="work-mock-url">pocketchief.app</div>
         </div>
-        <div class="work-mock-stage">
-          <div class="work-mock-wordmark">POCKET CHIEF</div>
-          <div class="work-mock-flow">
-            <div class="work-mock-tile"></div>
-            <div class="work-mock-divider"></div>
-            <div class="work-mock-tile is-grid"></div>
-          </div>
-          <div class="work-mock-caption">Voice note in. Post out.</div>
-        </div>
-      </div>
+        <img src="assets/pocketchief-site.jpg" alt="Pocket Chief home page with the headline One voice note. Publish thought leadership." width="1100" height="688" loading="lazy">
+      </a>
     </article>
-  </section>
-
-  <!-- STATS -->
-  <section class="stats-section" id="stats">
-    <div class="stats-grid">
-      <div class="stat-card reveal">
-        <div class="odometer" data-value="73" data-suffix="%"></div>
-        <div class="stat-label">Reduction in Manual Work</div>
-        <div class="stat-sub">avg across active deployments</div>
-      </div>
-      <div class="stat-card reveal">
-        <div class="odometer" data-value="10" data-suffix="x"></div>
-        <div class="stat-label">Faster Time to Market</div>
-        <div class="stat-sub">vs. traditional dev cycles</div>
-      </div>
-      <div class="stat-card reveal">
-        <div class="odometer" data-value="4800" data-suffix="+"></div>
-        <div class="stat-label">Hours Automated</div>
-        <div class="stat-sub">across all client systems</div>
-      </div>
-      <div class="stat-card reveal">
-        <div class="odometer" data-value="3" data-suffix="x"></div>
-        <div class="stat-label">Revenue Per Headcount</div>
-        <div class="stat-sub">avg lift after 90 days</div>
-      </div>
-    </div>
   </section>
 
   <!-- HOW IT WORKS -->

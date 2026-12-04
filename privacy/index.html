@@ -20,14 +20,6 @@
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       PRIVACY POLICY — drafted 2026-08-05.
-       Human / legal review pending before treating as final.
-       Search "TODO(Suhaas)" for every flagged decision:
-         1. LinkedIn OAuth scopes (confirm once app products are approved)
-         2. Retention windows (30-day defaults — confirm or change)
-         3. Subprocessor list (candidates to confirm are listed in a comment)
-       ══════════════════════════════════════════════════════════════════════ -->
 
   <style>
     @property --angle {
@@ -715,8 +707,7 @@
         <h2><span class="legal-num">01</span> Who We Are</h2>
         <p><strong>Thrive Labs Inc.</strong> is a company based in Vancouver, British Columbia, Canada.
           We build custom AI agents for client operations, sales, and support — and we build our own AI
-          products in-house. <strong>Pocket Director AI</strong> is live today, and a LinkedIn
-          content-creation product is in development.</p>
+          products in-house. <strong>Pocket Chief</strong>, our LinkedIn content product, is live today.</p>
         <p>For anything privacy-related — questions, corrections, deletion requests — email
           <a href="mailto:suhaas@thrivelabs.ca">suhaas@thrivelabs.ca</a>.</p>
       </section>
@@ -732,9 +723,9 @@
           providers see standard request data (IP address, browser type) as part of serving the site.</p>
 
         <h3>Product Users</h3>
-        <p>When you use our products (Pocket Director AI today, future products as they launch), we
-          collect the account details you sign up with (name, email), the content you upload (photos,
-          brand assets, product details), and usage data — which features you use — so we can make the
+        <p>When you use our products (Pocket Chief today, future products as they launch), we
+          collect the account details you sign up with (name, email), the content you provide (such as
+          voice notes, writing samples and drafts), and usage data — which features you use — so we can make the
           product better.</p>
 
         <h3>LinkedIn Integration Users</h3>
@@ -742,13 +733,6 @@
           explicitly authorize on LinkedIn&rsquo;s own consent screen: your basic profile information
           (name, photo, headline), your email address, and permission to publish posts on your behalf.
           We never see your LinkedIn password.</p>
-        <!-- TODO(Suhaas): confirm the exact LinkedIn OAuth scopes here once the app's approved
-             products are finalized. Current wording assumes the standard self-serve stack:
-             openid + profile + email ("Sign In with LinkedIn using OpenID Connect") and
-             w_member_social ("Share on LinkedIn" — publish on the member's behalf).
-             NOTE: reading a member's post history (r_member_social) is CLOSED to new LinkedIn apps —
-             do not claim it. If Community Management API is approved later (organization posting /
-             analytics), extend this sentence and section 05 accordingly. -->
       </section>
 
       <!-- 03 ──────────────────────────────────────────────────────────── -->
@@ -778,14 +762,10 @@
           <li><span class="vendor">GitHub Pages</span> — hosts this website.</li>
           <li><span class="vendor">Web3Forms</span> — delivers Start a Project form submissions to our inbox.</li>
           <li><span class="vendor">n8n</span> — workflow automation moving data between our own systems.</li>
-          <li><span class="vendor">Clerk</span> — account sign-in and subscription billing for Pocket Director AI.</li>
+          <li><span class="vendor">Clerk</span> — account sign-in and subscription billing for our products.</li>
           <li><span class="vendor">Stripe</span> — payment processing.</li>
-          <li><span class="vendor">Mixpanel</span> — product usage analytics for Pocket Director AI.</li>
+          <li><span class="vendor">Mixpanel</span> — product usage analytics for our products.</li>
         </ul>
-        <!-- TODO(Suhaas): keep this list honest as products ship. Candidates NOT listed because
-             unconfirmed as processors of end-user personal data/content: Replicate and Kie.ai
-             (AI media generation backends), RevenueCat. Add any provider that touches user
-             uploads or personal data. -->
         <p>None of these providers are permitted to use your data for their own purposes beyond
           providing their service to us.</p>
       </section>
@@ -811,10 +791,6 @@
               LinkedIn-derived data we hold within 30 days.</li>
           </ul>
         </div>
-        <!-- TODO(Suhaas): "within 30 days" is a default commitment — confirm or change before final.
-             LinkedIn's API Terms of Use §4.4 require deleting API-sourced data and the access token
-             on user request or account closure, so keep whatever number you choose honest and
-             implemented in the product. -->
       </section>
 
       <!-- 06 ──────────────────────────────────────────────────────────── -->
@@ -829,8 +805,6 @@
           <li><strong>LinkedIn-derived data</strong> — covered in section 05: deleted within 30 days of
             disconnection, account closure, or your request.</li>
         </ul>
-        <!-- TODO(Suhaas): both 30-day windows above are defaults I set for consistency — confirm or
-             adjust before final. -->
       </section>
 
       <!-- 07 ──────────────────────────────────────────────────────────── -->
