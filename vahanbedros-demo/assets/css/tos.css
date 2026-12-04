@@ -1423,14 +1423,14 @@ html:not(.js) #circle-of-ten .cot__inner { height: auto; padding-block: var(--ro
 #workshops .ws__lead-frame img {
   max-width: none;
   object-fit: cover;
-  object-position: 50% 28%;            /* the slide, Vahan, and the back rows at the tables */
+  object-position: 50% 30%;            /* the graduates and their certificates */
 }
 #workshops .ws__lead-cap { margin-top: clamp(12px, 1.6vw, 18px); }
 #workshops .ws__lead-cap .chip { max-width: 100%; }
 
 @media (max-width: 759.98px) {
   #workshops .ws__lead-frame { aspect-ratio: 4 / 3.4; }
-  #workshops .ws__lead-frame img { object-position: 50% 28%; }
+  #workshops .ws__lead-frame img { object-position: 50% 30%; }
 }
 /* Room 6b: Questions people ask. A Paper pause between the voices and the floor.
    Plain question-and-answer pairs, all visible (nothing collapsed), so readers, search engines and AI
