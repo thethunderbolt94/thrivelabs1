@@ -544,7 +544,18 @@ html.js .site-header:not(.is-solid) {
   color: var(--fg-soft);
 }
 .site-footer .contact { grid-area: contact; align-self: start; }
-.site-footer .social { grid-area: social; display: flex; flex-wrap: wrap; gap: 6px 22px; align-self: start; }
+.site-footer .social { grid-area: social; display: flex; flex-wrap: wrap; gap: 10px 12px; align-self: start; }
+.site-footer .social .social__link {
+  display: inline-flex; align-items: center; gap: .6em;
+  min-height: 44px; padding: .45rem 1rem .45rem .8rem;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.site-footer .social .social__link:hover { border-color: var(--stage-gold); background: color-mix(in srgb, var(--stage-gold) 10%, transparent); }
+.social__icon { flex: none; width: 1.25rem; height: 1.25rem; color: var(--stage-gold); }
+.social__handle { color: var(--fg-soft); }
 .site-footer .credit { grid-area: credit; justify-self: end; align-self: end; font-size: .8rem; color: var(--fg-soft); }
 .site-footer .credit a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--stage-gold); text-underline-offset: .25em; }
 .site-footer .credit a:hover { color: var(--stage-gold); }
