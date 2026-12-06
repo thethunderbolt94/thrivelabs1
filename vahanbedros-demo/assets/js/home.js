@@ -203,7 +203,8 @@
    layout to the other. Without Flip the browser animates the same move with CSS transitions
    (.is-native); with reduced motion it just switches. Scrolling drives it: the room is held on
    screen for a short stretch (the .play-track) and turns from performance to expression part way
-   through, back again on the way up. The first click on the toggle hands it over for good.
+   through, back again on the way up. Where the room is taller than the screen (most phones) nothing is
+   held: the page scrolls normally and the room turns as the desks pass the middle of the screen. The first click on the toggle hands it over for good.
    Everything is readable in either state. */
 (function () {
   'use strict';
@@ -282,12 +283,12 @@
   reflect();
 
   // The scroll hold. The track is the room's height plus 65% of a screen of scrolling; the room sticks for that
-  // stretch and switches to expression once SWITCH of the way through. When the room is taller than the
-  // screen it sticks by its bottom edge (a negative top), so the desks and the sentence stay in view.
+  // stretch and switches to expression once SWITCH of the way through. It is held only when the whole room
+  // fits between the header and the bottom bar; a taller room would have its top cut off, so it scrolls freely.
   var track = document.getElementById('mirror-track');
   if (reduced || !track) return;
   var SWITCH = 0.4;
-  var geo = { top: 0, h: 0, held: false };
+  var geo = { top: 0, h: 0, vh: 0, vw: 0, held: false };
 
   function measure() {
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -296,8 +297,10 @@
     var topGap = (header ? header.offsetHeight : 64) + 16;
     var bottomGap = 16 + (bar && getComputedStyle(bar).position === 'fixed' && bar.offsetHeight ? bar.offsetHeight : 0);
     geo.h = play.offsetHeight;
-    geo.top = Math.min(topGap, vh - bottomGap - geo.h);
-    geo.held = vh > 0;
+    geo.vh = vh;
+    geo.vw = window.innerWidth || 0;
+    geo.top = topGap;
+    geo.held = vh > 0 && geo.h <= vh - topGap - bottomGap;
     track.style.setProperty('--play-h', geo.h + 'px');
     track.style.setProperty('--stick-top', geo.top + 'px');
     track.style.setProperty('--hold', Math.round(vh * 0.65) + 'px');
@@ -307,7 +310,13 @@
   var pending = false;
   function onScroll() {
     pending = false;
-    if (touched || !geo.held) return;
+    if (touched) return;
+    if (!geo.held) {
+      // free scroll: turn the room as the middle of the desks crosses the middle of the screen
+      var f = field.getBoundingClientRect();
+      if (f.height) setMode(f.top + f.height / 2 <= geo.vh * 0.5 ? 'expression' : 'performance');
+      return;
+    }
     var r = track.getBoundingClientRect();
     var span = r.height - geo.h;
     if (span <= 0) return;
@@ -323,7 +332,12 @@
   measure();
   onScroll();
   window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', function () { measure(); queue(); });
+  window.addEventListener('resize', function () {
+    // a phone's address bar sliding away changes the height a little on every scroll: not a real resize
+    var w = window.innerWidth || 0, h = window.innerHeight || 0;
+    if (w === geo.vw && Math.abs(h - geo.vh) < 140) return;
+    measure(); queue();
+  });
   if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); queue(); }).observe(play);
 })();
 ;

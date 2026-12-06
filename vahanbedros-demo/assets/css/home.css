@@ -749,8 +749,8 @@ html.js #hero .hero__quote :is([data-fx="rise"], .fx-rise) {
 }
 
 /* The scroll hold (03-mirror.js adds .is-held and the three numbers). The track is the room's height
-   plus --hold of scrolling; the room sticks for that stretch, by its bottom edge when it is taller than
-   the screen, so the desks and the sentence stay in view while it switches modes. */
+   plus --hold of scrolling; the room sticks for that stretch while it switches modes. A room taller than
+   the screen is never held (no .is-held): it scrolls normally and switches as the desks pass mid-screen. */
 #mirror .play-track { position: relative; margin-top: clamp(64px, 7.5vw, 116px); }
 html.js #mirror .play-track.is-held { height: calc(var(--play-h) + var(--hold)); }
 html.js #mirror .play-track.is-held .play { position: sticky; top: var(--stick-top); }
