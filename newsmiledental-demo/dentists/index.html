@@ -22,43 +22,25 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>(function(d,w){var c=d.documentElement.classList,s=0;c.remove('no-js');c.add('js');
+try{s=w.localStorage.getItem('newsmile.motion')==='off'}catch(e){}
+if(s)c.add('still');else if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');
+w.setTimeout(function(){c.add('js-late');if(!w.__ns){c.remove('motion');c.add('motion-failed');c.add('no-app')}},4500)})(document,window);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=452bfa6d">
-<script>(function(d,w){var c=d.documentElement.classList;c.remove('no-js');c.add('js');
-if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');
-w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},4500)})(document,window);</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;family=Radio+Canada+Big:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../assets/app.css?v=ba83f3aa">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thrivelabs.ca/newsmiledental-demo/"},{"@type":"ListItem","position":2,"name":"Dentists","item":"https://thrivelabs.ca/newsmiledental-demo/dentists/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dr. D. Sandhu","jobTitle":"General dentist","alumniOf":[{"@type":"CollegeOrUniversity","name":"University of British Columbia"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dr. Samridhi Srivastava","jobTitle":"General dentist","alumniOf":[{"@type":"CollegeOrUniversity","name":"Dalhousie University"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dr. Kirandeep Kaur","jobTitle":"General dentist"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dr. Unatti Rabari","jobTitle":"General dentist"}</script>
 </head>
 <body class="page page--dentists" data-page="dentists">
 <a class="skip" href="#main">Skip to main content</a>
 
-<div class="topbar on-night" data-topbar>
-  <div class="wrap topbar__inner">
-    <div class="topbar__offices">
-      <a class="topbar__office" href="../locations/surrey/"><span class="status" data-status="surrey" data-state="unknown">
-  <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><b>Surrey</b> <span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
-</span></a><a class="topbar__office" href="../locations/queensborough/"><span class="status" data-status="queensborough" data-state="unknown">
-  <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><b>Queensborough</b> <span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
-</span></a>
-    </div>
-    <p class="topbar__note">
-      <a href="../cdcp/">Canadian Dental Care Plan accepted</a>
-      <span aria-hidden="true">·</span>
-      <a href="../emergency/"><b class="topbar__note-full">Dental emergency?</b><b class="topbar__note-short">Emergency?</b><span class="topbar__note-more">Call us</span></a>
-    </p>
-  </div>
-</div>
-
 <header class="header" data-header>
   <div class="header__bar">
     <a class="logo" href="../" aria-label="New Smile Dental Group, home">
-  <svg class="mark " width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle class="mark__sun" cx="20" cy="13" r="6.200" fill="var(--sun)"/><path class="mark__smile" d="M5.500 20.500C8.800 30.500 31.200 30.500 34.500 20.500" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-  <span class="logo__text"><span class="logo__word">New Smile</span><span class="logo__sub">Dental Group</span></span>
+  <svg class="mark " width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle class="mark__sun" cx="20" cy="13" r="6.200" fill="var(--sun)"/><path class="mark__smile" d="M5.500 20.500C8.800 30.500 31.200 30.500 34.500 20.500" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+  <span class="logo__text"><span class="logo__word">New Smile Dental</span></span>
 </a>
 
     <nav class="nav" aria-label="Primary">
@@ -76,14 +58,22 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
         </li>
         <li class="nav__item"><a class="nav__link" href="../cdcp/">CDCP</a></li>
         <li class="nav__item"><a class="nav__link" href="../new-patients/">New patients</a></li>
+        <li class="nav__item nav__item--pain"><a class="nav__link" href="../emergency/">Tooth pain?</a></li>
       </ul>
     </nav>
 
     <div class="header__actions">
-      <a class="header__phone" href="tel:+16045913060" data-office-tel aria-label="Call the clinic">
-        <svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="num" data-office-phone>(604) 591-3060</span>
+      <a class="header__status" href="../locations/surrey/" data-office-panel="surrey"><span class="status" data-status="surrey" data-state="unknown">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__text"><b>Surrey</b> <span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
+</span></a><a class="header__status" href="../locations/queensborough/" data-office-panel="queensborough"><span class="status" data-status="queensborough" data-state="unknown">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__text"><b>Queensborough</b> <span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
+</span></a>
+      <a class="header__phone" href="tel:+16045913060" data-office-tel>
+        <svg class="i " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="sr-only">Call </span><span class="num" data-office-phone>(604) 591-3060</span>
       </a>
-      <a class="btn btn--primary btn--sm header__book" href="../book/"><span class="btn__label">Book<span class="header__book-more"> a visit</span></span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      <a class="btn btn--primary btn--sm btn--still header__book" href="../book/"><span class="btn__label">Request a visit</span></a>
       <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -98,32 +88,32 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
           <li><a href="../services/checkups-cleanings/">Checkups &amp; cleanings</a></li><li><a href="../services/fillings/">Dental fillings</a></li><li><a href="../services/tooth-extraction/">Tooth extraction</a></li><li><a href="../services/wisdom-teeth-removal/">Wisdom teeth removal</a></li>
         </ul>
       </div><div class="mega__col">
-        <p class="mega__group">Restore &amp; replace</p>
+        <p class="mega__group">Restore and replace</p>
         <ul class="mega__list">
           <li><a href="../services/crowns-bridges/">Crowns &amp; bridges</a></li><li><a href="../services/root-canal/">Root canal treatment</a></li><li><a href="../services/dental-implants/">Dental implants</a></li><li><a href="../services/dentures/">Dentures</a></li>
         </ul>
       </div><div class="mega__col">
-        <p class="mega__group">Straighten &amp; brighten</p>
+        <p class="mega__group">Straighten and brighten</p>
         <ul class="mega__list">
           <li><a href="../services/invisalign/">Invisalign®</a></li><li><a href="../services/teeth-whitening/">Teeth whitening</a></li><li><a href="../services/veneers/">Veneers</a></li><li><a href="../services/cosmetic-dentistry/">Cosmetic dentistry</a></li>
         </ul>
       </div><div class="mega__col">
-        <p class="mega__group">Comfort &amp; urgent care</p>
+        <p class="mega__group">Comfort and urgent care</p>
         <ul class="mega__list">
           <li><a href="../services/oral-sedation/">Oral sedation</a></li><li><a href="../services/emergency-dental-care/">Emergency dental care</a></li>
         </ul>
       </div>
     </div>
     <aside class="mega__aside">
-      <p class="mega__aside-kicker"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5M12 16.2v.3"/></svg> In pain right now?</p>
-      <p class="mega__aside-title">Call us and we will talk it through.</p>
+      <p class="mega__aside-kicker"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5M12 16.2v.3"/></svg> Tooth pain?</p>
+      <p class="mega__aside-title">Call us first. We will talk it through.</p>
       <a class="mega__aside-phone num" href="tel:+16045913060" data-office-tel><span data-office-phone>(604) 591-3060</span></a>
       <a class="link" href="../emergency/">Emergency care<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
     </aside>
   </div>
   <div class="mega__foot">
     <a class="link" href="../services/">All services<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-    <span class="muted small">Not sure what you need? Start with a checkup and we will go from there.</span>
+    <span class="muted small">Not sure what you need? Start with a checkup. We look first, then you decide.</span>
   </div>
 </div>
   <div class="mega mega--locations" id="menu-locations" data-menu-panel hidden>
@@ -134,7 +124,7 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
       <span class="office-link__addr">7110 120 St, Unit 101, Surrey</span>
       <span class="status" data-status="surrey" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
       <span class="office-link__go" aria-hidden="true"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
     </a><a class="office-link" href="../locations/queensborough/">
@@ -143,7 +133,7 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
       <span class="office-link__addr">1020 Ewen Ave, New Westminster</span>
       <span class="status" data-status="queensborough" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
       <span class="office-link__go" aria-hidden="true"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
     </a>
@@ -151,17 +141,17 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
 </div>
 </header>
 
-<div class="mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-mobile-menu>
+<div class="mmenu" id="mobile-menu" hidden data-mobile-menu>
   <div class="mmenu__scroll" data-lenis-prevent>
     <nav aria-label="Mobile">
       <ul class="mmenu__list">
-        <li><a href="../services/"><span>Services</span><small>14 treatments</small></a></li>
-        <li><a href="../dentists/"><span>Dentists</span><small>Meet the team</small></a></li>
+        <li><a href="../services/"><span>Services</span><small>What we treat</small></a></li>
+        <li><a href="../dentists/"><span>Dentists</span><small>Four general dentists</small></a></li>
         <li><a href="../locations/surrey/"><span>Surrey</span><small>Scott Road</small></a></li>
         <li><a href="../locations/queensborough/"><span>Queensborough</span><small>Ewen Avenue</small></a></li>
         <li><a href="../cdcp/"><span>CDCP</span><small>Canadian Dental Care Plan</small></a></li>
         <li><a href="../new-patients/"><span>New patients</span><small>Your first visit</small></a></li>
-        <li><a href="../emergency/"><span>Emergency</span><small>Pain, swelling, broken tooth</small></a></li>
+        <li><a href="../emergency/"><span>Tooth pain?</span><small>Pain, swelling, broken tooth</small></a></li>
       </ul>
     </nav>
     <div class="mmenu__offices">
@@ -169,283 +159,211 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
         <p class="mmenu__office-name">Surrey / Delta</p>
         <span class="status" data-status="surrey" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
         <a class="mmenu__office-phone num" href="tel:+16045913060"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(604) 591-3060</a>
       </div><div class="mmenu__office">
         <p class="mmenu__office-name">Queensborough</p>
         <span class="status" data-status="queensborough" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
         <a class="mmenu__office-phone num" href="tel:+17783972552"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(778) 397-2552</a>
       </div>
     </div>
-    <a class="btn btn--primary btn--lg btn--block" href="../book/"><span class="btn__label">Book a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+    <a class="btn btn--primary btn--lg btn--block" href="../book/"><span class="btn__label">Request a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
   </div>
 </div>
 <main id="main" tabindex="-1">
 
 
-<section class="phero phero--plain" data-tone="apricot" data-phero aria-labelledby="page-title">
-  <div class="phero__sky" aria-hidden="true">
-    <div class="phero__sun"><div class="phero__sun-disc" data-phero-sun></div></div>
-  </div>
+<section class="phero phero--art dn-hero" data-phero aria-labelledby="page-title">
   <div class="wrap phero__inner">
-    <div class="phero__copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
   <li><a href="../">Home</a></li>
   <li aria-current="page">Dentists</li>
 </ol></nav>
+    <div class="phero__copy">
       <p class="eyebrow phero__eyebrow" data-reveal>Dentists</p>
-      <h1 class="phero__title" id="page-title" data-reveal="lines">Meet your <em>dentists</em>.</h1>
+      <h1 class="phero__title" id="page-title" data-reveal="lines">Meet your dentists.</h1>
+      <p class="display phero__statement" data-reveal="lines" data-reveal-delay="0.12">Four general dentists, for children, adults and seniors.</p>
+      <p class="lead phero__lead" data-reveal>When you call, ask which dentist is at the office you prefer, and on which days.</p>
+      <div class="btn-row phero__actions" data-reveal><a class="btn btn--primary" href="../book/"><span class="btn__label">Request a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><a class="btn btn--ghost btn--still" href="tel:+16045913060" data-office-tel><span class="btn__label">Call <span class="num" data-office-phone>(604) 591-3060</span></span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a></div>
       
-      <p class="lead phero__lead" data-reveal>The general dentists at New Smile Dental Group, and how they look after you.</p>
-      <div class="btn-row phero__actions" data-reveal><a class="btn btn--primary" href="../book/"><span class="btn__label">Book a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><a class="btn btn--ghost btn--still" href="tel:+16045913060" data-office-tel><span class="btn__label">Call <span class="num" data-office-phone>(604) 591-3060</span></span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a></div>
-      <div class="phero__meta" data-reveal><ul class="dn-jump" aria-label="Jump to a dentist">
-  <li><a class="dn-jump__link" href="#sandhu" data-tone="apricot">
-    <span class="dn-jump__mono" aria-hidden="true">DS</span>Dr. Sandhu
-  </a></li><li><a class="dn-jump__link" href="#srivastava" data-tone="sky">
-    <span class="dn-jump__mono" aria-hidden="true">SS</span>Dr. Srivastava
-  </a></li><li><a class="dn-jump__link" href="#kaur" data-tone="butter">
-    <span class="dn-jump__mono" aria-hidden="true">KK</span>Dr. Kaur
-  </a></li><li><a class="dn-jump__link" href="#rabari" data-tone="blush">
-    <span class="dn-jump__mono" aria-hidden="true">UR</span>Dr. Rabari
-  </a></li>
-</ul></div>
     </div>
-    
+    <div class="phero__art"><nav class="dn-index" aria-label="The dentists on this page">
+  <ol><li data-reveal data-reveal-delay="0.15"><a class="dn-index__link" href="#sandhu">
+    <span class="dn-index__n num" aria-hidden="true">01</span>
+    <span class="dn-index__name">Dr. D. Sandhu</span>
+    <span class="dn-index__go" aria-hidden="true"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+  </a></li><li data-reveal data-reveal-delay="0.21"><a class="dn-index__link" href="#srivastava">
+    <span class="dn-index__n num" aria-hidden="true">02</span>
+    <span class="dn-index__name">Dr. Samridhi Srivastava</span>
+    <span class="dn-index__go" aria-hidden="true"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+  </a></li><li data-reveal data-reveal-delay="0.27"><a class="dn-index__link" href="#kaur">
+    <span class="dn-index__n num" aria-hidden="true">03</span>
+    <span class="dn-index__name">Dr. Kirandeep Kaur</span>
+    <span class="dn-index__go" aria-hidden="true"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+  </a></li><li data-reveal data-reveal-delay="0.33"><a class="dn-index__link" href="#rabari">
+    <span class="dn-index__n num" aria-hidden="true">04</span>
+    <span class="dn-index__name">Dr. Unatti Rabari</span>
+    <span class="dn-index__go" aria-hidden="true"><svg class="i " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+  </a></li></ol>
+</nav></div>
   </div>
 </section>
 
-<section class="section dn-profiles" aria-labelledby="profiles-title">
-  <h2 class="sr-only" id="profiles-title">Dentist profiles</h2>
-  <div class="wrap dn-profiles__list">
+<section class="dn-people" aria-labelledby="people-title">
+  <h2 class="sr-only" id="people-title">The dentists</h2>
+  <div class="wrap dn-people__list">
     
-<article class="dn-profile" id="sandhu" data-tone="apricot" aria-labelledby="sandhu-name">
-  <figure class="dn-portrait">
-    <div class="dn-portrait__frame" data-reveal="arch">
-      <span class="dn-portrait__sun" aria-hidden="true"><span class="dn-portrait__ring"></span></span>
-      <div class="dn-portrait__move" data-dn-drift>
-        <picture><source type="image/avif" srcset="../img/dr-sandhu-320.avif 320w, ../img/dr-sandhu-520.avif 520w, ../img/dr-sandhu-760.avif 760w, ../img/dr-sandhu-1040.avif 1040w" sizes="(max-width: 900px) 78vw, 36vw"><img class="dn-portrait__img" src="../img/dr-sandhu-760.webp" srcset="../img/dr-sandhu-320.webp 320w, ../img/dr-sandhu-520.webp 520w, ../img/dr-sandhu-760.webp 760w, ../img/dr-sandhu-1040.webp 1040w" sizes="(max-width: 900px) 78vw, 36vw" width="1122" height="1542" alt="Dr. D. Sandhu, general dentist at New Smile Dental Group." loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 0%"></picture>
+<article class="dn-row" id="sandhu" aria-labelledby="sandhu-name">
+  <figure class="dn-row__portrait">
+    <div class="dn-row__panel" data-reveal="arch">
+      <div class="dn-row__move" data-dn-drift>
+        <picture><source type="image/avif" srcset="../img/dr-sandhu-320.avif 320w, ../img/dr-sandhu-520.avif 520w, ../img/dr-sandhu-760.avif 760w, ../img/dr-sandhu-1040.avif 1040w" sizes="(max-width: 900px) 92vw, 42vw"><img class="dn-row__img" src="../img/dr-sandhu-760.webp" srcset="../img/dr-sandhu-320.webp 320w, ../img/dr-sandhu-520.webp 520w, ../img/dr-sandhu-760.webp 760w, ../img/dr-sandhu-1040.webp 1040w" sizes="(max-width: 900px) 92vw, 42vw" width="1122" height="1542" alt="Dr. D. Sandhu, general dentist at New Smile Dental Group." loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 0%"></picture>
       </div>
     </div>
-    <figcaption class="dn-portrait__cap"><span class="num">01</span> / 04</figcaption>
   </figure>
-  <div class="dn-profile__body">
-    <p class="eyebrow" data-reveal>General dentist</p>
-    <h2 class="dn-profile__name" id="sandhu-name" data-reveal="lines">Dr. D. Sandhu</h2>
-    <p class="dn-profile__line" data-reveal>Leads both New Smile offices.</p>
-    <ul class="dn-degrees" aria-label="Degrees" data-reveal>
-      <li class="dn-degrees__item"><svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>DMD, University of British Columbia, 2005</span></li>
+  <div class="dn-row__body">
+    <p class="dn-row__role" data-reveal>General dentist</p>
+    <h3 class="dn-row__name" id="sandhu-name" data-reveal="lines">Dr. D. Sandhu</h3>
+    <ul class="dn-row__degrees" aria-label="Degrees" data-reveal>
+      <li>DMD, University of British Columbia, 2005</li>
     </ul>
-    <div class="dn-bio" data-reveal>
-      <p>Dr. Sandhu first qualified as a dentist in Amritsar, India, in 1998, and practised in Ludhiana for two years.</p><p>He earned his Doctor of Dental Medicine at the University of British Columbia in 2005, worked in Alberta for three years, and returned to British Columbia in June 2008.</p><p>Today he leads both New Smile offices. Away from the clinic he likes to travel, hike and spend time outdoors.</p>
+    
+    <div class="dn-row__bio" data-reveal>
+      <p>Dr. Sandhu first qualified as a dentist in Amritsar, India, in 1998, and practised in Ludhiana for two years.</p><p>Dr. Sandhu earned a Doctor of Dental Medicine at the University of British Columbia in 2005, worked in Alberta for three years, and returned to British Columbia in June 2008.</p><p>Dr. Sandhu is the principal dentist at New Smile Dental Group. Away from the clinic, Dr. Sandhu likes to travel, hike and spend time outdoors.</p>
     </div>
-    <div class="dn-facts"><h3 class="dn-facts__title" data-reveal>At a glance</h3>
-<dl class="kv">
-  <div class="kv__row" data-reveal><dt>First dental degree</dt><dd>Amritsar, India, 1998</dd></div><div class="kv__row" data-reveal><dt>DMD</dt><dd>University of British Columbia, 2005</dd></div><div class="kv__row" data-reveal><dt>Back in British Columbia</dt><dd>June 2008</dd></div>
-</dl></div>
   </div>
 </article>
-<article class="dn-profile dn-profile--flip" id="srivastava" data-tone="sky" aria-labelledby="srivastava-name">
-  <figure class="dn-portrait">
-    <div class="dn-portrait__frame" data-reveal="arch">
-      <span class="dn-portrait__sun" aria-hidden="true"><span class="dn-portrait__ring"></span></span>
-      <div class="dn-portrait__move" data-dn-drift>
-        <picture><source type="image/avif" srcset="../img/dr-srivastava-320.avif 320w, ../img/dr-srivastava-520.avif 520w, ../img/dr-srivastava-760.avif 760w, ../img/dr-srivastava-1000.avif 1000w" sizes="(max-width: 900px) 78vw, 36vw"><img class="dn-portrait__img" src="../img/dr-srivastava-760.webp" srcset="../img/dr-srivastava-320.webp 320w, ../img/dr-srivastava-520.webp 520w, ../img/dr-srivastava-760.webp 760w, ../img/dr-srivastava-1000.webp 1000w" sizes="(max-width: 900px) 78vw, 36vw" width="1008" height="1135" alt="Dr. Samridhi Srivastava, general dentist at New Smile Dental Group." loading="lazy" decoding="async" style="object-position:50% 0%"></picture>
+<article class="dn-row dn-row--flip" id="srivastava" aria-labelledby="srivastava-name">
+  <figure class="dn-row__portrait">
+    <div class="dn-row__panel" data-reveal="arch">
+      <div class="dn-row__move" data-dn-drift>
+        <picture><source type="image/avif" srcset="../img/dr-srivastava-320.avif 320w, ../img/dr-srivastava-520.avif 520w, ../img/dr-srivastava-760.avif 760w, ../img/dr-srivastava-1000.avif 1000w" sizes="(max-width: 900px) 92vw, 42vw"><img class="dn-row__img" src="../img/dr-srivastava-760.webp" srcset="../img/dr-srivastava-320.webp 320w, ../img/dr-srivastava-520.webp 520w, ../img/dr-srivastava-760.webp 760w, ../img/dr-srivastava-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 42vw" width="1008" height="1135" alt="Dr. Samridhi Srivastava, general dentist at New Smile Dental Group." loading="lazy" decoding="async" style="object-position:50% 0%"></picture>
       </div>
     </div>
-    <figcaption class="dn-portrait__cap"><span class="num">02</span> / 04</figcaption>
   </figure>
-  <div class="dn-profile__body">
-    <p class="eyebrow" data-reveal>General dentist</p>
-    <h2 class="dn-profile__name" id="srivastava-name" data-reveal="lines">Dr. Samridhi Srivastava</h2>
-    <p class="dn-profile__line" data-reveal>Trained in India and at Dalhousie University.</p>
-    <ul class="dn-degrees" aria-label="Degrees" data-reveal>
-      <li class="dn-degrees__item"><svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>DDS, Dalhousie University</span></li><li class="dn-degrees__item"><svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>BDS and MDS (Oral Medicine and Radiology), India</span></li>
+  <div class="dn-row__body">
+    <p class="dn-row__role" data-reveal>General dentist</p>
+    <h3 class="dn-row__name" id="srivastava-name" data-reveal="lines">Dr. Samridhi Srivastava</h3>
+    <ul class="dn-row__degrees" aria-label="Degrees" data-reveal>
+      <li>DDS, Dalhousie University</li><li>BDS and MDS (Oral Medicine and Radiology), India</li>
     </ul>
-    <div class="dn-bio" data-reveal>
+    
+    <div class="dn-row__bio" data-reveal>
       <p>Dr. Srivastava holds a Bachelor of Dental Surgery and a Master of Dental Surgery in Oral Medicine and Radiology from India, and a Doctor of Dental Surgery from Dalhousie University in Halifax.</p><p>Dr. Srivastava has cared for patients in India and in Canada.</p>
     </div>
-    <div class="dn-facts"><h3 class="dn-facts__title" data-reveal>At a glance</h3>
-<dl class="kv">
-  <div class="kv__row" data-reveal><dt>DDS</dt><dd>Dalhousie University, Halifax</dd></div><div class="kv__row" data-reveal><dt>BDS and MDS</dt><dd>India</dd></div>
-</dl></div>
   </div>
 </article>
   </div>
 </section>
 
-<section class="section dn-team" aria-labelledby="team-title">
-  <div class="wrap dn-team__grid">
-    <header class="dn-team__head">
-      <p class="eyebrow" data-reveal>General dentists</p>
-      <h2 id="team-title" data-reveal="lines">Also on the <em>team</em>.</h2>
-      <p class="lead" data-reveal>When you call, you can ask which dentist is at the office you prefer, and on which days.</p>
-      <div class="btn-row dn-team__calls" data-reveal><a class="btn btn--ink btn--sm btn--still" href="tel:+16045913060" data-office-tel><span class="btn__label">Call <span class="num" data-office-phone>(604) 591-3060</span></span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a></div>
+<section class="section dn-tbc" aria-labelledby="tbc-title">
+  <div class="wrap">
+    <header class="dn-tbc__head">
+      <h2 class="eyebrow" id="tbc-title" data-reveal>Also at New Smile</h2>
     </header>
-    <div class="dn-team__cards">
+    <div class="dn-tbc__list">
       
-<article class="dn-mono" id="kaur" data-tone="butter" aria-labelledby="kaur-name" data-reveal data-reveal-delay="0.00">
-  <div class="dn-mono__arch" aria-hidden="true">
-    <span class="dn-mono__sun"><span class="dn-mono__ring"></span></span>
-    <span class="dn-mono__letters">KK</span>
-    <svg class="arc dn-mono__smile" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 6C90 44 310 44 396 6" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1"/></svg>
-  </div>
-  <h3 class="dn-mono__name" id="kaur-name">Dr. Kirandeep Kaur</h3>
-  <p class="dn-mono__role">General dentist</p>
+<article class="dn-tbc__item" id="kaur" aria-labelledby="kaur-name" data-reveal data-reveal-delay="0.00">
+  <p class="dn-row__role">General dentist</p>
+  <h3 class="dn-tbc__name" id="kaur-name">Dr. Kirandeep Kaur</h3>
+  <p class="dn-tbc__note">To ask which days Dr. Kaur is in, call either office.</p>
 </article>
-<article class="dn-mono" id="rabari" data-tone="blush" aria-labelledby="rabari-name" data-reveal data-reveal-delay="0.08">
-  <div class="dn-mono__arch" aria-hidden="true">
-    <span class="dn-mono__sun"><span class="dn-mono__ring"></span></span>
-    <span class="dn-mono__letters">UR</span>
-    <svg class="arc dn-mono__smile" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 6C90 44 310 44 396 6" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1"/></svg>
-  </div>
-  <h3 class="dn-mono__name" id="rabari-name">Dr. Unatti Rabari</h3>
-  <p class="dn-mono__role">General dentist</p>
+<article class="dn-tbc__item" id="rabari" aria-labelledby="rabari-name" data-reveal data-reveal-delay="0.08">
+  <p class="dn-row__role">General dentist</p>
+  <h3 class="dn-tbc__name" id="rabari-name">Dr. Unatti Rabari</h3>
+  <p class="dn-tbc__note">To ask which days Dr. Rabari is in, call either office.</p>
 </article>
     </div>
   </div>
 </section>
 
-<section class="section band--warm dn-general" aria-labelledby="general-title">
-  <div class="wrap">
-    
-<div class="split">
-  <header class="split__head">
-    <p class="eyebrow" data-reveal>What “general dentist” means</p>
-    <h2 id="general-title" data-reveal="lines">Everyday care, for the <em>whole</em> family.</h2>
-    
-    <div class="split__aside" data-reveal><a class="link" href="../services/">See all the care we provide<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  </header>
-  <div class="split__body"><div class="dn-general__body">
-      <p class="dn-general__lead" data-fill>Every dentist at New Smile is a general dentist. General dentists look after children, adults and seniors, from checkups and cleanings to fillings, crowns, root canals and dentures.</p>
-      <div class="dn-general__note" data-reveal>
-        <span class="dn-general__icon" aria-hidden="true"><svg class="i " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.5 21v-2a4 4 0 0 0-4-4h-7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22.5 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-        <p>Some care is better done elsewhere. A complex extraction may need to be referred to a specialist, and with implants your dentist explains whether part of your care will be done by another provider.</p>
-      </div>
-    </div></div>
-</div>
+<section class="section dn-general" aria-labelledby="general-title">
+  <div class="wrap dn-general__grid">
+    <h2 class="eyebrow" id="general-title" data-reveal>What “general dentist” means</h2>
+    <p class="display dn-general__text" data-fill>Every dentist at New Smile is a general dentist.</p>
+    <p class="lead dn-general__body" data-reveal>General dentists look after children, adults and seniors, from checkups and cleanings to fillings, crowns, root canals and dentures. If part of your care is better done by another provider, your dentist will tell you.</p>
+    <p class="dn-general__more" data-reveal><a class="link" href="../services/">See all the care we provide<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
   </div>
 </section>
 
 <section class="section dn-care" aria-labelledby="care-title">
   <div class="wrap">
-    <header class="shead shead--split">
-    <p class="eyebrow" data-reveal>Your visit</p>
-    <h2 id="care-title" data-reveal="lines">How we look <em>after</em> you.</h2>
-    <p class="lead" data-reveal>Calm and clear, one step at a time, with you deciding what happens next.</p>
-  </header>
-    
-<ul class="notes dn-care__notes">
-  <li class="notes__item notes__item--icon" data-reveal>
-    <span class="notes__icon" aria-hidden="true"><svg class="i " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
-    <h3 class="notes__title">You say hello</h3>
-    <p class="notes__text">Call either office or send a request online. Tell us what you need and anything that worries you, and the front desk will get back to you to arrange a time.</p>
-  </li><li class="notes__item notes__item--icon" data-reveal>
-    <span class="notes__icon" aria-hidden="true"><svg class="i " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.2C10.300 3.900 8.300 3.300 6.600 4 4.300 5 3.600 7.600 4.200 10.200c.4 1.800 1.100 3 1.500 4.900.4 2.100.6 5.400 2.200 5.400 1.500 0 1.700-2.400 2.200-4 .3-1 .9-1.700 1.900-1.700s1.600.7 1.900 1.700c.5 1.600.7 4 2.200 4 1.600 0 1.800-3.300 2.200-5.400.4-1.900 1.100-3.100 1.500-4.900.6-2.600-.1-5.200-2.400-6.200-1.700-.7-3.700-.1-5.400 1.200z"/></svg></span>
-    <h3 class="notes__title">We look first</h3>
-    <p class="notes__text">Your dentist examines your teeth and gums, and takes X-rays only when they are needed.</p>
-  </li><li class="notes__item notes__item--icon" data-reveal>
-    <span class="notes__icon" aria-hidden="true"><svg class="i " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg></span>
-    <h3 class="notes__title">We explain. You decide.</h3>
-    <p class="notes__text">We show you what we found, go through your options in plain language, and give you an estimate before any treatment begins.</p>
-  </li><li class="notes__item notes__item--icon" data-reveal>
-    <span class="notes__icon" aria-hidden="true"><svg class="i " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-    <h3 class="notes__title">Care at your pace</h3>
-    <p class="notes__text">Treatment is planned around you. If you feel nervous we can slow down, and oral sedation may be an option for some visits.</p>
+    <div class="dn-care__card on-night">
+      <header class="dn-care__head">
+        <p class="eyebrow" data-reveal>Your visit</p>
+        <h2 id="care-title" data-reveal="lines">Whoever you see, a visit works the same way.</h2>
+      </header>
+      
+<ol class="steps dn-care__steps" style="--n:4">
+  <li class="steps__item" data-reveal data-reveal-delay="0.00">
+    <span class="steps__n num" aria-hidden="true">1</span>
+    <h3 class="steps__title">You say hello</h3>
+    <p class="steps__text">Call either office or send a visit request. Tell us what you need and anything that worries you. The front desk will call you back to find a time.</p>
+  </li><li class="steps__item" data-reveal data-reveal-delay="0.05">
+    <span class="steps__n num" aria-hidden="true">2</span>
+    <h3 class="steps__title">The dentist looks first</h3>
+    <p class="steps__text">Your dentist checks your teeth and gums, and takes X-rays only when they are needed.</p>
+  </li><li class="steps__item" data-reveal data-reveal-delay="0.10">
+    <span class="steps__n num" aria-hidden="true">3</span>
+    <h3 class="steps__title">We explain. You decide.</h3>
+    <p class="steps__text">We show you what we found and go through your options in plain words. You get an estimate before any treatment begins.</p>
+  </li><li class="steps__item" data-reveal data-reveal-delay="0.15">
+    <span class="steps__n num" aria-hidden="true">4</span>
+    <h3 class="steps__title">Care at your pace</h3>
+    <p class="steps__text">Treatment is planned around you. If you feel nervous, we can slow down. Raise your hand and we can pause.</p>
   </li>
-</ul>
-  </div>
-</section>
-
-<section class="section band--fade dn-where" aria-labelledby="where-title">
-  <div class="wrap">
-    <div class="dn-where__head">
-      <header class="shead">
-    <p class="eyebrow" data-reveal>Book a visit</p>
-    <h2 id="where-title" data-reveal="lines">Come and <em>meet</em> us.</h2>
-    <p class="lead" data-reveal>Send a visit request and the front desk will get back to you to confirm a time, or call the office you prefer.</p>
-  </header>
-      <div class="btn-row" data-reveal><a class="btn btn--primary btn--lg" href="../book/"><span class="btn__label">Book a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><a class="btn btn--ghost btn--lg btn--still" href="tel:+16045913060" data-office-tel><span class="btn__label">Call <span class="num" data-office-phone>(604) 591-3060</span></span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a></div>
+</ol>
+      <div class="btn-row dn-care__actions" data-reveal>
+        <a class="btn btn--light" href="../book/"><span class="btn__label">Request a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+        <a class="link" href="../new-patients/">What happens at a first visit<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
     </div>
-    
-<ul class="ostrip">
-  <li class="ostrip__office" data-reveal>
-    <p class="ostrip__place">Scott Road</p>
-    <h3 class="ostrip__name"><a href="../locations/surrey/">Surrey / Delta</a></h3>
-    <address class="ostrip__addr">7110 120 St, Unit 101<br>Surrey, BC V3W 3M8</address>
-    <p class="ostrip__status"><span class="status" data-status="surrey" data-state="unknown">
-  <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
-</span></p>
-    <div class="ostrip__actions">
-      <a class="btn btn--ink btn--sm btn--still" href="tel:+16045913060" data-track="call-surrey"><span class="btn__label">Call (604) 591-3060</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
-      <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Surrey%2C%207110%20120%20St%20Unit%20101%2C%20Surrey%2C%20BC%20V3W%203M8" target="_blank" rel="noopener" aria-label="Directions to the Surrey / Delta office (opens Google Maps in a new tab)">Directions<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-    </div>
-  </li><li class="ostrip__office" data-reveal>
-    <p class="ostrip__place">Ewen Avenue</p>
-    <h3 class="ostrip__name"><a href="../locations/queensborough/">Queensborough</a></h3>
-    <address class="ostrip__addr">1020 Ewen Ave<br>New Westminster, BC V3M 5E1</address>
-    <p class="ostrip__status"><span class="status" data-status="queensborough" data-state="unknown">
-  <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
-</span></p>
-    <div class="ostrip__actions">
-      <a class="btn btn--ink btn--sm btn--still" href="tel:+17783972552" data-track="call-queensborough"><span class="btn__label">Call (778) 397-2552</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
-      <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Queensborough%2C%201020%20Ewen%20Ave%2C%20New%20Westminster%2C%20BC%20V3M%205E1" target="_blank" rel="noopener" aria-label="Directions to the Queensborough office (opens Google Maps in a new tab)">Directions<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-    </div>
-  </li>
-</ul>
   </div>
 </section>
 </main>
 
-<section class="closing" aria-labelledby="closing-title" data-closing>
-  <div class="closing__sky" aria-hidden="true">
-    <div class="closing__sun"><div class="closing__sun-disc" data-closing-sun></div></div>
-    <svg class="closing__rings" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" fill="none">
-      <circle cx="600" cy="640" r="250"/><circle cx="600" cy="640" r="380"/><circle cx="600" cy="640" r="520"/><circle cx="600" cy="640" r="680"/>
-    </svg>
-  </div>
+<section class="closing" aria-labelledby="closing-title" data-closing data-over>
+  <div class="closing__photo" aria-hidden="true"><picture><source type="image/avif" srcset="../photo/fraser-dawn-900.avif 900w, ../photo/fraser-dawn-1600.avif 1600w, ../photo/fraser-dawn-2400.avif 2400w" sizes="(max-width: 760px) 300vw, 130vw"><img class="photo closing__img" src="../photo/fraser-dawn-1600.webp" srcset="../photo/fraser-dawn-900.webp 900w, ../photo/fraser-dawn-1600.webp 1600w, ../photo/fraser-dawn-2400.webp 2400w" sizes="(max-width: 760px) 300vw, 130vw" width="2400" height="1350" alt="" loading="lazy" decoding="async" style="background-color:#080808;--focus:50% 50%" data-closing-img></picture></div>
   <div class="wrap closing__inner">
-    <p class="eyebrow" data-reveal>Book a visit</p>
-    <h2 class="closing__title" id="closing-title" data-reveal="lines">Ready when <em>you</em> are.</h2>
-    <p class="lead closing__lead" data-reveal>Send a request in about a minute, or call the office closest to you. New patients are welcome at both.</p>
+    <h2 class="closing__title" id="closing-title" data-reveal="lines">Come and meet us.</h2>
+    <p class="lead closing__lead" data-reveal>When you call, ask which dentist is at the office you prefer, and on which days. Or send a visit request and the front desk will call you back.</p>
     <div class="btn-row closing__actions" data-reveal>
-      <a class="btn btn--ink btn--lg" href="../book/"><span class="btn__label">Book a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      <a class="btn btn--light btn--lg" href="../book/"><span class="btn__label">Request a visit</span><span class="btn__icon" aria-hidden="true"><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
     </div>
     <ul class="closing__offices">
-      <li class="closing__office" data-reveal>
-        <p class="closing__office-name">Surrey / Delta</p>
-        <a class="closing__office-phone num" href="tel:+16045913060">(604) 591-3060</a>
+      <li data-reveal><a class="callcard" href="tel:+16045913060" data-track="call-surrey">
+        <span class="callcard__name"><svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Surrey</span>
+        <span class="callcard__phone num">(604) 591-3060</span>
         <span class="status" data-status="surrey" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
-      </li><li class="closing__office" data-reveal>
-        <p class="closing__office-name">Queensborough</p>
-        <a class="closing__office-phone num" href="tel:+17783972552">(778) 397-2552</a>
+      </a></li><li data-reveal><a class="callcard" href="tel:+17783972552" data-track="call-queensborough">
+        <span class="callcard__name"><svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Queensborough</span>
+        <span class="callcard__phone num">(778) 397-2552</span>
         <span class="status" data-status="queensborough" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
-      </li>
+      </a></li>
     </ul>
+    <p class="closing__credit">The Fraser River at first light.</p>
   </div>
 </section>
 
-<footer class="footer on-night">
-  <div class="footer__curve" aria-hidden="true"></div>
+<footer class="footer on-night" data-over>
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
         <a class="footer__logo" href="../" aria-label="New Smile Dental Group, home">
-          <svg class="mark " width="44" height="44" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle class="mark__sun" cx="20" cy="13" r="6.200" fill="var(--sun)"/><path class="mark__smile" d="M5.500 20.500C8.800 30.500 31.200 30.500 34.500 20.500" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-          <span class="footer__wordmark">New Smile</span>
+          <svg class="mark " width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle class="mark__sun" cx="20" cy="13" r="6.200" fill="var(--sun)"/><path class="mark__smile" d="M5.500 20.500C8.800 30.500 31.200 30.500 34.500 20.500" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          <span class="footer__wordmark">New Smile Dental</span>
         </a>
-        <p class="footer__tagline">We create happy smiles.</p>
+        <p class="footer__tagline">We look first. You decide.</p>
         <div class="footer__social">
           <a class="footer__icon" href="https://www.instagram.com/newsmile_dentalgroup/" target="_blank" rel="noopener" aria-label="New Smile Dental Group on Instagram (opens in a new tab)"><svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4"/><path d="M17.4 6.6v.01"/></svg></a>
         </div>
@@ -458,11 +376,8 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
           <a class="footer__phone num" href="tel:+16045913060">(604) 591-3060</a>
           <span class="status" data-status="surrey" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
-          <a class="footer__rating" href="https://www.google.com/maps/search/?api=1&amp;query=New+Smile+Dental+Group+Surrey" target="_blank" rel="noopener" aria-label="Read Google reviews of the Surrey / Delta office (opens in a new tab)">
-            Reviews on Google<svg class="i " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
           <details class="footer__hours">
             <summary>Office hours <svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
             <table class="hours" data-hours="surrey">
@@ -478,7 +393,8 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
           </details>
           <p class="footer__office-links">
             <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Surrey%2C%207110%20120%20St%20Unit%20101%2C%20Surrey%2C%20BC%20V3W%203M8" target="_blank" rel="noopener">Directions<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> to the Surrey / Delta office (opens Google Maps in a new tab)</span></a>
-            <a class="link" href="../locations/surrey/">Office details<span class="sr-only">: Surrey / Delta</span></a>
+            <a class="link" href="../locations/surrey/">Hours and directions<span class="sr-only">: Surrey / Delta</span></a>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=New+Smile+Dental+Group+Surrey" target="_blank" rel="noopener">Reviews on Google<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">: Surrey / Delta office (opens in a new tab)</span></a>
           </p>
         </section><section class="footer__office" aria-labelledby="f-queensborough">
           <h2 class="footer__h" id="f-queensborough">Queensborough</h2>
@@ -486,11 +402,8 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
           <a class="footer__phone num" href="tel:+17783972552">(778) 397-2552</a>
           <span class="status" data-status="queensborough" data-state="unknown">
   <span class="status__dot" aria-hidden="true"></span>
-  <span class="status__text"><span data-status-label>See hours</span><span class="status__detail" data-status-detail></span></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
 </span>
-          <a class="footer__rating" href="https://www.google.com/maps/search/?api=1&amp;query=New+Smile+Dental+Group+Queensborough" target="_blank" rel="noopener" aria-label="Read Google reviews of the Queensborough office (opens in a new tab)">
-            Reviews on Google<svg class="i " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
           <details class="footer__hours">
             <summary>Office hours <svg class="i " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
             <table class="hours" data-hours="queensborough">
@@ -505,7 +418,8 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
           </details>
           <p class="footer__office-links">
             <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Queensborough%2C%201020%20Ewen%20Ave%2C%20New%20Westminster%2C%20BC%20V3M%205E1" target="_blank" rel="noopener">Directions<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> to the Queensborough office (opens Google Maps in a new tab)</span></a>
-            <a class="link" href="../locations/queensborough/">Office details<span class="sr-only">: Queensborough</span></a>
+            <a class="link" href="../locations/queensborough/">Hours and directions<span class="sr-only">: Queensborough</span></a>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=New+Smile+Dental+Group+Queensborough" target="_blank" rel="noopener">Reviews on Google<svg class="i " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">: Queensborough office (opens in a new tab)</span></a>
           </p>
         </section>
       </div>
@@ -514,7 +428,7 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
         <div>
           <h2 class="footer__h">Care</h2>
           <ul>
-            <li><a href="../services/#general">General care</a></li><li><a href="../services/#restore">Restore &amp; replace</a></li><li><a href="../services/#smile">Straighten &amp; brighten</a></li><li><a href="../services/#comfort">Comfort &amp; urgent care</a></li>
+            <li><a href="../services/#general">General care</a></li><li><a href="../services/#restore">Restore and replace</a></li><li><a href="../services/#smile">Straighten and brighten</a></li><li><a href="../services/#comfort">Comfort and urgent care</a></li>
             <li><a href="../services/">All 14 services</a></li>
           </ul>
         </div>
@@ -525,7 +439,7 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
             <li><a href="../new-patients/">New patients</a></li>
             <li><a href="../cdcp/">CDCP</a></li>
             <li><a href="../emergency/">Emergency care</a></li>
-            <li><a href="../book/">Book a visit</a></li>
+            <li><a href="../book/">Request a visit</a></li>
           </ul>
         </div>
       </nav>
@@ -541,24 +455,46 @@ w.setTimeout(function(){if(!w.__ns){c.remove('motion');c.add('motion-failed')}},
       <ul class="footer__legal">
         <li><a href="../privacy/">Privacy</a></li>
         <li><a href="../brand/">Brand kit</a></li>
-        <li><a href="https://thrivelabs.ca" target="_blank" rel="noopener">Website concept by Thrive Labs</a></li>
+        <li hidden><button class="footer__motion" type="button" data-motion-toggle>Pause animations</button></li>
+        <li><a href="https://thrivelabs.ca" target="_blank" rel="noopener">Website concept by Thrive Labs<span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
     </div>
-    <p class="footer__demo">This is a design preview prepared for New Smile Dental Group. It is not the clinic’s live website, and the visit request form does not send anything. To make an appointment today, please call the clinic.</p>
+    <p class="footer__demo">This is a design preview prepared for New Smile Dental Group. It is not the clinic’s live website, and the visit request form does not send anything. To make an appointment today, please call the clinic. The dentists’ portraits and the photos of the two offices are the clinic’s own. All other photographs are illustrative stock images, and do not show the clinic’s patients, staff or rooms.</p>
   </div>
 </footer>
 
-<div class="actionbar" data-actionbar aria-label="Quick actions">
-  <a class="actionbar__btn" href="tel:+16045913060" data-office-tel>
-    <svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span>
+<nav class="actionbar" data-actionbar aria-label="Quick actions">
+  <a class="actionbar__btn" href="tel:+16045913060" data-office-tel data-dock="call">
+    <svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span><span class="sr-only" data-dock-hint="plain"> the <span data-office-name>Surrey / Delta</span> office</span><span class="sr-only" data-dock-hint="sheet" hidden>: choose an office</span>
   </a>
-  <a class="actionbar__btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Surrey%2C%207110%20120%20St%20Unit%20101%2C%20Surrey%2C%20BC%20V3W%203M8" target="_blank" rel="noopener" data-office-directions>
-    <svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg><span>Directions</span>
+  <a class="actionbar__btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Surrey%2C%207110%20120%20St%20Unit%20101%2C%20Surrey%2C%20BC%20V3W%203M8" target="_blank" rel="noopener" data-office-directions data-dock="directions">
+    <svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg><span>Directions</span><span class="sr-only" data-dock-hint="plain"> to the <span data-office-name>Surrey / Delta</span> office (opens Google Maps in a new tab)</span><span class="sr-only" data-dock-hint="sheet" hidden>: choose an office</span>
   </a>
   <a class="actionbar__btn actionbar__btn--primary" href="../book/">
-    <svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><span>Book a visit</span>
+    <svg class="i " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><span>Request a visit</span>
   </a>
+</nav>
+
+<div class="osheet" id="office-sheet" data-osheet hidden>
+  <p class="osheet__title" id="office-sheet-title" data-osheet-title>Which office?</p>
+  <ul class="osheet__list" aria-labelledby="office-sheet-title">
+    <li><a class="osheet__row" href="tel:+16045913060" data-osheet-row="surrey" data-tel="tel:+16045913060" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Surrey%2C%207110%20120%20St%20Unit%20101%2C%20Surrey%2C%20BC%20V3W%203M8" data-phone="(604) 591-3060">
+      <span class="osheet__name">Surrey<span class="sr-only" data-osheet-sr>: call (604) 591-3060</span></span>
+      <span class="status" data-status="surrey" data-state="unknown">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
+</span>
+      <span class="osheet__act" aria-hidden="true" data-osheet-act>(604) 591-3060</span>
+    </a></li><li><a class="osheet__row" href="tel:+17783972552" data-osheet-row="queensborough" data-tel="tel:+17783972552" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=New%20Smile%20Dental%20Group%20Queensborough%2C%201020%20Ewen%20Ave%2C%20New%20Westminster%2C%20BC%20V3M%205E1" data-phone="(778) 397-2552">
+      <span class="osheet__name">Queensborough<span class="sr-only" data-osheet-sr>: call (778) 397-2552</span></span>
+      <span class="status" data-status="queensborough" data-state="unknown">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__text"><span data-status-label>Hours</span> <span class="status__detail" data-status-detail></span></span>
+</span>
+      <span class="osheet__act" aria-hidden="true" data-osheet-act>(778) 397-2552</span>
+    </a></li>
+  </ul>
 </div>
-<script src="../assets/app.js?v=15ed54e8" defer></script>
+<script src="../assets/app.js?v=d290e5d8" defer onerror="var c=document.documentElement.classList;c.add('js-late');c.remove('motion');c.add('motion-failed');c.add('no-app')"></script>
 </body>
 </html>
