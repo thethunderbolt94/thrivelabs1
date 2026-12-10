@@ -1,0 +1,8 @@
+/* Events page only. Keeps the date block its natural height inside the large (poster) card. */
+.ev-card--feature .ev-card__main { align-items: start; }
+.ev-card--feature .ev-date { align-self: start; }
+/* Wide screens: two cards a row; the poster card keeps the full row. */
+@media (min-width: 62rem) {
+  #upcoming .ev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #upcoming .ev-card--feature { grid-column: 1 / -1; }
+}

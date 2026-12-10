@@ -1,0 +1,16 @@
+/* About page only */
+.aboutquote { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.aboutquote .pull--big { max-width: 52rem; margin-inline: auto; padding-left: 0; border-left: 0; text-align: center; font-size: clamp(1.8rem, 1.2rem + 3vw, 3.4rem); line-height: 1.15; color: var(--kumkum, var(--arakku)); }
+.aboutquote .pull--big::before { content: ""; display: block; width: 3.5rem; height: 4px; background: var(--manjal); margin: 0 auto 1.6rem; }
+.aboutquote .pull--big cite { font-size: 1rem; color: var(--ink-soft); opacity: 1; }
+
+.aboutpair { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.aboutwide { max-width: 64rem; margin-inline: auto; }
+@media (max-width: 40rem) { .aboutwide { aspect-ratio: 4/3 !important; } }
+
+.aboutfuture { display: grid; gap: 1.75rem; max-width: 46rem; }
+.aboutfuture .lede { max-width: none; }
+
+.teamgroup { font-family: var(--display); font-weight: 600; font-size: 1.35rem; margin: clamp(2rem, 4vw, 3rem) 0 .9rem; color: var(--arakku); }
+.teamgroup:first-of-type { margin-top: 0; }
+.aboutpair .rite h2 { margin-bottom: .7rem; }
