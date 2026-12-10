@@ -171,11 +171,11 @@
   var COPY = {
     workshop: {
       chip: '', when: 'When', runs: 'Three hours',
-      text: 'Three hours to try the work before the ten weeks: speaking exercises, embodiment and improv, moving you from performance mode to expression mode.'
+      text: 'A three-hour workshop to learn public speaking basics in a warm and cozy storytelling and poetry reading experience.'
     },
     cohort: {
-      chip: 'Waitlist open', when: 'Starts', runs: 'Ten weeks, once a week, three hours each time',
-      text: 'My 10-week, in-person school. The first six weeks give emotions a voice, with voice control and body language. The last four are your story and a vision talk.'
+      chip: 'Open Seats', when: 'Starts', runs: 'Ten weeks, once a week, three hours each time',
+      text: 'A 10-week, in-person, emotional embodiment and vocal empowerment cohort for all those who desire to develop authentic self-expression, leadership, confidence, and overcome fears of speaking.'
     },
     other: { chip: '', when: 'When', runs: '', text: '' }
   };
@@ -257,7 +257,7 @@
       var ctas = el('div', 'ev-card__ctas');
       var linkText = linkLabel(ev.link);
       if (ev.type === 'cohort') {
-        ctas.appendChild(btn('btn', mail('Temple of Speak waitlist'), 'Join the waitlist for ' + field(ev, 'monthday')));
+        ctas.appendChild(btn('btn', mail('Temple of Speak cohort'), 'Join the cohort for ' + field(ev, 'monthday')));
         if (ev.link) ctas.appendChild(btn('btn btn--ghost', ev.link, linkText, true));
         else ctas.appendChild(btn('btn btn--ghost', 'https://calendly.com/vahanbedros/30min', 'Book a discovery call', true));
       } else {
