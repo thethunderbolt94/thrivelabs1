@@ -6,8 +6,8 @@
    prabhavali arches. The hero is a darshan: a curtain parts on the main murti.
 
    Techniques: masked arch frames + curtain reveal, CSS conic sunburst (from the
-   temple emblem), stepped border masks, a 108-bead japa garland with a
-   synthesised bell, live open-now status, events read from a Google Sheet.
+   temple emblem), stepped border masks, a 108-bead japa mala turning in 3D round
+   a lamp that the chanting lights, a synthesised bell, live open-now status, events read from a Google Sheet.
 
    Palette   arakku #5a0d1a  manjal #f3b61f  vetrilai #0d4a36  malli #fbf4e4
              kumkum #c8321f  zari #c79a3a    ink #2b0a10
@@ -288,8 +288,10 @@ button { font: inherit; color: inherit; }
 .js .hero .is-open .arch__img img { transform: scale(1.01); }
 
 /* brass bell */
-.bell { --bw: 3.4rem; position: absolute; left: -2.3rem; top: -1.5rem; z-index: 4; -webkit-tap-highlight-color: transparent; touch-action: manipulation; display: grid; justify-items: center; gap: .35rem; background: none; border: 0; padding: .3rem; cursor: pointer; color: var(--manjal-soft); font-size: .875rem; font-stretch: 90%; font-weight: 550; line-height: 1.1; }
+.bell { --bw: 3.4rem; position: absolute; left: -1.8rem; top: -1.5rem; z-index: 4; -webkit-tap-highlight-color: transparent; touch-action: manipulation; display: grid; justify-items: center; gap: .35rem; background: none; border: 0; padding: .3rem; cursor: pointer; color: var(--manjal-soft); font-size: .875rem; font-stretch: 90%; font-weight: 550; line-height: 1.1; }
 .bell svg { width: var(--bw); height: auto; transform-origin: 50% 4%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .4)); }
+/* one bell hangs each side of the shrine, as at a sanctum door */
+.bell--r { left: auto; right: -1.8rem; }
 .bell.is-ringing svg { animation: swing 1.5s cubic-bezier(.3, .1, .3, 1); }
 @keyframes swing { 0% { rotate: 0deg; } 12% { rotate: 17deg; } 30% { rotate: -13deg; } 48% { rotate: 9deg; } 66% { rotate: -5deg; } 84% { rotate: 2deg; } 100% { rotate: 0deg; } }
 
@@ -315,10 +317,9 @@ button { font: inherit; color: inherit; }
   .hero__cta .btn { padding-inline: .5rem; min-height: 3.5rem; }
   .hero__lede { order: 4; margin: 1.1rem auto 0; }
   .hero__sun { width: 200%; top: 38%; -webkit-mask: none; mask: none; }
-  /* phones: the bell hangs from the header line on the right, where the thumb is, and is big enough to hit.
-     Its label sits on a small dark pill so the arch frame and the rays never run through the words */
-  .bell { --bw: 3rem; left: auto; right: -.8rem; top: -1.2rem; gap: .16rem; font-size: .8rem; }
-  .bell__short { padding: .2rem .55rem; border-radius: 99px; background: rgba(60, 7, 16, .9); box-shadow: 0 0 0 1px rgba(243, 182, 31, .55); white-space: nowrap; }
+  /* phones: a bell hangs from the header line on each side, under either thumb, big enough to hit */
+  .bell { --bw: 3rem; left: -.8rem; top: -1.2rem; }
+  .bell--r { left: auto; right: -.8rem; }
 }
 /* very short screens: the lede is the first thing to go below the fold, never the buttons */
 @media (max-width: 54rem) and (max-height: 34rem) {
@@ -496,7 +497,7 @@ html:not(.js) .amts { display: none; }
 }
 
 /* ---------- expansion ---------- */
-.phases { display: grid; grid-template-columns: minmax(13.5rem, 3fr) 8fr; gap: 6px; margin-block: 2rem .4rem; }
+.phases { display: grid; grid-template-columns: minmax(13.5rem, 3fr) minmax(0, 8fr); gap: 6px; margin-block: 2rem .4rem; }
 .phase { padding: 1.1rem 1.2rem 1.3rem; color: var(--malli); display: grid; gap: .3rem; align-content: start; min-height: 9.5rem; }
 .phase--1 { background: var(--kumkum); border-radius: 10px 2px 2px 10px; }
 .phase--2 { background: var(--arakku); border-radius: 2px 10px 10px 2px; }
@@ -556,24 +557,95 @@ html:not(.js) .amts { display: none; }
 /* ---------- japa garland ---------- */
 .japa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .japa__copy > * + * { margin-top: 1.15rem; }
-.mala { position: relative; width: min(100%, 30rem); aspect-ratio: 1; margin-inline: auto; }
-.mala svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* a lotus under the beads opens one petal for every nine chants: twelve petals, 108 */
-.mala__lotus { position: absolute; inset: 0; }
-.mala__lotus path { fill: rgba(243, 182, 31, .05); stroke: rgba(199, 154, 58, .42); stroke-width: 1.2; transition: fill .7s var(--ease-out), stroke .7s var(--ease-out); }
-.mala__lotus path.is-open { fill: rgba(243, 182, 31, .3); stroke: var(--manjal); }
-.mala .bead { fill: rgba(251, 244, 228, .3); transition: fill .35s, r .35s; }
-.mala .bead.is-lit { fill: var(--manjal); }
-.mala .bead.is-new { fill: #fff3c4; }
-.mala__thread { fill: none; stroke: rgba(199, 154, 58, .5); stroke-width: 1; }
-.mala__core { position: absolute; inset: 17%; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: .3rem; text-align: center; border: 0; cursor: pointer; color: var(--malli);
-  background: radial-gradient(circle at 50% 38%, var(--arakku-lift), var(--arakku-deep) 78%); box-shadow: 0 0 0 2px var(--zari), 0 0 60px -6px rgba(243, 182, 31, .45), inset 0 0 40px rgba(0, 0, 0, .35);
-  transition: transform .12s, box-shadow .3s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
-.mala__core:active { transform: scale(.975); }
-.mala__core.is-full { box-shadow: 0 0 0 2px var(--manjal), 0 0 90px 4px rgba(243, 182, 31, .7), inset 0 0 40px rgba(0, 0, 0, .25); }
-.mala__script { font-size: clamp(1.25rem, 1rem + 1.6vw, 1.9rem); color: var(--manjal); line-height: 1.25; }
-.mala__count { font-family: var(--display); font-weight: 600; font-size: clamp(2.6rem, 2rem + 4vw, 4.6rem); line-height: .95; font-variant-numeric: tabular-nums; }
-.mala__hint { font-size: .9rem; font-stretch: 92%; color: var(--manjal-soft); max-width: 11em; line-height: 1.25; }
+/* The garland is a stage sized in --u, one hundredth of its width: a lamp at the centre (the button), a mala
+   of 108 carved beads lying in a ring in space around it, and Rama's name, which is on the stage only as the
+   answer to a chant. Layers from the back: the light, the far names, the lamp, the mala, the near names. */
+.mala { position: relative; width: min(100%, 30rem); aspect-ratio: 1; margin-inline: auto; overflow: hidden; isolation: isolate; --u: calc(min(100vw - 2.5rem, 30rem) / 100); touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
+.mala__aura, .mala__far, .mala__fog, .mala__scene, .mala__near { position: absolute; inset: 0; pointer-events: none; }
+.mala__aura *, .mala__far *, .mala__fog *, .mala__near * { pointer-events: none; }
+.mala__aura, .mala__far { z-index: 0; }
+.mala__fog { z-index: 2; }
+.mala__near { z-index: 3; }
+/* the light of the lamp: a wide warm wash over the stage, a pool of light inside the mala, and the halo close in. All of it grows with the count. */
+.mala__wash { position: absolute; inset: 0; border-radius: 50%; opacity: var(--wash, 0); transition: opacity .6s linear;
+  background: radial-gradient(circle closest-side, rgba(247, 176, 48, .66) 0, rgba(242, 150, 38, .5) 32%, rgba(228, 108, 31, .28) 57%, rgba(206, 62, 31, .1) 80%, rgba(200, 50, 31, 0) 100%); }
+.mala__pool { position: absolute; left: 50%; top: calc(50% + var(--u) * 4); width: calc(var(--u) * 88); height: calc(var(--u) * 48); margin: calc(var(--u) * -24) 0 0 calc(var(--u) * -44); border-radius: 50%; opacity: var(--pool, 0); transition: opacity .6s linear;
+  background: radial-gradient(ellipse closest-side, rgba(250, 196, 84, .6) 0, rgba(245, 164, 44, .42) 46%, rgba(232, 116, 32, .16) 76%, rgba(200, 50, 31, 0) 100%); }
+.mala__halo { position: absolute; inset: 0; border-radius: 50%; opacity: var(--halo, 0); transform: scale(var(--halok, .5)); transition: opacity .5s linear, transform .7s var(--ease-out);
+  background: radial-gradient(circle closest-side, rgba(243, 182, 31, .62) 0, rgba(243, 182, 31, .6) 44%, rgba(240, 146, 36, .34) 60%, rgba(226, 96, 33, .14) 72%, rgba(200, 50, 31, 0) 82%); }
+/* 108 places for rays around the lamp; each chant lights one more */
+.mala__rays { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 60); height: calc(var(--u) * 60); margin: calc(var(--u) * -30) 0 0 calc(var(--u) * -30); border-radius: 50%; opacity: var(--rayo, 0); transition: opacity .5s linear;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 74.2%, #000 76%, rgba(0, 0, 0, .42) 88%, transparent 100%); mask-image: radial-gradient(circle closest-side, transparent 74.2%, #000 76%, rgba(0, 0, 0, .42) 88%, transparent 100%); }
+.mala__rays::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--rayg, none); }
+.mala__flare { position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle closest-side, rgba(255, 230, 160, .6) 0, rgba(250, 196, 84, .36) 40%, rgba(243, 150, 40, .1) 72%, rgba(243, 150, 40, 0) 92%); }
+.mala__pulse { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 84); height: calc(var(--u) * 84); margin: calc(var(--u) * -42) 0 0 calc(var(--u) * -42); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle closest-side, rgba(248, 213, 113, 0) 48%, rgba(248, 213, 113, .6) 56%, rgba(243, 182, 31, .22) 72%, rgba(243, 182, 31, 0) 92%); }
+/* the lamp is the button: an unlit maroon sphere that fills with ember, then with full gold */
+.mala__core { position: absolute; z-index: 1; left: 50%; top: 50%; width: calc(var(--u) * 44); height: calc(var(--u) * 44); margin: calc(var(--u) * -22) 0 0 calc(var(--u) * -22); padding: 0 0 calc(var(--u) * .8); border-radius: 50%; border: max(2px, calc(var(--u) * .55)) solid var(--zari);
+  background: radial-gradient(circle at 36% 27%, #93273b 0, var(--arakku-lift) 24%, var(--arakku) 58%, var(--arakku-deep) 100%); box-shadow: inset 0 0 0 1px rgba(230, 192, 102, .45), inset 0 calc(var(--u) * -2.5) calc(var(--u) * 5) rgba(30, 2, 6, .45);
+  color: var(--malli); font: inherit; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-appearance: none; appearance: none; }
+.mala__core:focus-visible { outline: 3px solid var(--manjal-soft); outline-offset: 3px; }
+.mala__lamp, .mala__lamp > i { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.mala__lamp { overflow: hidden; transform: translateZ(0); }
+.mala__ember { opacity: var(--ember, 0); transform: scale(var(--emberk, .8)); transition: opacity .45s linear, transform .6s var(--ease-out);
+  background: radial-gradient(circle closest-side, rgba(255, 244, 200, .95) 0, rgba(250, 214, 110, .92) 28%, rgba(243, 170, 40, .76) 52%, rgba(214, 96, 30, .4) 76%, rgba(200, 50, 31, 0) 100%); }
+.mala__full { opacity: var(--full, 0); transition: opacity .45s linear; background: radial-gradient(circle at 40% 30%, #fffbe8 0, var(--manjal-soft) 24%, var(--manjal) 58%, #d18d1c 90%, #a9690f 100%); }
+.mala__gloss { background: radial-gradient(ellipse 46% 34% at 35% 22%, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 100%); }
+/* the numeral is cream on the dark lamp and maroon once there is light behind it */
+.mala__count { position: relative; z-index: 1; display: block; font-family: var(--display); font-weight: 600; font-size: calc(var(--u) * 15); line-height: .86; font-variant-numeric: tabular-nums lining-nums; }
+.mala__ink { display: block; color: var(--malli); text-shadow: 0 0 .22em rgba(60, 7, 16, .6); transition: opacity .22s linear; }
+.mala__ink--dark { position: absolute; left: 0; right: 0; top: 0; text-align: center; color: var(--arakku-deep); opacity: 0; text-shadow: 0 0 .14em rgba(255, 242, 196, .85), 0 0 .45em rgba(250, 214, 110, .6); }
+.is-inked .mala__ink { opacity: 0; }
+.is-inked .mala__ink--dark { opacity: 1; }
+.mala__hint { position: relative; z-index: 1; display: block; margin-top: calc(var(--u) * 1.2); max-width: calc(var(--u) * 31); font-size: max(11px, calc(var(--u) * 3.05)); line-height: 1.18; font-weight: 500; color: rgba(251, 244, 228, .9); text-wrap: balance; }
+.is-inked .mala__hint { color: rgba(60, 7, 16, .96); text-shadow: 0 0 .5em rgba(255, 242, 196, .8); }
+/* the mala: a real ring in space. The masks dim the far side and hide the beads that pass behind the lamp. */
+.mala__fog { -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .5) 0, rgba(0, 0, 0, .5) 34%, #000 56%); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .5) 0, rgba(0, 0, 0, .5) 34%, #000 56%); }
+.mala__scene { perspective: calc(var(--u) * 125); perspective-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(50% + var(--u) * 2), #000 calc(50% + var(--u) * 2)), radial-gradient(circle at 50% 50%, transparent calc(var(--u) * 22 - .5px), #000 calc(var(--u) * 22 + .5px));
+  mask-image: linear-gradient(to bottom, transparent calc(50% + var(--u) * 2), #000 calc(50% + var(--u) * 2)), radial-gradient(circle at 50% 50%, transparent calc(var(--u) * 22 - .5px), #000 calc(var(--u) * 22 + .5px)); }
+.mala__tilt { position: absolute; left: 50%; top: calc(50% + var(--u) * 2); width: 0; height: 0; transform-style: preserve-3d; transform: rotateY(var(--ty, 0deg)) rotateX(calc(60deg + var(--tx, 0deg))); transition: transform .6s var(--ease-out); }
+/* the string turns one bead with each chant, so the bead being chanted is always at the front, nearest you */
+.mala__string { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform: rotateZ(calc(var(--turn, 0) * -1deg)); transition: transform .52s var(--ease-out); }
+/* each bead is a carved seed: a warm brown body, grooves running to its centre (turned differently on every bead), a dark rim and one highlight */
+.mala .bead { position: absolute; left: 0; top: 0; width: calc(var(--u) * 2.8); height: calc(var(--u) * 2.8); margin: calc(var(--u) * -1.4) 0 0 calc(var(--u) * -1.4); border-radius: 50%;
+  background: radial-gradient(circle at 33% 27%, rgba(255, 232, 186, .85) 0, rgba(255, 232, 186, 0) 24%), repeating-conic-gradient(from var(--r, 0deg), rgba(30, 7, 4, 0) 0, rgba(30, 7, 4, .66) 4deg, rgba(30, 7, 4, 0) 9deg, rgba(30, 7, 4, 0) 40deg), radial-gradient(circle at 40% 34%, #cf9560 0, #9a582e 36%, #5b2410 70%, #2c0b07 100%);
+  box-shadow: inset 0 0 0 max(.5px, calc(var(--u) * .14)) rgba(22, 3, 4, .62);
+  transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), 0) rotateZ(calc(var(--turn, 0) * 1deg)) rotateX(-60deg); }
+/* three counting beads of red coral, one at each quarter of the round */
+.mala .bead--mark { width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); margin: calc(var(--u) * -1.7) 0 0 calc(var(--u) * -1.7);
+  background: radial-gradient(circle at 33% 27%, rgba(255, 222, 204, .9) 0, rgba(255, 222, 204, 0) 24%), radial-gradient(circle at 40% 34%, #e6593f 0, var(--kumkum) 36%, #8a1a12 72%, #4a0a08 100%); }
+.mala .bead::before { content: ""; position: absolute; inset: -110%; border-radius: 50%; opacity: 0; background: radial-gradient(circle closest-side, #fffae1 0, rgba(250, 220, 120, .78) 34%, rgba(243, 182, 31, 0) 76%); }
+/* a counted bead: the same carving lit from inside, with a little of its light around it */
+.mala .bead::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 33% 27%, #fffbe8 0, rgba(255, 251, 232, 0) 28%), repeating-conic-gradient(from var(--r, 0deg), rgba(146, 80, 8, 0) 0, rgba(146, 80, 8, .34) 4deg, rgba(146, 80, 8, 0) 9deg, rgba(146, 80, 8, 0) 40deg), radial-gradient(circle at 40% 34%, #ffeaa8 0, var(--manjal-soft) 26%, var(--manjal) 60%, #b87616 100%);
+  box-shadow: inset 0 0 0 max(.5px, calc(var(--u) * .12)) rgba(120, 62, 6, .55), 0 0 calc(var(--u) * 1.4) calc(var(--u) * .15) rgba(246, 176, 48, .62);
+  transition: opacity .28s linear, transform .5s var(--ease-out); }
+.mala .bead.is-lit::after { opacity: 1; }
+.mala .bead.is-now::after { transform: scale(2.1); }
+.mala .bead--mark.is-now::after { transform: scale(1.75); }
+/* a finished round: one wave of light runs round all 108 beads */
+.mala.is-wave .bead::before { animation: mala-wave .26s linear both; animation-delay: calc(var(--d) * 12ms); }
+@keyframes mala-wave { 0% { opacity: 0; transform: scale(.5); } 35% { opacity: 1; transform: scale(1.4); } 100% { opacity: 0; transform: scale(1); } }
+/* the guru bead and its tassel hang at the front */
+.mala__meru { position: absolute; left: 0; top: 0; width: calc(var(--u) * 6.6); height: calc(var(--u) * 6.6); margin: calc(var(--u) * -3.3) 0 0 calc(var(--u) * -3.3); border-radius: 50%; border: max(1px, calc(var(--u) * .4)) solid var(--zari-bright); background: radial-gradient(circle at 40% 34%, #7d2030 0, rgba(60, 7, 16, .92) 78%);
+  transform: translate3d(0, calc(var(--u) * 36), 0) rotateX(-60deg) translateZ(calc(var(--u) * -.8)); }
+.mala__meru::before { content: ""; position: absolute; left: 50%; top: 100%; width: calc(var(--u) * 1.7); height: calc(var(--u) * 2.1); margin-left: calc(var(--u) * -.85); border-radius: calc(var(--u) * .4); background: linear-gradient(90deg, #8f6a22, var(--zari-bright) 45%, #fff0b8 55%, #8f6a22); }
+.mala__meru::after { content: ""; position: absolute; left: 50%; top: calc(100% + var(--u) * 1.8); width: calc(var(--u) * 3); height: calc(var(--u) * 6); margin-left: calc(var(--u) * -1.5); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(90deg, rgba(40, 4, 6, .34) 0, rgba(40, 4, 6, .34) 1px, rgba(40, 4, 6, 0) 1px, rgba(40, 4, 6, 0) calc(var(--u) * .5)), linear-gradient(to bottom, var(--manjal) 0, var(--manjal) 12%, var(--kumkum) 12%, #8e1d16 100%); }
+/* a name has two layers: the letters, and the same letters alight, which is faded in and out over them */
+.mala__name { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 500; line-height: 1.15; opacity: 0; color: #fdeec4; text-shadow: 0 0 .22em rgba(60, 7, 16, .95), 0 0 .7em rgba(60, 7, 16, .82); }
+.mala__name span { display: block; }
+.mala__name .mala__glow { position: absolute; left: 0; top: 0; opacity: 0; color: #fffaf0; text-shadow: 0 0 .2em rgba(255, 222, 130, .95), 0 0 .6em rgba(246, 176, 48, .9), 0 0 1.5em rgba(243, 150, 31, .55); }
+.mala__name--far { color: #f2c869; }
+.mala__name--far .mala__glow { color: #fde9ae; }
+.mala .s-en { font-family: var(--display); }
+/* without motion, the name of the chant stands above the lamp */
+.mala__still { position: absolute; z-index: 3; left: 50%; top: calc(var(--u) * 10.5); transform: translate(-50%, -50%); white-space: nowrap; font-weight: 500; line-height: 1; color: var(--manjal-soft); pointer-events: none; text-shadow: 0 0 .3em rgba(60, 7, 16, .95); }
+/* nothing glides while the saved place is being restored */
+.mala:not(.is-ready), .mala:not(.is-ready) *, .mala:not(.is-ready) *::before, .mala:not(.is-ready) *::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .mala, .mala *, .mala *::before, .mala *::after { transition: none !important; animation: none !important; } }
 .japa__tools { display: grid; justify-items: center; gap: .3rem; margin-top: .9rem; }
 .japa__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
 .textbtn { background: none; border: 0; min-height: 2.75rem; padding: .4rem 0; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--zari); text-decoration-thickness: 2px; text-underline-offset: .28em; }
@@ -776,6 +848,8 @@ html:not(.js) .amts { display: none; }
 .build__text > * + * { margin-top: 1.15rem; }
 .build .phases { margin: 0; }
 @media (max-width: 54rem) { .build { grid-template-columns: minmax(0, 1fr); } }
+/* between a tablet and a wide desktop the column beside the text is too narrow for two phases side by side: stack them */
+@media (min-width: 54.01rem) and (max-width: 66rem) { .build .phases { grid-template-columns: minmax(0, 1fr); } .build .phase { min-height: 0; border-radius: 10px; } }
 
 /* phones: sections sit a little closer, and the home page does not repeat the hours and address it has just shown */
 @media (max-width: 47.99rem) {
@@ -818,9 +892,9 @@ html:not(.js) .amts { display: none; }
   .hero__status { animation-delay: .5s; }
   .hero__lede { animation-delay: .7s; }
 }
-/* the bell swings once, quietly, to show it can be rung */
-.bell.is-hint svg { animation: swing-hint 1.5s cubic-bezier(.3, .1, .3, 1); }
-@keyframes swing-hint { 0% { rotate: 0deg; } 22% { rotate: 9deg; } 46% { rotate: -6deg; } 70% { rotate: 3deg; } 100% { rotate: 0deg; } }
+/* a bell dips as if a finger had pressed it, then settles: no words, the picture says it can be rung */
+.bell.is-hint svg { animation: bell-press 1.2s var(--ease-out); }
+@keyframes bell-press { 0% { scale: 1; rotate: 0deg; } 13% { scale: .88; rotate: 0deg; } 38% { scale: 1.03; rotate: 6deg; } 64% { scale: 1; rotate: -3.5deg; } 100% { scale: 1; rotate: 0deg; } }
 /* the green dot breathes while the temple is open */
 .dot { position: relative; }
 [data-open-state="open"] .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 2.8s var(--ease-out) infinite; }
@@ -865,26 +939,6 @@ html.reveal-ready [data-reveal].is-in .frame img, html.reveal-ready .frame[data-
   .faq details[open]::details-content, .after[open]::details-content { block-size: auto; }
 }
 
-/* the garland: each chant sends a ring out from the centre, and the new bead swells */
-.mala .bead { transform-box: fill-box; transform-origin: center; transition: fill .35s, transform .6s var(--ease-out); }
-.mala .bead.is-new { transform: scale(1.75); }
-.mala__core::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--manjal); opacity: 0; pointer-events: none; }
-.mala__core.is-tap::after { animation: ripple .8s var(--ease-out); }
-@keyframes ripple { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(1.24); } }
-.mala__core { transition: transform .45s var(--ease-out), box-shadow .3s; }
-.mala__core:active { transform: scale(.97); transition-duration: .08s; }
-/* the mala turns one bead with each chant, so the bead being chanted always sits in the ring at the top */
-.mala__beads { rotate: calc(var(--turn, 0) * -1deg); }
-.mala.is-ready .mala__beads { transition: rotate .7s var(--ease-out); }
-.mala__hold { position: absolute; left: 50%; top: 3.5%; width: 7.2%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px var(--manjal), 0 0 18px 3px rgba(243, 182, 31, .55); }
-/* the name lifts off the centre and rises with each chant */
-.mala__rise { position: absolute; left: 50%; top: 39%; translate: -50% -50%; white-space: nowrap; pointer-events: none; color: var(--manjal-soft); font-size: clamp(1.05rem, .9rem + 1vw, 1.45rem); line-height: 1.25; animation: name-rise 1.5s var(--ease-out) forwards; }
-@keyframes name-rise { from { opacity: 0; transform: translate(0, 0) scale(.92); } 18% { opacity: .95; } 70% { opacity: .5; } to { opacity: 0; transform: translate(var(--dx, 0), calc(var(--up, 6rem) * -1)) scale(1.06); } }
-/* petals fall over a finished round */
-.mala__petals { position: absolute; inset: 0; pointer-events: none; }
-.mala__petals i { position: absolute; top: -7%; width: .62rem; height: .95rem; border-radius: 60% 60% 55% 55% / 75% 75% 35% 35%; background: var(--manjal); opacity: 0; animation: petal-fall 2.6s var(--ease-in) forwards; }
-.mala__petals i.is-pale { background: var(--malli); }
-@keyframes petal-fall { from { opacity: 0; transform: translateY(0) rotate(0deg); } 12% { opacity: 1; } 78% { opacity: 1; } to { opacity: 0; transform: translateY(var(--drop, 20rem)) rotate(var(--spin, 200deg)); } }
 
 /* the give bar on phones rises like a sheet */
 @media (max-width: 47.99rem) {
@@ -938,10 +992,6 @@ html:not(.js) [data-give-panel] + [data-give-panel] { padding-top: 1.2rem; borde
 .ev-past__summary { align-items: center; }
 .ev-past__summary::after { content: ""; flex: none; width: .6rem; height: .6rem; margin: 0 .35rem .25rem auto; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg); transition: transform .2s var(--ease); }
 .ev-past[open] > .ev-past__summary::after { transform: rotate(-135deg); margin-bottom: -.2rem; }
-/* between phone and wide desktop the bell sits close to the arch: the picture alone says what it is */
-@media (min-width: 54.01rem) and (max-width: 80rem) { .bell span { display: none; } }
-.bell__short { display: none; }
-@media (max-width: 54rem) { .bell__long { display: none; } .bell__short { display: block; } }
 /* three ways to give sit three across on a wide screen, rather than two and an empty space */
 @media (min-width: 62rem) { .ways:has(> .way:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* stacked buttons on a phone fill their row, so a wrapped pair is not ragged */
@@ -954,7 +1004,20 @@ html:not(.js) [data-give-panel] + [data-give-panel] { padding-top: 1.2rem; borde
 .bell::before, .bell::after { content: ""; position: absolute; left: 50%; top: calc(var(--bw) * .86 + .3rem); width: calc(var(--bw) * 1.1); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--manjal-soft); opacity: 0; pointer-events: none; }
 .bell.is-ringing::before { animation: bell-wave 1.15s var(--ease-out); }
 .bell.is-ringing::after { animation: bell-wave 1.15s var(--ease-out) .2s; }
-.bell.is-hint::before { animation: bell-wave 1.5s var(--ease-out) .1s; }
+/* the cue: where the finger would land, a small ring appears and a wider one leaves it */
+.bell.is-hint::before { animation: bell-wave 1.3s var(--ease-out) .12s; }
+.bell.is-hint::after { animation: bell-touch 1.1s var(--ease-out) .06s; }
+@keyframes bell-touch { 0% { opacity: 0; transform: scale(.32); } 16% { opacity: .9; transform: scale(.42); } 100% { opacity: 0; transform: scale(1.05); } }
+/* a mouse over a bell tips it and shows the ring, the same promise as the cue */
+@media (hover: hover) {
+  .bell svg { transition: scale .45s var(--ease-out), rotate .6s var(--ease-out); }
+  .bell--l:hover svg { rotate: 7deg; }
+  .bell--r:hover svg { rotate: -7deg; }
+  .bell::before { transition: opacity .35s, transform .5s var(--ease-out); }
+  .bell:hover::before { opacity: .5; transform: scale(1.05); }
+}
+/* with motion turned off the cue is a still ring, until a bell has been rung */
+@media (prefers-reduced-motion: reduce) { [data-darshan]:not(.is-rung) .bell::before { opacity: .42; } }
 @keyframes bell-wave { from { opacity: .85; transform: scale(.75); } to { opacity: 0; transform: scale(2.4); } }
 /* and the light behind the murti answers it */
 [data-darshan].is-rung .hero__glow { animation: glow-answer 1.7s var(--ease-out); }

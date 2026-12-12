@@ -145,19 +145,23 @@
     var img = $('.arch__img img', darshan);
     var open = function () {
       darshan.classList.add('is-open');
-      // once the curtain has parted the bell sways, silently, to show it can be rung:
-      // a few times, some seconds apart, and never again once someone has rung it
-      var bell = $('[data-bell]', darshan), hints = 0;
+      // once the curtain has parted the two bells take turns to dip, silently, as if a finger had pressed them,
+      // to show they can be rung: only while the shrine is on screen, a few times, and never again once one has been rung
+      var bells = $$('[data-bell]', darshan), hints = 0, shown = true;
+      if (bells.length && 'IntersectionObserver' in win) {
+        new win.IntersectionObserver(function (e) { shown = e[e.length - 1].isIntersecting; }, { threshold: 0.35 }).observe(darshan);
+      }
       var hint = function () {
-        if (bell.hasAttribute('data-rung') || hints >= 5) return;
-        hints++;
-        if (!bell.classList.contains('is-ringing')) {
+        if (hints >= 8 || bells.some(function (b) { return b.hasAttribute('data-rung'); })) return;
+        var bell = bells[hints % bells.length];
+        if (shown && !doc.hidden) {
+          hints++;
           bell.classList.add('is-hint');
-          win.setTimeout(function () { bell.classList.remove('is-hint'); }, 1700);
+          win.setTimeout(function () { bell.classList.remove('is-hint'); }, 1400);
         }
-        win.setTimeout(hint, 8000);
+        win.setTimeout(hint, 4200);
       };
-      if (bell && !reduced) win.setTimeout(hint, 2900);
+      if (bells.length && !reduced) win.setTimeout(hint, 2900);
     };
     if (reduced || !img) open();
     else {
@@ -368,7 +372,7 @@
   $$('[data-bell]').forEach(function (bell) {
     var shrine = bell.closest ? bell.closest('[data-darshan]') : null;
     bell.addEventListener('click', function () {
-      ring(0.55);
+      ring(0.55, +bell.getAttribute('data-pitch') || 0);   // the two bells are tuned a fourth apart
       haptic([28, 46, 14]);   // the strike, then its echo
       bell.setAttribute('data-rung', '');
       bell.classList.remove('is-ringing', 'is-hint');
@@ -410,34 +414,34 @@
   /* ---------- the garland of 108: one round of Sri Rama Jayam ---------- */
   var mala = $('[data-mala]');
   if (mala && $('[data-mala-beads]', mala) && $('[data-mala-tap]', mala) && $('[data-mala-count]')) {
-    var TOTAL = 108, STEP = 360 / TOTAL, BEAT = 2000, KEY = 'syht-japa', KEY_ROUNDS = 'syht-japa-rounds';
-    // the name in the four scripts of the footer, one for each quarter of a round
-    var NAMES = [['ta', 's-ta', 'ஸ்ரீ ராம ஜெயம்'], ['te', 's-te', 'శ్రీ రామ జయం'], ['kn', 's-kn', 'ಶ್ರೀ ರಾಮ ಜಯಂ'], ['hi', 's-hi', 'श्री राम जयम्']];
-    var beadsBox = $('[data-mala-beads]', mala), tap = $('[data-mala-tap]', mala), scriptEl = $('[data-mala-script]', mala);
-    var countEl = $('[data-mala-count]'), hint = $('[data-mala-hint]'), live = $('[data-mala-live]');
+    var TOTAL = 108, STEP = 360 / TOTAL, BEAT = 2000, REST = 1600, R = 36, KEY = 'syht-japa', KEY_ROUNDS = 'syht-japa-rounds';
+    var ARRIVE = 'cubic-bezier(.16,1,.3,1)';
+    // the name in five writings, in the order they are chanted: language, font class, the words, size in hundredths of the stage
+    var NAMES = [['ta', 's-ta', 'ஸ்ரீ ராம ஜெயம்', 6.5], ['en', 's-en', 'Sri Rama Jayam', 7.1], ['te', 's-te', 'శ్రీ రామ జయం', 6.8], ['hi', 's-hi', 'श्री राम जयम्', 7.5], ['kn', 's-kn', 'ಶ್ರೀ ರಾಮ ಜಯಂ', 6.8]];
+    var stringEl = $('[data-mala-beads]', mala), tap = $('[data-mala-tap]', mala), twin = $('[data-mala-twin]', mala);
+    var countEl = $('[data-mala-count]'), numEl = $('.mala__count', mala), hint = $('[data-mala-hint]'), live = $('[data-mala-live]');
     var doneBox = $('[data-mala-done]'), roundEl = $('[data-mala-round]');
     var soundBtn = $('[data-mala-sound]'), resetBtn = $('[data-mala-reset]'), autoBtn = $('[data-mala-auto]');
-    var lotusBox = $('[data-mala-lotus]', mala), petalsOpen = [], lastRise = 0;
-    var beads = [], count = 0, rounds = 0, turn = 0, timer = 0, restAt = 0, quarter = -1, sound = false;
-    var NS = 'http://www.w3.org/2000/svg';
-    for (var b = 0; b < TOTAL; b++) {
-      var a = (b / TOTAL) * Math.PI * 2 - Math.PI / 2;
-      var c = doc.createElementNS(NS, 'circle');
-      c.setAttribute('class', 'bead');
-      c.setAttribute('cx', (200 + Math.cos(a) * 186).toFixed(2));
-      c.setAttribute('cy', (200 + Math.sin(a) * 186).toFixed(2));
-      c.setAttribute('r', b % 27 === 0 ? '6.4' : '5');
-      beadsBox.appendChild(c);
-      beads.push(c);
+    var nearEl = $('[data-mala-near]', mala), farEl = $('[data-mala-far]', mala), still = $('[data-mala-still]', mala);
+    var pulseEl = $('.mala__pulse', mala), flareEl = $('.mala__flare', mala);
+    var beads = [], count = 0, rounds = 0, turn = 0, timer = 0, restAt = 0, sound = false, waits = [];
+    var S = mala.style, canMove = !reduced && !!mala.animate && !!nearEl && !!farEl;
+
+    // 108 beads on a ring. Bead i sits i steps to the left of the front, so each chant turns the
+    // string one step and the next bead arrives at the front, nearest the viewer.
+    var frag = doc.createDocumentFragment();
+    for (var b = 1; b <= TOTAL; b++) {
+      var ang = b * STEP * Math.PI / 180, bead = doc.createElement('i');
+      bead.className = b % 27 === 0 && b < TOTAL ? 'bead bead--mark' : 'bead';
+      bead.style.cssText = '--x:' + (-R * Math.sin(ang)).toFixed(3) + ';--y:' + (R * Math.cos(ang)).toFixed(3) + ';--r:' + ((b * 67) % 40) + 'deg';
+      frag.appendChild(bead);
+      beads[b] = bead;
     }
-    // twelve petals around the centre; each opens after nine chants, on the side where the lit beads gather
-    for (var k = 0; lotusBox && k < 12; k++) {
-      var leaf = doc.createElementNS(NS, 'path');
-      leaf.setAttribute('d', 'M200 86 C160 68 166 44 200 28 C234 44 240 68 200 86Z');
-      leaf.setAttribute('transform', 'rotate(' + -(k * 30 + 15) + ' 200 200)');
-      lotusBox.appendChild(leaf);
-      petalsOpen.push(leaf);
-    }
+    stringEl.appendChild(frag);
+    var size = function () { var w = mala.clientWidth; if (w) S.setProperty('--u', (w / 100) + 'px'); };
+    size();
+    if ('ResizeObserver' in win) new win.ResizeObserver(size).observe(mala); else win.addEventListener('resize', size);
+
     var recall = function (key, most) {
       try { return Math.max(0, Math.min(most, parseInt(win.localStorage.getItem(key), 10) || 0)); } catch (e) { return 0; }
     };
@@ -447,28 +451,48 @@
     count = recall(KEY, TOTAL);
     rounds = recall(KEY_ROUNDS, 99999);
     if (count >= TOTAL && rounds < 1) rounds = 1;
-    turn = count * STEP;   // the mala turns one bead for each chant, so the next bead is always at the top
+    turn = count;   // the string has turned one bead for each chant
 
-    var paint = function (fresh) {
-      var full = count >= TOTAL;
-      beads.forEach(function (el, i) {
-        el.classList.toggle('is-lit', i < count);
-        el.classList.toggle('is-new', !!fresh && i === count - 1);
-      });
-      petalsOpen.forEach(function (el, i) { el.classList.toggle('is-open', count >= (i + 1) * 9); });
-      countEl.textContent = String(count);
-      tap.classList.toggle('is-full', full);
-      mala.style.setProperty('--turn', turn.toFixed(3));
-      var q = Math.min(NAMES.length - 1, Math.floor(count / 27));
-      if (scriptEl && q !== quarter) {
-        quarter = q;
-        scriptEl.lang = NAMES[q][0];
-        scriptEl.className = 'mala__script ' + NAMES[q][1];
-        scriptEl.textContent = NAMES[q][2];
+    // 108 places for rays. Each chant lights the next one about a golden angle further round,
+    // so the sun fills in evenly from every side and no ray moves once it is lit.
+    var rayPaint = function (n) {
+      if (!n) return 'none';
+      var lit = [], out = [], G = 'rgba(248,213,113,.8) ', T = 'rgba(248,213,113,0) ';
+      for (var i = 0; i < n; i++) lit[(i * 41) % TOTAL] = 1;
+      for (var j = 0; j < TOTAL; j++) if (lit[j]) {
+        var a = j * STEP;
+        out.push(T + a.toFixed(2) + 'deg', G + (a + .4).toFixed(2) + 'deg', G + (a + 1.4).toFixed(2) + 'deg', T + (a + 1.8).toFixed(2) + 'deg');
       }
+      return 'conic-gradient(from -.9deg,' + out.join(',') + ')';
+    };
+
+    var paint = function () {
+      var full = count >= TOTAL, c = count / TOTAL, gold = c * c * c, ember = count ? Math.min(1, .24 + 3.2 * c) : 0;
+      for (var e = 1; e <= TOTAL; e++) {
+        var d = ((turn - e) % TOTAL + TOTAL) % TOTAL;
+        beads[e].classList.toggle('is-lit', d < count);
+        beads[e].classList.toggle('is-now', d === 0 && count > 0);
+      }
+      S.setProperty('--turn', (turn * STEP).toFixed(3));
+      // the charge of the lamp: an ember that widens from the centre, then the whole sphere fills with gold,
+      // and its light reaches further over the stage and into the ring of the mala
+      S.setProperty('--full', gold.toFixed(3));
+      S.setProperty('--ember', ember.toFixed(3));
+      S.setProperty('--emberk', (.6 + .95 * Math.pow(c, .8)).toFixed(3));
+      S.setProperty('--halo', count ? (.3 + .6 * c).toFixed(3) : '0');
+      S.setProperty('--halok', (full ? 1 : .62 + .3 * c).toFixed(3));
+      S.setProperty('--rayo', count ? (.4 + .5 * c).toFixed(3) : '0');
+      S.setProperty('--rayg', rayPaint(count));
+      S.setProperty('--wash', count ? (.2 + .72 * c).toFixed(3) : '0');
+      S.setProperty('--pool', count ? (.16 + .8 * c).toFixed(3) : '0');
+      // past this much light behind the numeral, maroon ink reads better than cream
+      tap.classList.toggle('is-inked', 1 - (1 - gold) * (1 - .95 * ember) >= .5);
+      tap.classList.toggle('is-full', full);
+      countEl.textContent = String(count);
+      if (twin) twin.textContent = String(count);
       if (hint) {
         hint.textContent = full ? (Date.now() < restAt ? 'Jai Sri Ram' : 'Tap for another round')
-          : count ? (TOTAL - count) + ' to go' : timer ? 'Chant aloud' : 'Tap to chant Sri Rama Jayam';
+          : count ? (TOTAL - count) + ' to go' : timer ? 'Chant aloud' : 'Tap to chant Sri\u00a0Rama\u00a0Jayam';
       }
       if (doneBox) {
         doneBox.hidden = !full;
@@ -478,40 +502,133 @@
       keep(KEY, count);
     };
 
-    // the name lifts off the centre and rises with each chant
-    var rise = function (name) {
-      var now = Date.now();
-      if (reduced || now - lastRise < 420) return;   // quick chanting sends up a few names, not a blur
-      lastRise = now;
-      var s = doc.createElement('span');
-      s.className = 'mala__rise ' + name[1];
-      s.lang = name[0];
-      s.setAttribute('aria-hidden', 'true');
-      s.textContent = name[2];
-      s.style.setProperty('--dx', (count % 2 ? -1 : 1) * (6 + (count % 5) * 4) + 'px');
-      s.style.setProperty('--up', Math.round(mala.offsetHeight * 0.25) + 'px');   // it fades before it reaches the beads
-      s.addEventListener('animationend', function () { s.remove(); });
-      mala.appendChild(s);
-      var all = mala.querySelectorAll('.mala__rise');
-      if (all.length > 3) all[0].remove();
+    /* The names. Nothing is on the stage until a chant. Then three, four or five names leave the lamp,
+       each in a different writing, come to rest around it at different depths, light up, and fade.
+       Places a name can rest, in hundredths of the stage: [x, y, smallest size, largest size].
+       The first six are near the viewer, in front of the mala: one row to itself above and one below
+       (places 0 and 3, for the largest name), and two staggered pairs. The last four are far: smaller,
+       dimmer, and drawn behind the lamp and the mala, so they come out from behind the lamp's rim. */
+    var SLOTS = [[50, 9.5, .94, 1], [27, 19.6, .86, .86], [73, 23, .86, .86], [50, 92, .9, 1], [26, 78.6, .86, .86], [74, 82, .86, .86],
+                 [16, 34, .56, .68], [84, 34, .56, .68], [15, 67.5, .56, .68], [85, 67.5, .56, .68]];
+    var NEAR = 6, POOL = 14, IN = 300, OUT = 520, DRIFT = 2.8, pool = [], born = 0, lastChant = -1e9;
+    var rnd = function (lo, hi) { return lo + Math.random() * (hi - lo); };
+    var clamp = function (v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; };
+    var shuffle = function (list) {
+      for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
+      return list;
     };
-
-    // a finished round is showered with petals
-    var petals = function () {
-      if (reduced) return;
-      var box = doc.createElement('span'), drop = Math.round(mala.offsetHeight * 1.08);
-      box.className = 'mala__petals';
-      box.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 24; i++) {
-        var p = doc.createElement('i');
-        if (i % 3 === 0) p.className = 'is-pale';
-        p.style.cssText = 'left:' + (3 + (i * 37) % 94) + '%;--drop:' + (drop - (i % 4) * 28) + 'px;--spin:' +
-          ((i % 2 ? 1 : -1) * (140 + (i * 53) % 220)) + 'deg;animation-delay:' + ((i * 131) % 1100) + 'ms;animation-duration:' +
-          (2300 + (i * 97) % 900) + 'ms';
-        box.appendChild(p);
+    for (var p = 0; canMove && p < POOL; p++) {
+      var el = doc.createElement('b'), tx = doc.createElement('span'), gl = doc.createElement('span');
+      el.className = 'mala__name'; gl.className = 'mala__glow';
+      el.appendChild(tx); el.appendChild(gl); nearEl.appendChild(el);
+      pool.push({ el: el, tx: tx, gl: gl, an: null, ag: null, alive: false, slot: -1, born: 0, fadeAt: 0 });
+    }
+    var stopName = function (it) {
+      if (it.an) { it.an.onfinish = null; it.an.cancel(); it.ag.cancel(); }
+      it.alive = false; it.slot = -1;
+    };
+    var takeName = function () {
+      var oldest = pool[0], i;
+      for (i = 0; i < POOL; i++) if (!pool[i].alive) return pool[i];
+      for (i = 1; i < POOL; i++) if (pool[i].born < oldest.born) oldest = pool[i];
+      stopName(oldest);
+      return oldest;
+    };
+    // one name: writing k, resting at SLOTS[slot], starting after `delay`, readable for `hold`
+    var emit = function (k, slot, delay, hold, lead) {
+      var it = takeName(), u1 = mala.clientWidth / 100, P = SLOTS[slot], far = slot >= NEAR;
+      it.alive = true; it.slot = slot; it.born = ++born;
+      it.el.lang = NAMES[k][0]; it.tx.textContent = it.gl.textContent = NAMES[k][2];
+      it.el.className = 'mala__name ' + NAMES[k][1] + (far ? ' mala__name--far' : '');
+      it.el.style.fontSize = (NAMES[k][3] * (lead ? P[3] : rnd(P[2], P[3])) * u1).toFixed(2) + 'px';
+      (far ? farEl : nearEl).appendChild(it.el);
+      var w = it.el.offsetWidth / u1, h = it.el.offsetHeight / u1, hw = w * .54 + 1.2, hh = h * .54 + 1;
+      var x = P[0] + rnd(-1.5, 1.5), y = P[1] + rnd(-.6, .6) * (far ? 2 : 1);
+      var dx = x - 50, dy = y - 50, d = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / d, uy = dy / d;
+      // its resting place leaves room for the drift and the growth, so it never leaves the stage
+      x = clamp(x, hw - Math.min(0, ux * DRIFT), 100 - hw - Math.max(0, ux * DRIFT));
+      y = clamp(y, hh - Math.min(0, uy * DRIFT), 100 - hh - Math.max(0, uy * DRIFT));
+      var r0 = far ? 9 : 17, op = far ? .7 : 1, T = IN + hold + OUT, t1 = IN / T, t2 = (IN + hold) / T;
+      var at = function (px, py, sc) {
+        return 'translate(' + (px * u1).toFixed(1) + 'px,' + (py * u1).toFixed(1) + 'px) translate(-50%,-50%) scale(' + sc + ')';
+      };
+      var an = it.el.animate([
+        { offset: 0, opacity: 0, transform: at(50 + ux * r0, 50 + uy * r0, .4), easing: ARRIVE },
+        { offset: t1, opacity: op, transform: at(x, y, 1), easing: 'linear' },
+        { offset: t2, opacity: op, transform: at(x + ux * 1.2, y + uy * 1.2, far ? .985 : 1.03), easing: 'cubic-bezier(.4,0,1,1)' },
+        { offset: 1, opacity: 0, transform: at(x + ux * DRIFT, y + uy * DRIFT, far ? .96 : 1.07) }
+      ], { duration: T, delay: delay, fill: 'both' });
+      var ag = it.gl.animate([
+        { offset: 0, opacity: 0 },
+        { offset: t1, opacity: .1 },
+        { offset: t1 + (t2 - t1) * .6, opacity: 1 },
+        { offset: 1, opacity: .85 }
+      ], { duration: T, delay: delay, fill: 'both' });
+      it.an = an; it.ag = ag; it.fadeAt = delay + IN + hold;
+      an.onfinish = function () { an.cancel(); ag.cancel(); if (it.an === an) { it.alive = false; it.slot = -1; } };
+    };
+    // names still on the stage give way to the new ones; when the chants come quickly they go straight to their fading
+    var hurry = function (atOnce) {
+      for (var i = 0; i < pool.length; i++) if (pool[i].alive) {
+        var it = pool[i];
+        if (atOnce && it.an.currentTime < it.fadeAt) { it.an.currentTime = it.fadeAt; it.ag.currentTime = it.fadeAt; }
+        it.an.playbackRate = it.ag.playbackRate = atOnce ? 2 : 2.6;
       }
-      mala.appendChild(box);
-      win.setTimeout(function () { box.remove(); }, 4800);
+    };
+    var burst = function (k) {
+      var now = Date.now(), quick = now - lastChant < 300, n = quick ? 2 : 3 + Math.floor(Math.random() * 3), i;
+      lastChant = now;
+      hurry(quick);
+      var busy = [], near = [], away = [];
+      for (i = 0; i < pool.length; i++) if (pool[i].alive) busy[pool[i].slot] = 1;
+      for (i = 0; i < SLOTS.length; i++) if (!busy[i]) (i < NEAR ? near : away).push(i);
+      shuffle(near); shuffle(away);
+      // the writing of this chant is the largest and nearest, in a row of its own when one is free;
+      // the others are drawn from the other four writings
+      var own = near.filter(function (s) { return s === 0 || s === 3; }), lead = own.length ? own[0] : near.length ? near[0] : Math.random() < .5 ? 0 : 3;
+      near = near.filter(function (s) { return s !== lead; });
+      var rest = shuffle(near.concat(away.slice(0, 2))), others = shuffle([0, 1, 2, 3, 4].filter(function (j) { return j !== k; }));
+      emit(k, lead, 0, rnd(950, 1150), true);
+      for (i = 0; i < n - 1 && i < rest.length; i++) emit(others[i], rest[i], 80 + i * 85 + rnd(0, 50), rnd(800, 1100), false);
+    };
+    var clearMoments = function () {
+      waits.forEach(function (t) { win.clearTimeout(t); }); waits = [];
+      for (var i = 0; i < pool.length; i++) if (pool[i].alive) stopName(pool[i]);
+      mala.classList.remove('is-wave');
+    };
+    // a finished round: a wave of light round all 108 beads, all five writings in front together, then five more further off
+    var finale = function () {
+      for (var e = 1; e <= TOTAL; e++) beads[e].style.setProperty('--d', ((turn - e) % TOTAL + TOTAL) % TOTAL);
+      mala.classList.add('is-wave');
+      waits.push(win.setTimeout(function () { mala.classList.remove('is-wave'); }, TOTAL * 12 + 500));
+      hurry(false);
+      var front = shuffle([0, 1, 2, 4, 5]), again = shuffle([0, 1, 2, 3, 4]);
+      for (var i = 0; i < 5; i++) emit(i, front[i], 140 + i * 110, 1500, true);
+      waits.push(win.setTimeout(function () {
+        var away = shuffle([6, 7, 8, 9]);
+        for (var j = 0; j < 4; j++) emit(again[j], away[j], j * 90, 1200, false);
+        emit(again[4], 3, 360, 1300, true);
+      }, 700));
+    };
+    var showStill = function (k) {
+      if (!still) return;
+      still.lang = NAMES[k][0]; still.className = 'mala__still ' + NAMES[k][1]; still.textContent = NAMES[k][2];
+      still.style.fontSize = (NAMES[k][3] * mala.clientWidth / 100).toFixed(2) + 'px';
+      still.hidden = false;
+    };
+    // the lamp answers every chant at once: a ring of light, a warm flush over the stage, and the numeral swells
+    var pulseAnim = null, flareAnim = null, bumpAnim = null;
+    var answer = function (big) {
+      if (pulseAnim) pulseAnim.cancel();
+      if (flareAnim) flareAnim.cancel();
+      if (bumpAnim) bumpAnim.cancel();
+      if (pulseEl) pulseAnim = pulseEl.animate([
+        { opacity: 0, transform: 'scale(.8)' },
+        { opacity: big ? 1 : .85, transform: 'scale(.9)', offset: .2 },
+        { opacity: 0, transform: 'scale(' + (big ? 1.18 : 1.06) + ')' }
+      ], { duration: big ? 1500 : 460, easing: ARRIVE });
+      if (flareEl) flareAnim = flareEl.animate([{ opacity: 0 }, { opacity: big ? 1 : .6, offset: .16 }, { opacity: 0 }], { duration: big ? 1900 : 640, easing: ARRIVE });
+      if (numEl) bumpAnim = numEl.animate([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 280, easing: ARRIVE });
     };
 
     var stopAuto = function () {
@@ -521,21 +638,19 @@
 
     var chant = function (byHand) {
       if (count >= TOTAL) return;
-      var name = NAMES[Math.min(NAMES.length - 1, Math.floor(count / 27))];
+      var k = count % NAMES.length;   // Tamil, English, Telugu, Hindi, Kannada, and round again
       count++;
-      turn += STEP;
+      turn++;
       var full = count === TOTAL;
-      if (full) { rounds++; keep(KEY_ROUNDS, rounds); restAt = Date.now() + 1600; stopAuto(); }
-      paint(true);
-      // a ring goes out from the centre, and phones that can give a small tap in the hand
-      tap.classList.remove('is-tap'); void tap.offsetWidth; tap.classList.add('is-tap');
-      rise(name);
+      if (full) { rounds++; keep(KEY_ROUNDS, rounds); restAt = Date.now() + REST; stopAuto(); }
+      paint();
+      if (canMove) { if (still) still.hidden = true; answer(full); if (full) finale(); else burst(k); }
+      else showStill(k);
       if (byHand) haptic(full ? [30, 60, 30, 60, 50] : 8);   // a bead under the thumb
       if (full) {
         ring(0.5); win.setTimeout(function () { ring(0.35, 622); }, 420);
-        petals();
         if (live) live.textContent = 'One hundred and eight. ' + (rounds > 1 ? rounds + ' rounds' : 'One round') + ' complete.';
-        win.setTimeout(function () { paint(false); }, 1700);
+        win.setTimeout(paint, REST + 100);
       } else {
         if (sound) { if (count % 27 === 0) ring(0.32); else tick(); }
         if (live && count % 27 === 0) live.textContent = count + ' of 108';
@@ -545,27 +660,29 @@
     tap.addEventListener('click', function () {
       if (count < TOTAL) { chant(true); return; }
       if (Date.now() < restAt) return;   // a moment to take in the finished round before the next one
+      clearMoments();
       count = 0;                         // the mala has come full circle, so the next round starts where it rests
-      paint(false);
+      if (still) still.hidden = true;
+      paint();
       if (live) live.textContent = 'Round ' + (rounds + 1) + '.';
     });
 
     if (autoBtn) {
       // chant aloud and the mala keeps count, one bead every two seconds
       autoBtn.addEventListener('click', function () {
-        if (timer) { stopAuto(); paint(false); return; }
-        if (count >= TOTAL) count = 0;
+        if (timer) { stopAuto(); paint(); return; }
+        if (count >= TOTAL) { clearMoments(); count = 0; }
         timer = win.setInterval(function () { chant(false); }, BEAT);
         autoBtn.setAttribute('aria-pressed', 'true');
         autoBtn.textContent = 'Pause the count';
-        paint(false);
+        paint();
         if (live) live.textContent = 'Counting one chant every two seconds.';
       });
       // the count waits when the page is put away or the garland is scrolled out of sight
-      doc.addEventListener('visibilitychange', function () { if (doc.hidden && timer) { stopAuto(); paint(false); } });
+      doc.addEventListener('visibilitychange', function () { if (doc.hidden && timer) { stopAuto(); paint(); } });
       if ('IntersectionObserver' in win) {
         new win.IntersectionObserver(function (seen) {
-          if (timer && !seen[seen.length - 1].isIntersecting) { stopAuto(); paint(false); }
+          if (timer && !seen[seen.length - 1].isIntersecting) { stopAuto(); paint(); }
         }).observe(mala);
       }
     }
@@ -576,15 +693,30 @@
     });
     if (resetBtn) resetBtn.addEventListener('click', function () {
       stopAuto();
-      // the mala turns back to its first bead by the shorter way round
-      if (count < TOTAL) turn += count <= TOTAL / 2 ? -count * STEP : (TOTAL - count) * STEP;
-      count = 0;
-      paint(false);
+      clearMoments();
+      count = 0;   // the string stays where it is: the bead at the front is the new first bead
+      if (still) still.hidden = true;
+      paint();
       if (live) live.textContent = 'Garland cleared.';
       tap.focus();
     });
-    paint(false);
-    // the turn is animated only after the saved place has been restored
+
+    // the mala leans a few degrees after the pointer, or a finger resting on it
+    if (canMove) {
+      var px = 0, py = 0, raf = 0;
+      var aim = function () { raf = 0; S.setProperty('--ty', (px * 6).toFixed(2) + 'deg'); S.setProperty('--tx', (-py * 4).toFixed(2) + 'deg'); };
+      var lean = function (x, y) { px = x; py = y; if (!raf) raf = win.requestAnimationFrame(aim); };
+      mala.addEventListener('pointermove', function (e) {
+        var r = mala.getBoundingClientRect();
+        lean(clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1));
+      }, { passive: true });
+      mala.addEventListener('pointerleave', function () { lean(0, 0); });
+      mala.addEventListener('pointercancel', function () { lean(0, 0); });
+      mala.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lean(0, 0); });
+    }
+
+    paint();
+    // the turn and the light are animated only after the saved place has been restored
     win.requestAnimationFrame(function () { win.requestAnimationFrame(function () { mala.classList.add('is-ready'); }); });
   }
 })();

@@ -96,7 +96,7 @@
           <span class="curtain curtain--r" aria-hidden="true"></span>
         </div></div></div>
       </figure>
-      <button class="bell" type="button" data-bell aria-label="Ring the bell (plays a sound)">
+      <button class="bell bell--l" type="button" data-bell aria-label="Ring the bell on the left (plays a sound)">
         <svg viewBox="0 0 64 100" aria-hidden="true">
           <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8f6a1f"/><stop offset=".35" stop-color="#f1d27a"/><stop offset=".6" stop-color="#c79a3a"/><stop offset="1" stop-color="#7d5a17"/></linearGradient></defs>
           <path d="M32 0v17" stroke="#c79a3a" stroke-width="3" fill="none"/>
@@ -106,7 +106,17 @@
           <path d="M14 46h36M12.500 60h39" stroke="#7d5a17" stroke-width="1.400" opacity=".7" fill="none"/>
           <circle cx="32" cy="87" r="6.500" fill="#8f6a1f"/>
         </svg>
-        <span class="bell__long">Ring the bell</span><span class="bell__short">Tap to ring</span>
+      </button>
+      <button class="bell bell--r" type="button" data-bell data-pitch="622" aria-label="Ring the bell on the right (plays a sound)">
+        <svg viewBox="0 0 64 100" aria-hidden="true">
+          <defs><linearGradient id="brass-r" x1="0" x2="1"><stop offset="0" stop-color="#8f6a1f"/><stop offset=".35" stop-color="#f1d27a"/><stop offset=".6" stop-color="#c79a3a"/><stop offset="1" stop-color="#7d5a17"/></linearGradient></defs>
+          <path d="M32 0v17" stroke="#c79a3a" stroke-width="3" fill="none"/>
+          <circle cx="32" cy="20" r="5.5" fill="none" stroke="#e6c066" stroke-width="3"/>
+          <path d="M32 25c-12 0-17 11-18 28-.7 11-4 16-9 20h54c-5-4-8.300-9-9-20-1-17-6-28-18-28z" fill="url(#brass-r)"/>
+          <rect x="2" y="72" width="60" height="7" rx="3.5" fill="#b8862b"/>
+          <path d="M14 46h36M12.500 60h39" stroke="#7d5a17" stroke-width="1.400" opacity=".7" fill="none"/>
+          <circle cx="32" cy="87" r="6.500" fill="#8f6a1f"/>
+        </svg>
       </button>
     </div>
   </div>
@@ -280,8 +290,8 @@
   <div class="wrap build">
     <div class="build__text" data-reveal>
       <h2 class="display display--lg">A permanent home for Hanuman</h2>
-      <p class="lede">The temple is in a rented unit. It is too small for the murtis and for many of the rituals, and there is no room for annadanam or a yagam.</p>
-      <p class="prose">The society has now secured land in Langley, BC. Next comes the building, in two phases, at an expected cost of $11 million. Every donor to the expansion receives a Sri Maha Lakshmi coin.</p>
+      <p class="lede">The land is secured. The society now has a property in Langley, BC, where the new temple will stand.</p>
+      <p class="prose">Today the temple is in a rented unit, too small for the murtis and for many of the rituals, with no room for annadanam or a yagam. Next comes the building, in two phases, at an expected cost of $11 million. Every donor to the expansion receives a Sri Maha Lakshmi coin.</p>
       <p><a class="btn btn--maroon btn--lg" href="donate/#expansion">See the plan</a></p>
     </div>
     <div class="phases" data-reveal>
@@ -347,19 +357,21 @@
     <div class="japa__copy" data-reveal>
       <h2 class="display display--lg">A garland of 108</h2>
       <p class="lede">Wherever Rama's name is chanted, it is said, Hanuman is there with folded hands. Chant Sri Rama Jayam, victory to Sri Rama, 108 times: one round of the mala.</p>
-      <p class="japa__how">Tap the centre for each chant, or chant aloud and let the mala keep count.</p>
+      <p class="japa__how">Tap the lamp for each chant, or chant aloud and let the mala keep count.</p>
       <p class="sr-only" aria-live="polite" data-mala-live></p>
     </div>
     <div class="japa__ring">
       <div class="mala" data-mala>
-        <svg class="mala__lotus" viewBox="0 0 400 400" aria-hidden="true"><g data-mala-lotus></g></svg>
-        <svg class="mala__beads" viewBox="0 0 400 400" aria-hidden="true"><circle class="mala__thread" cx="200" cy="200" r="186"/><g data-mala-beads></g></svg>
-        <span class="mala__hold" aria-hidden="true"></span>
+        <div class="mala__aura" aria-hidden="true"><i class="mala__wash"></i><i class="mala__pool"></i><i class="mala__halo"></i><i class="mala__rays"></i><i class="mala__flare"></i><i class="mala__pulse"></i></div>
+        <div class="mala__far" data-mala-far aria-hidden="true"></div>
         <button class="mala__core" type="button" data-mala-tap>
-          <span class="mala__script s-ta" lang="ta" data-mala-script>ஸ்ரீ ராம ஜெயம்</span>
-          <span class="mala__count"><span data-mala-count>0</span><span class="sr-only"> of 108 chants</span></span>
-          <span class="mala__hint" data-mala-hint>Tap to chant Sri Rama Jayam</span>
+          <span class="mala__lamp" aria-hidden="true"><i class="mala__ember"></i><i class="mala__full"></i><i class="mala__gloss"></i></span>
+          <span class="mala__count"><span class="mala__ink"><span data-mala-count>0</span><span class="sr-only"> of 108 chants</span></span><span class="mala__ink mala__ink--dark" aria-hidden="true" data-mala-twin>0</span></span>
+          <span class="mala__hint" data-mala-hint>Tap to chant Sri&nbsp;Rama&nbsp;Jayam</span>
         </button>
+        <div class="mala__fog" aria-hidden="true"><div class="mala__scene"><div class="mala__tilt"><i class="mala__meru"></i><div class="mala__string" data-mala-beads></div></div></div></div>
+        <div class="mala__near" data-mala-near aria-hidden="true"></div>
+        <span class="mala__still" data-mala-still aria-hidden="true" hidden></span>
       </div>
       <div class="japa__status">
         <p class="japa__round" data-mala-round>Round 1</p>
