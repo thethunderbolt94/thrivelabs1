@@ -183,11 +183,11 @@
         <li><span class="reach__k">Call the temple</span><a class="reach__v" href="tel:+17787801914">+1 778-780-1914</a></li>
         <li><span class="reach__k">Write to the temple</span><a class="reach__v" href="mailto:info@yogahanuman.org">info@yogahanuman.org</a></li>
       </ul>
-      <p class="request__hint">Prefer to write it all down first? The form is a quick way to draft the email.</p>
+      <p class="request__hint">Or fill in the form. It writes the email for you, and you send it from your own email app.</p>
     </div>
 
     <div class="givecard request__card">
-      <h3 class="givecard__title">Draft your request</h3>
+      <h3 class="givecard__title">Write to the temple</h3>
       <noscript><p class="givecard__fine">This form needs JavaScript. Please call +1 778-780-1914 or write to info@yogahanuman.org instead.</p></noscript>
       <form class="form" id="seva-form" novalidate>
         <div class="field-row">
@@ -243,7 +243,7 @@
             <label for="sv-where">Where</label>
             <select id="sv-where" name="where">
               <option>At the temple</option>
-              <option>At my home</option>
+              <option>At my home (the temple will confirm)</option>
             </select>
           </div>
           <div class="field-row">
@@ -255,9 +255,9 @@
           <label for="sv-notes">Anything else <span class="opt">optional</span></label>
           <textarea id="sv-notes" name="notes" rows="3"></textarea>
         </div>
-        <button class="btn btn--maroon btn--lg" type="submit">Write the email</button>
+        <button class="btn btn--maroon btn--lg" type="submit">Open my email with this request</button>
         <p class="form__status" data-seva-status role="status" hidden></p>
-        <p class="form__note">This opens your email app with the request written out. Nothing is sent until you press send. If you would rather talk it through, call <a class="link" href="tel:+17787801914">+1 778-780-1914</a>.</p>
+        <p class="form__note">Your email app opens with the request written out. Nothing is sent until you press send there. To talk it through instead, call <a class="link" href="tel:+17787801914">+1 778-780-1914</a>.</p>
       </form>
     </div>
   </div>
@@ -275,18 +275,50 @@
 
 <footer class="foot">
   <div class="temple-edge temple-edge--up" aria-hidden="true"></div>
+  <div class="scroll scroll--foot" data-scroll role="group" aria-label="Salutations">
+  <button class="scroll__pause" type="button" data-scroll-pause aria-pressed="false">Pause the moving words</button>
+  <div class="scroll__track">
+    <ul class="scroll__set">
+      <li>Om Gam Ganapataye Namaha</li>
+      <li>Om Namah Shivaya</li>
+      <li>Om Namo Narayanaya</li>
+      <li>Sri Rama Jayam</li>
+      <li>Om Sri Hanumate Namaha</li>
+      <li>Om Sri Maha Lakshmyai Namaha</li>
+      <li>Jai Sri Ram</li>
+    </ul>
+    <ul class="scroll__set" aria-hidden="true">
+      <li>Om Gam Ganapataye Namaha</li>
+      <li>Om Namah Shivaya</li>
+      <li>Om Namo Narayanaya</li>
+      <li>Sri Rama Jayam</li>
+      <li>Om Sri Hanumate Namaha</li>
+      <li>Om Sri Maha Lakshmyai Namaha</li>
+      <li>Jai Sri Ram</li>
+    </ul>
+    <ul class="scroll__set" aria-hidden="true">
+      <li>Om Gam Ganapataye Namaha</li>
+      <li>Om Namah Shivaya</li>
+      <li>Om Namo Narayanaya</li>
+      <li>Sri Rama Jayam</li>
+      <li>Om Sri Hanumate Namaha</li>
+      <li>Om Sri Maha Lakshmyai Namaha</li>
+      <li>Jai Sri Ram</li>
+    </ul>
+  </div>
+</div>
   <div class="wrap foot__grid">
     <div class="foot__col foot__col--brand">
       <p class="foot__name">Sri Yoga Hanuman Temple</p>
       <p class="foot__scripts" aria-hidden="true">
-        <span lang="hi">हनुमान मंदिर</span>
+        <span lang="hi">श्री योग हनुमान मंदिर</span>
         <span lang="ta" class="s-ta">ஸ்ரீ யோகா ஹனுமான் ஆலயம்</span>
         <span lang="te" class="s-te">శ్రీ యోగ హనుమాన్ దేవాలయం</span>
         <span lang="kn" class="s-kn">ಶ್ರೀ ಯೋಗ ಹನುಮಾನ್ ದೇವಾಲಯ</span>
       </p>
       <p class="foot__small">Shri Hanumath sametha Shiva Vishnu Temple. Founded in 2010 by Shri Rama Shakti Guruji and run by the Sri Yoga Hanuman Cultural Society, a registered charity.</p>
     </div>
-    <div class="foot__col">
+    <div class="foot__col foot__col--said">
       <h2 class="foot__h">Find us</h2>
       <address class="foot__addr">
         #4, 13415 Comber Way<br>Surrey, BC V3W 5V8<br>
@@ -294,7 +326,7 @@
       </address>
       <p><a href="tel:+17787801914">+1 778-780-1914</a><br><a href="mailto:info@yogahanuman.org">info@yogahanuman.org</a></p>
     </div>
-    <div class="foot__col">
+    <div class="foot__col foot__col--said">
       <h2 class="foot__h">Temple hours</h2>
       <dl class="foot__hours">
         <div><dt>Sun, Mon, Thu, Fri</dt><dd>9:30 am to 1 pm<br>3 pm to 8:30 pm</dd></div>
@@ -303,7 +335,7 @@
       </dl>
     </div>
     <div class="foot__col">
-      <h2 class="foot__h">Stay close</h2>
+      <h2 class="foot__h">Follow the temple</h2>
       <ul class="foot__links">
         <li><a href="https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr" target="_blank" rel="noopener">WhatsApp community<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://instagram.com/yogahanumantemplesurrey" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -315,7 +347,7 @@
   </div>
   <div class="wrap foot__base">
     <p>© <span data-year>2026</span> Sri Yoga Hanuman Cultural Society</p>
-    <p class="foot__credit">Designed by <a href="https://thrivelabs.ca" target="_blank" rel="noopener">Thrive Labs<span class="sr-only"> (opens in a new tab)</span></a>. Want something like this for your community? <a href="mailto:suhaas@thrivelabs.ca?subject=Sri%20Yoga%20Hanuman%20Temple%20website">Write to Suhaas</a>.</p>
+    <p class="foot__credit">Designed by <a href="https://thrivelabs.ca" target="_blank" rel="noopener">Thrive Labs<span class="sr-only"> (opens in a new tab)</span></a>. <a href="mailto:suhaas@thrivelabs.ca?subject=Sri%20Yoga%20Hanuman%20Temple%20website">Write to Suhaas</a>.</p>
   </div>
 </footer>
 
