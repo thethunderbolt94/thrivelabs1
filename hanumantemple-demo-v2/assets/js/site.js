@@ -261,25 +261,28 @@
   };
 
   /* ---------- sections settle into place as they are reached ---------- */
-  // Anything already on screen is shown at once. Without this script, or with less motion asked for, nothing is ever hidden.
+  // One rhythm everywhere: a piece rises a short way as it is reached, and pieces reached together follow one another
+  // (--i, read by site.css). Nothing is hidden until the watcher has answered once, and whatever that first look finds
+  // on screen or above it stays as it is: so nothing on screen blinks at load, and if the watcher never answers nothing
+  // is ever hidden. The watch reaches far above the screen, so a piece passed over in a jump or a fast scroll is shown
+  // too. Coming back to the page, without this script, or with less motion asked for, nothing is hidden at all.
   var reveals = $$('[data-reveal]');
-  if (reveals.length && !reduced && 'IntersectionObserver' in win) {
-    var families = [];
-    reveals.forEach(function (el) {
-      if (el.getBoundingClientRect().top < win.innerHeight * 0.94) el.classList.add('is-in');
-      var at = families.indexOf(el.parentNode);   // neighbours follow one another
-      if (at === -1) { families.push(el.parentNode); el.parentNode.revealCount = 0; }
-      el.style.setProperty('--i', String(el.parentNode.revealCount++));
-    });
-    doc.documentElement.classList.add('reveal-ready');
+  var arrival = '';
+  try { arrival = win.performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  if (reveals.length && !reduced && arrival !== 'back_forward' && 'IntersectionObserver' in win) {
+    var looked = false;
     var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
+      var h = win.innerHeight, n = 0;
+      entries.sort(function (a, b) { return reveals.indexOf(a.target) - reveals.indexOf(b.target); }).forEach(function (e) {
+        var r = e.boundingClientRect;
+        if (looked ? !e.isIntersecting : r.top >= h) return;
+        if (looked) e.target.style.setProperty('--i', String(r.bottom > 0 && r.top < h ? Math.min(n++, 4) : 0));
         e.target.classList.add('is-in');
         rio.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
-    reveals.forEach(function (el) { if (!el.classList.contains('is-in')) rio.observe(el); });
+      if (!looked) { looked = true; doc.documentElement.classList.add('reveal-ready'); }
+    }, { rootMargin: '99999px 0px -6% 0px' });
+    reveals.forEach(function (el) { rio.observe(el); });
   }
 
   /* ---------- copy buttons ---------- */
@@ -368,28 +371,72 @@
   /* ---------- a touch you can feel ---------- */
   // Android phones vibrate. Apple does not let a web page vibrate an iPhone. Flipping a hidden switch
   // gave a small tap on iOS 17.4 to 26.4, so that is tried too; where it does nothing, nothing breaks.
-  var hapticSwitch = null;
-  function haptic(pattern) {
+  // Other scripts use it as SYHT.haptic('tick'), and only from inside a tap: a phone ignores it at any other time.
+  var HAPTICS = {
+    tick: 10,                      // a light tap: the main buttons
+    firm: 22,                      // a choice made: an amount, a pooja, a form sent
+    bead: 8,                       // a chant by hand
+    round: [30, 60, 30, 60, 50],   // a round of 108 complete
+    bell: [28, 46, 14]             // the strike of a bell, then its echo
+  };
+  var hapticSwitch = null, lastBuzz = 0;
+  var coarse = win.matchMedia ? win.matchMedia('(pointer: coarse)') : null;
+  function haptic(kind) {
+    var pattern = typeof kind === 'string' ? HAPTICS[kind] : kind;
+    if (!pattern) return false;
+    lastBuzz = Date.now();
     try {
-      if (navigator.vibrate) { navigator.vibrate(pattern); return; }
+      if (navigator.vibrate) return navigator.vibrate(pattern) !== false;
+      if (!coarse || !coarse.matches) return false;   // the switch only does anything on a touch screen
       if (!hapticSwitch) {
+        // made once: out of the layout (display none), never focusable, never read out
         hapticSwitch = doc.createElement('label');
         hapticSwitch.setAttribute('aria-hidden', 'true');
         hapticSwitch.style.display = 'none';
         var sw = doc.createElement('input');
         sw.type = 'checkbox'; sw.setAttribute('switch', ''); sw.tabIndex = -1;
         hapticSwitch.appendChild(sw);
+        // its own click, and the switch's, stop here, so no listener on the page takes them for a tap somewhere else
+        ['click', 'input', 'change'].forEach(function (t) { hapticSwitch.addEventListener(t, function (e) { e.stopPropagation(); }); });
         doc.body.appendChild(hapticSwitch);
       }
       hapticSwitch.click();
-    } catch (e) { /* no haptics: carry on */ }
+      return true;
+    } catch (e) { return false; /* no haptics: carry on */ }
   }
+  window.SYHT.haptic = haptic;
+
+  // The main taps of every page give a light tick, found by what they are rather than wired one by one.
+  // This is the one list. A tap that buzzes in its own way (a bell, the lamp of the garland, a coin) is not
+  // buzzed twice, and two taps closer together than a finger can tell apart give one buzz.
+  // Markup can join in with data-haptic="tick" or "firm", or stay out with data-haptic="off".
+  var TAPS = [
+    '.top__give, .menu__give a, [data-givebar] a, .foot__give',   // Donate in the header; Give in the menu, the give bar and the footer
+    'a.btn[href*="donate/"], a.btn[href*="#monthly"], a.btn[href*="#once"], a.btn[href*="zeffy.com"]',   // every other give button, and every button on to Zeffy
+    '.seg__btn, .copybtn',                        // the give card: "Every month" or "One time", and Copy beside the e-Transfer address
+    '.sevaq__list a, a[data-seva]',               // the home page's three seva tiles, and every seva on the Sevas page
+    '.spot__arrow, .spot__mark, .spot__pause',    // Coming up: the arrows, the marks and Pause
+    '[data-pan-toggle], [data-burger], [data-mala-auto]'   // the panchangam's "See the whole day", the menu, "Count for me"
+  ].join(', ');
+  var FIRM = '.amt, [data-seva-pick], button[type="submit"], input[type="submit"]';   // an amount, a quick pick of a pooja, a form sent
+  var OWN = '[data-bell], [data-mala-tap]';   // these buzz in their own way, below
+  doc.addEventListener('click', function (e) {
+    var t = e.target;
+    if (e.isTrusted === false || !t || !t.closest) return;   // a real tap or key press only, never a click made by a script
+    var hit = t.closest('[data-haptic], ' + OWN + ', ' + FIRM + ', ' + TAPS);
+    if (!hit) return;
+    var kind = hit.getAttribute('data-haptic') || (hit.matches(OWN) ? '' : hit.matches(FIRM) ? 'firm' : 'tick');
+    if (!HAPTICS[kind] || Date.now() - lastBuzz < 120) return;
+    haptic(kind);
+  });
+  // iPhone Safari shows a button's pressed look (:active, the press-in in site.css) only where a touch is listened for
+  doc.addEventListener('touchstart', function () {}, { passive: true });
 
   $$('[data-bell]').forEach(function (bell) {
     var shrine = bell.closest ? bell.closest('[data-darshan]') : null;
     bell.addEventListener('click', function () {
       ring(0.55, +bell.getAttribute('data-pitch') || 0);   // the two bells are tuned a fourth apart
-      haptic([28, 46, 14]);   // the strike, then its echo
+      haptic('bell');
       bell.setAttribute('data-rung', '');
       bell.classList.remove('is-ringing', 'is-hint');
       if (shrine) shrine.classList.remove('is-rung');
@@ -423,7 +470,7 @@
       coin.classList.remove('is-spin');
       void coin.offsetWidth;
       coin.classList.add('is-spin');
-      haptic(10);
+      haptic('tick');
     });
   });
 
@@ -662,7 +709,7 @@
       paint();
       if (canMove) { if (still) still.hidden = true; answer(full); if (full) finale(); else burst(k); }
       else showStill(k);
-      if (byHand) haptic(full ? [30, 60, 30, 60, 50] : 8);   // a bead under the thumb
+      if (byHand) haptic(full ? 'round' : 'bead');   // a bead under the thumb
       if (full) {
         ring(0.5); win.setTimeout(function () { ring(0.35, 622); }, 420);
         if (live) live.textContent = 'One hundred and eight. ' + (rounds > 1 ? rounds + ' rounds' : 'One round') + ' complete.';

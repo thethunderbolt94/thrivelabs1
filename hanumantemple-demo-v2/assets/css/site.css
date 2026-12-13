@@ -142,14 +142,13 @@ button { font: inherit; color: inherit; }
   min-height: 3.1rem; padding: .7rem 1.45rem; border: 0; border-radius: var(--radius);
   font-family: var(--text); font-weight: 650; font-size: 1.02rem; line-height: 1.15; letter-spacing: .005em;
   text-decoration: none; cursor: pointer; text-align: center;
-  transition: transform .18s var(--ease), background-color .18s, box-shadow .18s, color .18s;
 }
-.btn:active { transform: translateY(1px); }
-.btn--turmeric { background: var(--manjal); color: var(--arakku-deep); box-shadow: inset 0 -3px 0 rgba(90, 13, 26, .22); }
+/* a filled button stands on a lip at its foot (--lip); a press closes it (see "press-in" at the end) */
+.btn--turmeric { background: var(--manjal); color: var(--arakku-deep); box-shadow: inset 0 calc(-1 * var(--lip, 3px)) 0 rgba(90, 13, 26, .22); }
 .btn--turmeric:hover { background: var(--manjal-soft); }
-.btn--maroon { background: var(--arakku); color: var(--malli); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); }
+.btn--maroon { background: var(--arakku); color: var(--malli); box-shadow: inset 0 calc(-1 * var(--lip, 3px)) 0 rgba(0, 0, 0, .25); }
 .btn--maroon:hover { background: var(--arakku-lift); }
-.btn--green { background: var(--vetrilai); color: var(--malli); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); }
+.btn--green { background: var(--vetrilai); color: var(--malli); box-shadow: inset 0 calc(-1 * var(--lip, 3px)) 0 rgba(0, 0, 0, .25); }
 .btn--green:hover { background: var(--vetrilai-lift); }
 .btn--line { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .btn--line:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
@@ -429,7 +428,6 @@ button { font: inherit; color: inherit; }
 .amt span { display: grid; place-items: center; min-height: 3.4rem; border-radius: 12px; background: var(--sandal); box-shadow: inset 0 0 0 1px rgba(90, 13, 26, .18);
   font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 1rem + .8vw, 1.4rem); font-variant-numeric: tabular-nums; color: var(--arakku);
   transition: background-color .3s var(--ease-quart), color .3s var(--ease-quart), transform .5s var(--ease-out), box-shadow .3s var(--ease-quart); }
-.amt:active span { transform: scale(.96); transition-duration: .1s; }
 .amt input:checked + span { background: var(--arakku); color: var(--malli); transform: translateY(-2px); box-shadow: 0 0 0 2px var(--malli), 0 0 0 3.5px var(--zari), 0 12px 18px -12px rgba(90, 13, 26, .9); }
 .amt input:focus-visible + span { outline: 3px solid var(--arakku); outline-offset: 4px; }
 .amt--other { margin-top: .35rem; width: fit-content; }
@@ -450,7 +448,6 @@ html:not(.js) .amts { display: none; }
 .copyrow__k { flex: 1 1 100%; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
 .copyrow__v { flex: 1; min-width: 0; font-weight: 650; font-size: 1.05rem; overflow-wrap: anywhere; }
 .copybtn { border: 0; border-radius: 9px; background: var(--arakku); color: var(--malli); padding: .5rem .95rem; font-weight: 650; font-size: .92rem; cursor: pointer; min-height: 2.75rem; transition: background-color .25s var(--ease-quart), transform .45s var(--ease-out); }
-.copybtn:active { transform: scale(.96); transition-duration: .1s; }
 .copybtn.is-done { background: var(--vetrilai); }
 
 /* one-time gift: three steps, in order */
@@ -650,7 +647,7 @@ html:not(.js) .amts { display: none; }
 .japa__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
 .textbtn { background: none; border: 0; min-height: 2.75rem; padding: .4rem 0; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--zari); text-decoration-thickness: 2px; text-underline-offset: .28em; }
 .japa__how { max-width: 34rem; color: rgba(251, 244, 228, .86); }
-.japa__tools .btn[aria-pressed="true"] { background: var(--manjal); color: var(--arakku-deep); box-shadow: inset 0 -3px 0 rgba(90, 13, 26, .22); }
+.japa__tools .btn[aria-pressed="true"] { background: var(--manjal); color: var(--arakku-deep); box-shadow: inset 0 calc(-1 * var(--lip, 3px)) 0 rgba(90, 13, 26, .22); }
 .japa__ring { min-width: 0; }
 /* the line under the garland keeps its height, so finishing a round moves nothing */
 .japa__status { margin-top: 1.2rem; min-height: 2.2rem; text-align: center; }
@@ -824,11 +821,15 @@ html:not(.js) .amts { display: none; }
 .foot__links a:hover > span { border-color: var(--manjal-soft); }
 .foot__links a:hover .foot__icon { transform: scale(1.08); }
 .foot__links a:focus-visible { outline-offset: 0; border-radius: 8px; background: rgba(243, 182, 31, .1); }
-.foot__links a:active { background: rgba(243, 182, 31, .2); transform: scale(.98); }
+.foot__links a:active { background: rgba(243, 182, 31, .2); }
 .foot__give { margin-top: 1.2rem; }
 .foot__base { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; padding-block: 1.3rem calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(199, 154, 58, .4); font-size: .9rem; }
 .foot__credit { line-height: 2; }
 .foot__credit a { font-weight: 600; }
+/* each sentence keeps to itself: side by side where there is room, one under the other on a phone;
+   on a wide screen the credit sits on the same line of type as the copyright */
+.foot__credit > span { display: inline-block; }
+.foot__base { align-items: baseline; }
 @media (max-width: 62rem) { .foot__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 34rem) { .foot__grid { grid-template-columns: 1fr; } }
 
@@ -885,11 +886,8 @@ html:not(.js) .amts { display: none; }
 
 /* ---------- motion ---------- */
 /* Things arrive on a long soft stop and answer a touch at once. Nothing bounces.
-   Everything here is transform and opacity, and all of it stops for visitors who ask for less motion. */
-
-/* a button gives a little under the thumb */
-.btn { transition: transform .5s var(--ease-out), background-color .25s var(--ease-quart), box-shadow .25s var(--ease-quart), color .25s var(--ease-quart); }
-.btn:active { transform: scale(.97); transition-duration: .09s; }
+   Everything here is transform and opacity, and all of it stops for visitors who ask for less motion.
+   (How a button gives under the thumb is in "press-in", at the end of this file.) */
 
 /* the opening: the curtain parts, the name rises, then the way in */
 @keyframes rise { from { opacity: 0; transform: translateY(1.1rem); } }
@@ -911,11 +909,17 @@ html:not(.js) .amts { display: none; }
 [data-open-state="open"] .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 2.8s var(--ease-out) infinite; }
 @keyframes ping { from { opacity: .55; transform: scale(1); } 70%, to { opacity: 0; transform: scale(2.7); } }
 
-/* sections settle into place as they are reached */
-html.reveal-ready [data-reveal] { opacity: 0; transform: translateY(1.5rem); transition: opacity .9s var(--ease-out) calc(var(--i, 0) * 90ms), transform 1.2s var(--ease-out) calc(var(--i, 0) * 90ms); }
-html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
-html.reveal-ready [data-reveal] .frame img, html.reveal-ready .frame[data-reveal] img { transform: scale(1.09); transition: transform 2s var(--ease-out); }
-html.reveal-ready [data-reveal].is-in .frame img, html.reveal-ready .frame[data-reveal].is-in img { transform: none; }
+/* sections settle into place as they are reached: one calm rhythm. A piece waits a short way down, then rises and
+   comes up to full strength on the long soft stop; pieces reached together follow one another 120ms apart (site.js
+   sets --i, never more than 4). site.js arms this only after its first look, and only what is still below the screen
+   waits; hiding is instant (no fade out), only the arrival moves. A photo settles from a little closer as it comes. */
+html.reveal-ready [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(1.25rem); }
+html.reveal-ready [data-reveal].is-in { transition: opacity .8s var(--ease-out) calc(var(--i, 0) * 120ms), transform 1s var(--ease-out) calc(var(--i, 0) * 120ms); }
+html.reveal-ready [data-reveal]:not(.is-in) .frame img, html.reveal-ready .frame[data-reveal]:not(.is-in) img { transform: scale(1.06); }
+html.reveal-ready [data-reveal].is-in .frame img, html.reveal-ready .frame[data-reveal].is-in img { transition: transform 1.6s var(--ease-out) calc(var(--i, 0) * 120ms); }
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal]:not(.is-in), html.reveal-ready [data-reveal]:not(.is-in) .frame img, html.reveal-ready .frame[data-reveal]:not(.is-in) img { opacity: 1; transform: none; }
+}
 
 /* moving between pages: the header stays, the page changes under it */
 @media (prefers-reduced-motion: no-preference) {
@@ -1131,3 +1135,46 @@ html.reveal-ready .tier[data-reveal].is-in .tier__coin { transform: none; }
 /* what visitors say, in one line: the temple's rating on Google and the way to read the reviews there */
 .rated { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid rgba(90, 13, 26, .18); font-weight: 550; line-height: 1.45; }
 .rated .rating__stars { color: #b98a1c; font-size: 1.1rem; }
+
+/* ---------- press-in: every button gives under the thumb and springs back ---------- */
+/* One family for the whole site (the buzz that goes with the main taps is in site.js, "a touch you can feel").
+   A press sinks a button 1px and draws it in a little (--press). A filled button also closes the lip at its
+   foot, and a chosen amount draws its shadow in, so it reads as pushed into the cloth. Letting go brings it
+   back on a short spring that overshoots by a hair, far too little to see as a bounce.
+   The press uses the separate translate and scale properties, so it adds to any transform a button already
+   has (a chosen amount stands 2px proud, and stays so under the thumb). Buttons styled in the page
+   stylesheets, which load after this one, carry html in front so that this press is the one they use.
+   Never on plain text links, nor on a word-like button inside a sentence. With less motion asked for,
+   a press dims the button for a moment instead of moving it. */
+:root { --ease-spring: cubic-bezier(.3, 1.4, .6, 1); }
+.btn, .copybtn, .seg__btn, .amt > span, .burger, :not(p) > .textbtn, .wall__btn, .lightbox__nav button, .foot__links a, .mala__core,
+html :is(.pick, .chip, .quick__pick, .spot__arrow, .spot__pause, .pan__more), html .ask:not(.rite__ask) {
+  --press: .97;
+  -webkit-tap-highlight-color: transparent;
+  transition: translate .5s var(--ease-spring), scale .5s var(--ease-spring), transform .5s var(--ease-out),
+    background-color .25s var(--ease-quart), color .25s var(--ease-quart), box-shadow .25s var(--ease-quart);
+}
+/* small things give a little more, so it shows; wide rows a little less */
+.copybtn, .amt > span, .burger, .lightbox__nav button, html .spot__arrow { --press: .95; }
+.wall__btn, .foot__links a, html .pick { --press: .985; }
+.btn:active, .copybtn:active, .seg__btn:active, .amt:active > span, .burger:active, :not(p) > .textbtn:active, .wall__btn:active, .lightbox__nav button:active, .foot__links a:active, .mala__core:active,
+html :is(.pick, .chip, .quick__pick, .spot__arrow, .spot__pause, .pan__more):active, html .ask:not(.rite__ask):active {
+  translate: 0 1px; scale: var(--press);
+  transition-duration: .08s; transition-timing-function: var(--ease-out);
+}
+/* the page stylesheets' own presses give way to this one, so they are not pressed twice */
+html :is(.pick, .chip, .quick__pick, .spot__arrow, .spot__pause):active, html .ask:not(.rite__ask):active { transform: none; }
+.btn:active { --lip: 1px; }
+/* pressed in, a filled button keeps its own colour rather than the lighter one it takes under a pointer */
+.btn--turmeric:active { background: var(--manjal); }
+.btn--maroon:active { background: var(--arakku); }
+.btn--green:active { background: var(--vetrilai); }
+.amt:not(.amt--other):active > input:checked + span { box-shadow: 0 0 0 2px var(--malli), 0 0 0 3.5px var(--zari), 0 6px 10px -7px rgba(90, 13, 26, .9); }
+/* every month or one time: pressing the chosen side presses its maroon thumb with it */
+.seg::before { transition: transform .5s var(--ease-sheet), translate .5s var(--ease-spring), scale .5s var(--ease-spring); }
+.seg:has(> .seg__btn[aria-selected="true"]:active)::before { translate: 0 1px; scale: .97; transition-duration: .08s; }
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .copybtn:active, .seg__btn:active, .amt:active > span, .burger:active, :not(p) > .textbtn:active, .wall__btn:active, .lightbox__nav button:active, .foot__links a:active, .mala__core:active,
+  html :is(.pick, .chip, .quick__pick, .spot__arrow, .spot__pause, .pan__more):active, html .ask:not(.rite__ask):active { translate: none; scale: none; opacity: .72; }
+  .seg:has(> .seg__btn[aria-selected="true"]:active)::before { translate: none; scale: none; }
+}

@@ -17,6 +17,15 @@
    ends before the next sunrise is given with its end time and what follows, so nothing reads as current
    after it has ended. If anything fails, the cell says the panchangam is unavailable and nothing half-drawn
    stays. Without JavaScript the cell and the whole-day view are hidden (home.css).
+
+   Special days: on Ekadashi, Purnima, Amavasya and Sankranti a small gold mark sits beside "Today's
+   panchangam", and the whole day opens with what it is: the tithi and the times it runs, or the moment the
+   sun enters its new rashi. The days are Drik's (specialDays in panchang-calc.js; every one of 2026 and 2027
+   checked). It never says "fast": fasting days differ between traditions (Vaikuntha Ekadashi 2026 is a day
+   after the Ekadashi tithi day for Surrey), so the page names the tithi and leaves the vrat to the temple.
+
+   Share on WhatsApp, at the end of the whole day: a wa.me link whose text is today's tithi, nakshatra,
+   Rahu kalam and any special day, for Surrey, BC, with the site's own address as built (data-pan-site).
    In Node (tests/panchang.test.js) the file only exports its formatting. */
 (function (root, factory) {
   var api = factory();
@@ -56,6 +65,7 @@
     var s = (h % 12 || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + ' ' + (h < 12 ? 'am' : 'pm');
     var later = Math.round((Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate()) - Date.UTC(day.y, day.m - 1, day.d)) / 864e5);
     if (later === 1) s += ' tomorrow';
+    else if (later === -1) s += ' yesterday';
     else if (later) s += ' on ' + WEEKDAYS[at.getUTCDay()];
     return s;
   }
@@ -89,12 +99,29 @@
     return (list.length > 1 ? s + ', then ' + next : s) + '.';
   }
 
-  // Everything the page shows for one day, as text. p is Panchang.computeDay(...) for that day.
-  function view(p, day, off) {
+  // A special day (Panchang.specialDays) in words. The mark is the gold label: "Ekadashi", "Makara Sankranti"
+  // ("Sankranti" on its own, `short`, where room is tight). The words say what it is and when, and claim no
+  // more than the tithi or the sun's move: which day to fast differs between traditions, so it is not said.
+  // `detail` follows the label in the whole-day view; `line` stands alone, in the shared message.
+  //   "The tithi runs from 9:39 am until 7:44 am tomorrow."  "Ekadashi tithi today, from 9:39 am until 7:44 am tomorrow."
+  //   "The sun enters Makara rashi at 8:44 am."              "Makara Sankranti: the sun enters Makara rashi at 8:44 am."
+  function special(s, day, off) {
+    if (s.kind === 'sankranti') {
+      var moves = 'sun enters ' + s.rashi + ' rashi at ' + clock(s.time, day, off) + '.';
+      return { mark: s.name, short: 'Sankranti', detail: 'The ' + moves, line: s.name + ': the ' + moves };
+    }
+    var runs = 'from ' + clock(s.start, day, off) + ' until ' + clock(s.end, day, off) + '.';
+    return { mark: s.name, short: s.name, detail: 'The tithi runs ' + runs, line: s.name + ' tithi today, ' + runs };
+  }
+
+  // Everything the page shows for one day, as text. p is Panchang.computeDay(...) for that day, and
+  // specials is Panchang.specialDays(...) for it (none if left out).
+  function view(p, day, off, specials) {
     var t = p.tithi, n = p.nakshatra, weekday = new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay();
     return {
       tithi: fullTithi(t[0]),
       phase: (t[0].number - 0.5) * 12,   // degrees past new moon, the middle of the day's tithi
+      special: (specials || []).map(function (s) { return special(s, day, off); }),
       lines: [
         // under the tithi's name: "Until 6:45 am tomorrow, then Shashthi."
         firstThen(t, 'Until', t[1] && tithiNames(t, false)(t[1], 1), day, off),
@@ -129,6 +156,24 @@
       'A' + k + ' ' + r + ' 0 0 ' + (bulgeRight ? 0 : 1) + ' 0 ' + -r + 'Z';
   }
 
+  // The message "Share on WhatsApp" sends: plain text, the site's times (with ordinary spaces, so it reads the
+  // same wherever it is pasted), and the site's own address on a line of its own so WhatsApp makes it a link.
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function shareText(v, day, site) {
+    var date = WEEKDAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()] + ', ' + MONTHS[day.m - 1] + ' ' + day.d + ', ' + day.y;
+    var out = ['Namaste. Here is today\'s panchangam for Surrey, BC (' + date + ').', '',
+      'Tithi: ' + v.fields.tithi + '.',
+      'Nakshatra: ' + v.fields.nakshatra + '.',
+      'Rahu kalam: ' + v.fields.rahu + '.'];
+    v.special.forEach(function (s) { out.push(s.line); });
+    if (site) out.push('', 'See the whole day at Sri Yoga Hanuman Temple:', site);
+    return out.join('\n').replace(/ /g, ' ');
+  }
+  // the site's address as built (build.py's SITE_URL, which differs between the preview and the main copy);
+  // only an https address is used, and nothing that could break out of the message
+  var siteAddress = function (s) { s = String(s || '').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : ''; };
+  var shareUrl = function (text) { return 'https://wa.me/?text=' + encodeURIComponent(text); };
+
   function run(win) {
     var doc = win.document;
     var cell = doc.querySelector('[data-pan]');
@@ -138,8 +183,53 @@
     var panel = doc.getElementById(toggle.getAttribute('aria-controls'));
     var label = toggle.querySelector('[data-pan-label]');
     var fields = panel.querySelectorAll('[data-pan-f]');
+    var marks = cell.querySelector('[data-pan-marks]'), specialList = panel.querySelector('[data-pan-special]');
+    var share = panel.querySelector('[data-pan-share]');
+    var site = share ? siteAddress(share.getAttribute('data-pan-site')) : '';
     var off = function (ms) { return offsetAt(ms, win); };
     var painted = '';
+
+    // the gold label: a small eight-pointed star and the name, both in arakku on turmeric
+    var SVG = 'http://www.w3.org/2000/svg';
+    var mark = function (s) {
+      var m = doc.createElement('span'), svg = doc.createElementNS(SVG, 'svg'), star = doc.createElementNS(SVG, 'path');
+      m.className = 'pan-mark';
+      svg.setAttribute('viewBox', '-8 -8 16 16');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      star.setAttribute('d', 'M0-7 1.6-3.9 5-5 3.9-1.6 7 0 3.9 1.6 5 5 1.6 3.9 0 7-1.6 3.9-5 5-3.9 1.6-7 0-3.9-1.6-5-5-1.6-3.9Z');
+      svg.appendChild(star);
+      m.appendChild(svg);
+      if (s.short !== s.mark) {
+        // "Makara Sankranti", or "Sankranti" alone where the row is tight (home.css)
+        var more = doc.createElement('span');
+        more.className = 'pan-mark__more';
+        more.textContent = s.mark.slice(0, s.mark.length - s.short.length);
+        m.appendChild(more);
+      }
+      m.appendChild(doc.createTextNode(s.short));
+      return m;
+    };
+    var fillSpecial = function (v, day) {
+      var list = v ? v.special : [];
+      if (marks) {
+        marks.textContent = '';
+        list.forEach(function (s) { marks.appendChild(mark(s)); marks.appendChild(doc.createTextNode(' ')); });
+        marks.hidden = !list.length;
+      }
+      if (specialList) {
+        specialList.textContent = '';
+        list.forEach(function (s) {
+          var li = doc.createElement('li');
+          li.appendChild(mark({ mark: s.mark, short: s.mark }));
+          li.appendChild(doc.createTextNode(' '));
+          li.appendChild(doc.createElement('span')).textContent = s.detail;
+          specialList.appendChild(li);
+        });
+        specialList.hidden = !list.length;
+      }
+      if (share) share.setAttribute('href', v ? shareUrl(shareText(v, day, site)) : 'https://wa.me/');
+    };
 
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
@@ -158,12 +248,18 @@
       painted = key;   // once a day, also after a failure: the library will not arrive later
       try {
         if (!win.Panchang || !win.Panchang.computeDay) throw new Error('the calculation did not load');
-        fill(view(win.Panchang.computeDay(day.y, day.m, day.d, SURREY, off), day, off));
+        var p = win.Panchang.computeDay(day.y, day.m, day.d, SURREY, off);
+        // a special day that cannot be worked out is left unmarked, and the rest of the day still shows
+        var specials = [];
+        try { specials = win.Panchang.specialDays(day.y, day.m, day.d, SURREY, off); } catch (e3) { specials = []; }
+        var v = view(p, day, off, specials);
+        fill(v);
+        fillSpecial(v, day);
         cell.setAttribute('data-pan', 'ready');
         cell.removeAttribute('data-pan-error');
       } catch (e) {
         // say so quietly, and leave nothing half-drawn
-        try { fill(null); } catch (e2) { /* the cell keeps its waiting words */ }
+        try { fill(null); fillSpecial(null); } catch (e2) { /* the cell keeps its waiting words */ }
         setOpen(false);
         cell.setAttribute('data-pan', 'off');
         cell.setAttribute('data-pan-error', String((e && e.message) || e).slice(0, 200));
@@ -186,6 +282,7 @@
 
   return {
     run: run, SURREY: SURREY, offsetAt: offsetAt, today: today, clock: clock, span: span,
-    sequence: sequence, fullTithi: fullTithi, tithiNames: tithiNames, firstThen: firstThen, view: view, moonPath: moonPath
+    sequence: sequence, fullTithi: fullTithi, tithiNames: tithiNames, firstThen: firstThen, view: view, moonPath: moonPath,
+    special: special, shareText: shareText, shareUrl: shareUrl, siteAddress: siteAddress
   };
 });
