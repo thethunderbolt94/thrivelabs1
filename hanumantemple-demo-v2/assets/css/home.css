@@ -1,0 +1,158 @@
+/* Home page only. Loads after site.css.
+   The order (Dec 2026): hero, Rama's name, welcome, the today band, coming up, ask for a seva,
+   giving, the land, the twelve names, the garland, come for darshan.
+   Three light sections open the page, so they alternate: cream, then the today band on sandal
+   (its own field, with the temple border above and below it), then cream again. */
+
+/* ---------- welcome: the first section after the scroll of Rama's name ---------- */
+.welcome { padding-top: clamp(3.4rem, 7vw, 6.2rem); padding-bottom: clamp(3.2rem, 6vw, 5.4rem); }
+
+/* ---------- today at the temple: a band of its own on sandal ---------- */
+.today-band { padding-block: clamp(2.2rem, 4.5vw, 3.4rem) clamp(2.6rem, 5vw, 3.8rem); }
+/* the field's own border frames the band, so the strip drops its top and bottom rules */
+.today-band .today { border-block: 0; }
+.today-band .today__cell + .today__cell { border-color: rgba(199, 154, 58, .75); }
+@media (min-width: 48rem) { .today-band .today__cell:first-child { padding-left: 0; } .today-band .today__cell:last-child { padding-right: 0; } }
+@media (max-width: 47.99rem) {
+  .today-band { padding-block: 1.6rem 2.2rem; }
+  .today-band .today__cell { padding: 1rem 0; }
+  .today-band .today__cell:first-child { padding-top: .4rem; }
+  .today-band .today__cell:last-child { padding-bottom: 0; }
+}
+
+/* ---------- coming up: one event at a time ---------- */
+/* slides waiting off to the side must not widen the page */
+.coming { overflow-x: clip; }
+.coming__in { display: grid; gap: 1.5rem; }
+.coming__head > * + * { margin-top: .8rem; }
+.coming__spot .ev-sample { margin-bottom: .9rem; }
+.coming__btns { margin-top: .2rem; }
+/* the weekly chanting stays, quieter than the spotlight beside it: a ruled line, not a second maroon block */
+.coming .weekly { margin: 0; padding: 1rem 1.1rem; background: transparent; color: var(--ink); border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .85); }
+.coming .weekly span { color: var(--ink-soft); }
+.coming .weekly .weekly__day { width: 2.9rem; height: 2.9rem; background: var(--arakku); color: var(--manjal); font-size: 1rem; }
+.coming .weekly b { font-size: clamp(1.08rem, 1rem + .4vw, 1.3rem); }
+@media (max-width: 40rem) {
+  .coming .weekly { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .coming .weekly__days { flex-direction: column; }
+  .coming .weekly .weekly__day { width: 2.6rem; height: 2.6rem; font-size: .95rem; }
+}
+@media (min-width: 62rem) {
+  .coming__in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "head spot" "weekly spot" "btns spot"; grid-template-rows: auto auto 1fr; column-gap: clamp(2.5rem, 5vw, 5rem); row-gap: 1.6rem; align-items: start; }
+  .coming__head { grid-area: head; }
+  .coming__spot { grid-area: spot; }
+  .coming__weekly { grid-area: weekly; }
+  .coming__btns { grid-area: btns; }
+}
+
+/* the spotlight. Every slide shares one grid cell: the tallest sets the height and nothing jumps. */
+.spot__stage { display: grid; }
+.spot__slide { grid-area: 1 / 1; min-width: 0; display: grid; opacity: 0; visibility: hidden; transform: translateX(calc(var(--dir, 1) * 2.2rem)); transition: opacity .32s var(--ease-in), transform .32s var(--ease-in), visibility 0s .32s; }
+.spot__slide.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--ease-out) .1s, transform .95s var(--ease-out) .1s, visibility 0s; }
+.spot__slide.is-leaving { transform: translateX(calc(var(--dir, 1) * -2.2rem)); }
+
+/* a slide is one link: a maroon panel framed by a line of gold thread, the date in a turmeric arch */
+.spot__link { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.15rem; align-items: start; height: 100%; padding: 1.35rem 1.2rem 1.4rem; border-radius: 18px; background: var(--arakku); color: var(--malli); text-decoration: none; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2); transition: background-color .25s var(--ease-quart), transform .5s var(--ease-out); }
+.spot__link::before { content: ""; position: absolute; inset: 7px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .55); pointer-events: none; }
+.spot__link:hover { background-color: var(--arakku-lift); }
+.spot__link:active { transform: scale(.99); transition-duration: .09s; }
+.spot__link:focus-visible { outline-color: var(--arakku); outline-offset: 4px; border-radius: 18px; }
+
+.spot__date { display: block; padding: 3px; background: var(--zari-bright); -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.spot__face { display: grid; justify-items: center; align-content: end; width: 4.9rem; aspect-ratio: 100 / 136; padding: 0 .2rem .75rem; background: var(--manjal); color: var(--arakku-deep); line-height: 1; text-align: center; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.spot__mon { font-weight: 650; font-size: .95rem; font-stretch: 90%; }
+.spot__day { font-family: var(--display); font-weight: 700; font-size: 2.35rem; padding-block: .12rem .1rem; }
+.spot__wd { font-size: .8rem; font-weight: 600; font-stretch: 88%; }
+
+.spot__body { display: grid; gap: .45rem; align-content: start; min-width: 0; }
+.spot__tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.spot__where, .spot__eg { padding: .14rem .65rem .18rem; border-radius: 99px; font-size: .88rem; font-weight: 600; line-height: 1.3; }
+.spot__where { background: rgba(243, 182, 31, .14); color: var(--manjal-soft); box-shadow: inset 0 0 0 1px rgba(243, 182, 31, .6); }
+.spot__slide--community .spot__where { background: var(--manjal); color: var(--arakku-deep); box-shadow: none; }
+.spot__eg { color: var(--malli); box-shadow: inset 0 0 0 1px rgba(251, 244, 228, .45); font-weight: 500; }
+.spot__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.spot__meta { font-weight: 600; color: var(--manjal-soft); }
+.spot__note { color: rgba(251, 244, 228, .9); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.spot__go { display: block; margin-top: .3rem; font-weight: 650; color: var(--manjal); text-decoration: underline; text-decoration-color: rgba(243, 182, 31, .45); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.spot__go svg { display: inline-block; vertical-align: -.2em; margin-left: .25rem; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--ease-out); }
+.spot__link:hover .spot__go svg { transform: translateX(3px); }
+.spot__poster { grid-column: 1 / -1; grid-row: 1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; border-radius: 10px; background: var(--arakku-deep); }
+
+/* position marks: each is a button; the current one fills over the 6 seconds it is shown */
+.spot__marks { display: flex; margin-top: .55rem; }
+.spot__mark { flex: 1 1 0; min-width: 2.75rem; height: 2.75rem; padding: 0 3px; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.spot__mark::before, .spot__fill { grid-area: 1 / 1; height: 4px; border-radius: 2px; }
+.spot__mark::before { content: ""; background: rgba(90, 13, 26, .17); transition: background-color .2s; }
+.spot__mark:hover::before { background: rgba(90, 13, 26, .32); }
+.spot__mark[aria-current]::before { background: rgba(90, 13, 26, .3); }
+.spot__fill { display: block; background: var(--arakku); transform: scaleX(0); transform-origin: left center; }
+.spot__mark.is-done .spot__fill, .spot.is-still .spot__mark[aria-current] .spot__fill { transform: none; }
+.spot__fill.is-run { animation: spot-fill 6s linear forwards; }
+@keyframes spot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* it rests while paused, held, off the screen, in a background tab, pointed at, or holding keyboard focus */
+.spot.is-paused .spot__fill, .spot.is-held .spot__fill, .spot.is-off .spot__fill, .spot.is-away .spot__fill,
+.spot:has(.spot__stage :focus-visible, .spot__mark:focus-visible, .spot__arrow:focus-visible) .spot__fill { animation-play-state: paused; }
+@media (hover: hover) { .spot:hover .spot__fill { animation-play-state: paused; } }
+
+.spot__ctrls { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; }
+.spot__pause { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .3rem 1rem .3rem .8rem; border: 0; border-radius: 99px; background: transparent; color: var(--arakku); box-shadow: inset 0 0 0 1.5px rgba(90, 13, 26, .5); font-weight: 650; font-size: .98rem; line-height: 1; cursor: pointer; transition: background-color .2s, transform .5s var(--ease-out); }
+.spot__pause:hover { background: rgba(90, 13, 26, .07); }
+.spot__pause:active { transform: scale(.96); transition-duration: .09s; }
+.spot__ico { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.spot__ico--play { display: none; fill: currentColor; stroke-width: 1.6; }
+.spot.is-paused .spot__ico--play { display: block; }
+.spot.is-paused .spot__ico--pause { display: none; }
+.spot.is-still .spot__pause { display: none; }
+.spot__count { margin-left: auto; padding-inline: .3rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.spot__arrow { display: grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; background: var(--arakku); color: var(--manjal); cursor: pointer; transition: background-color .2s, transform .5s var(--ease-out); }
+.spot__arrow:hover { background: var(--arakku-lift); }
+.spot__arrow:active { transform: scale(.92); transition-duration: .09s; }
+.spot__arrow svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.spot__arrow--prev svg { transform: scaleX(-1); }
+
+@media (min-width: 40rem) {
+  .spot__link { gap: 1.2rem 1.8rem; padding: 1.9rem 2rem 2rem; }
+  .spot__face { width: 6.6rem; padding-bottom: 1rem; }
+  .spot__mon { font-size: 1.1rem; }
+  .spot__day { font-size: 3.3rem; }
+  .spot__wd { font-size: .92rem; }
+  .spot__body { gap: .6rem; padding-top: .2rem; }
+  .spot__link--poster { grid-template-columns: auto minmax(0, 1fr) minmax(0, 13rem); }
+  .spot__poster { grid-column: 3; grid-row: 1; aspect-ratio: 4 / 5; }
+}
+
+/* ---------- ask for a seva: three services, each one tap into the request form ---------- */
+.sevaq { padding-block: clamp(3.2rem, 7vw, 6rem); }
+.sevaq__head { max-width: 40rem; margin-bottom: clamp(1.3rem, 3vw, 2.3rem); }
+.sevaq__head > * + * { margin-top: .5rem; }
+.sevaq__head p { font-size: 1.08em; color: var(--ink-soft); }
+.sevaq__list { display: grid; gap: .7rem; }
+.sevaq__item { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon text" "icon go"; gap: .3rem 1rem; align-items: center; height: 100%; padding: .85rem 1rem .85rem .85rem; border-radius: 14px; background: var(--malli); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .7); transition: background-color .25s var(--ease-quart), box-shadow .25s var(--ease-quart), transform .5s var(--ease-out); }
+.sevaq__item:hover { background: #fffaf0; box-shadow: inset 0 0 0 1.5px var(--zari); }
+.sevaq__item:active { transform: scale(.985); transition-duration: .09s; }
+.sevaq__icon { grid-area: icon; display: grid; place-items: center; width: 3.8rem; aspect-ratio: 100 / 128; padding-top: .9rem; background: var(--arakku); color: var(--manjal); -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.sevaq__icon svg { width: 3.1rem; height: 3.1rem; }
+.sevaq__text { grid-area: text; display: grid; gap: .1rem; align-self: end; }
+.sevaq__name { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.15; }
+.sevaq__line { color: var(--ink-soft); font-size: .98rem; line-height: 1.4; }
+.sevaq__go { grid-area: go; align-self: start; display: inline-flex; align-items: center; gap: .25rem; width: fit-content; color: var(--arakku); font-weight: 650; font-size: .98rem; line-height: 1.3; }
+.sevaq__go svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--ease-out); }
+.sevaq__item:hover .sevaq__go svg { transform: translateX(3px); }
+.sevaq__more { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-top: .9rem; }
+.sevaq__more a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (min-width: 48rem) {
+  .sevaq__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .sevaq__item { grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon" "text" "go"; grid-template-rows: auto 1fr auto; align-items: start; gap: .9rem; padding: 1.5rem 1.4rem 1.4rem; }
+  .sevaq__icon { width: 4.6rem; padding-top: 1.1rem; }
+  .sevaq__icon svg { width: 3.5rem; height: 3.5rem; }
+  .sevaq__text { align-self: start; gap: .3rem; }
+  .sevaq__name { font-size: 1.45rem; }
+  /* on a wide screen the action reads as a button at the foot of each */
+  .sevaq__go { min-height: 2.75rem; padding: .5rem 1rem .5rem 1.1rem; border-radius: var(--radius); background: var(--arakku); color: var(--malli); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); }
+  .sevaq__item:hover .sevaq__go { background: var(--arakku-lift); }
+}
+
+/* ---------- the garland and come for darshan: both maroon, so the second sits on the deeper red ---------- */
+/* with the temple border stepping down between them, as between any two fields */
+.page-home #visit { background-color: var(--arakku-deep); }
+#japa + #visit { --edge: var(--arakku); }

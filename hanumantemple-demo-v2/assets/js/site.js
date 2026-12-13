@@ -53,7 +53,7 @@
 
   /* ---------- temple hours, in Vancouver time ---------- */
   // minutes from midnight; day 0 is Sunday
-  var SPLIT = [[570, 780], [900, 1230]], FULL = [[570, 1230]];
+  var SPLIT = [[510, 780], [900, 1230]], FULL = [[510, 1230]];
   var HOURS = [SPLIT, SPLIT, FULL, [], SPLIT, SPLIT, FULL];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var CHANT_DAYS = [2, 6], CHANT_AT = 1080;
