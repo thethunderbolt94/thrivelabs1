@@ -19,6 +19,14 @@
    food drive). Its rows are marked as community. Either list can fail without taking the other with it.
    On the home page the two share one spotlight, one event at a time ([data-ev-layout="spotlight"]).
    A list box can ask for one of them only: data-ev-from="temple" or "community" (default: both).
+
+   Each card on the Events page offers "Add to my calendar": an .ics file made in the browser (a Blob,
+   text/calendar), which iPhone and Android calendars open. A clear time ("6 pm", "6 to 8 pm", "18:30")
+   makes a timed event, written in UTC from B.C.'s fixed UTC-7 (no time zone name, so no calendar can
+   apply an old daylight-saving rule); anything else, and any festival over several days, is whole days
+   with the time kept in the description. The UID comes from the date and title, so adding the same event
+   twice updates it. "Add to Google Calendar" stays beside it for Android phones that do not open .ics files.
+   The card's page address comes from data-ev-page on the list box (build.py's address for the page).
    How-to for volunteers: docs/events-howto.md */
 (function (root, factory) {
   var api = factory();
@@ -37,7 +45,7 @@
   var ALIASES = { details: 'note', info: 'note', information: 'note', description: 'note', about: 'note',
     photo: 'poster', picture: 'poster', image: 'poster', flyer: 'poster' };
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var TEMPLE_ADDRESS = 'Sri Yoga Hanuman Temple, #4, 13415 Comber Way, Surrey, BC';
+  var TEMPLE_ADDRESS = 'Sri Yoga Hanuman Temple, #4, 13415 Comber Way, Surrey, BC V3W 5V8';
   var WHATSAPP = 'https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr';
   var PHONE = '+1 778-780-1914';
   var TEL = 'tel:+17787801914';
@@ -221,19 +229,141 @@
     }
   }
 
-  // All-day Google Calendar link. Google wants the end date to be the day after the last day.
-  function calendarUrl(ev) {
-    var ymd = function (iso) { return iso.replace(/-/g, ''); };
-    var l = parts(lastDay(ev)), after = new Date(Date.UTC(l.y, l.mo, l.d + 1));
-    var endIso = after.getUTCFullYear() + '-' + ('0' + (after.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + after.getUTCDate()).slice(-2);
+  /* ---------- adding an event to a calendar ---------- */
+  // Each card offers "Add to my calendar" (an .ics file made in the browser, which iPhone, Mac and Outlook
+  // calendars open, and most Android calendars) and "Add to Google Calendar" (a link, for Android phones whose
+  // only calendar is Google's: its app does not open a downloaded .ics). Both carry the same event:
+  //  - one day with a time that reads clearly ("6 pm", "6:30 pm", "6 to 8 pm", "10 am to 1 pm"): that time,
+  //    an hour long when only the start is given. Times are written in UTC from B.C.'s fixed UTC-7, never as
+  //    a time zone name, so no calendar can read them in the old winter time.
+  //  - anything else (several days, no time, "After the evening aarti", a bare "6:30" that could be morning
+  //    or evening): whole days, from the first day to the last, with the time as written in the description.
+  var BC_OFFSET_MIN = -420;
+
+  // "6 pm" -> { start: 1080, end: 1140 }, minutes after midnight (an end past midnight is over 1440).
+  // A part without am or pm borrows the other part's ("6 to 8 pm"), unless that would put the start after the
+  // end ("11 to 1 pm" is 11 am). A 24-hour time ("18:30") needs neither. Anything else: null.
+  function timeRange(s) {
+    var T = '(\\d{1,2})(?::([0-5]\\d))?\\s*(?:([ap])\\.?\\s*m\\.?)?|(noon)';
+    var m = new RegExp('^(?:from\\s+|at\\s+)?(?:' + T + ')(?:\\s*(?:to|until|till|-|\u2013)\\s*(?:' + T + '))?$', 'i')
+      .exec(String(s || '').trim().replace(/\s+/g, ' '));
+    if (!m) return null;
+    var part = function (h, min, ap, noon) {
+      if (noon) return { min: 720, ap: 'p' };
+      if (h == null) return null;
+      h = +h; min = +(min || 0);
+      if (ap) return h >= 1 && h <= 12 ? { min: (h % 12 + (/p/i.test(ap) ? 12 : 0)) * 60 + min, ap: ap } : false;
+      if (h === 0 || (h >= 13 && h <= 23)) return { min: h * 60 + min, ap: '24' };   // 24-hour
+      return h >= 1 && h <= 12 ? { min: (h % 12) * 60 + min, ap: '' } : false;          // no am or pm yet
+    };
+    var a = part(m[1], m[2], m[3], m[4]), b = part(m[5], m[6], m[7], m[8]);
+    if (a === false || b === false) return null;
+    if (!b) return a.ap ? { start: a.min, end: a.min + 60 } : null;
+    if (!a.ap && !b.ap) return null;
+    // borrow the other part's am or pm; if that puts the start after the end, it was the morning
+    if (!a.ap) { if (/p/i.test(b.ap)) a.min += 720; if (a.min > b.min && a.min >= 720) a.min -= 720; }
+    if (!b.ap) { if (/p/i.test(a.ap)) b.min += 720; if (b.min <= a.min && b.min < 720) b.min += 720; }
+    if (b.min <= a.min) b.min += 1440;   // runs past midnight
+    return { start: a.min, end: b.min };
+  }
+
+  var two = function (n) { return (n < 10 ? '0' : '') + n; };
+  var ymd = function (iso) { return iso.replace(/-/g, ''); };
+  function dayAfter(iso) {
+    var p = parts(iso), d = new Date(Date.UTC(p.y, p.mo, p.d + 1));
+    return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate());
+  }
+  // 20270115T010000Z: minutes after local midnight on a date, in UTC
+  function utcStamp(iso, minutes) {
+    var p = parts(iso), d = new Date(Date.UTC(p.y, p.mo, p.d, 0, minutes - BC_OFFSET_MIN));
+    return d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + 'T' + two(d.getUTCHours()) + two(d.getUTCMinutes()) + '00Z';
+  }
+
+  // The event as a calendar sees it: timed (start and end in UTC) or whole days (first day, day after the last).
+  function calendarEvent(ev, page) {
+    var t = ev.end ? null : timeRange(ev.time);
+    var desc = [ev.note];
+    if (!t && ev.time) desc.push('Time: ' + ev.time);
+    if (ev.link) desc.push('Details or registration: ' + ev.link);
+    if (page) desc.push('On the temple website: ' + page);
+    return {
+      title: ev.title,
+      timed: !!t,
+      start: t ? utcStamp(ev.date, t.start) : ymd(ev.date),
+      end: t ? utcStamp(ev.date, t.end) : ymd(dayAfter(lastDay(ev))),
+      // an activity in the community is not at the temple: with no place given, the calendar gets none
+      where: ev.venue || (ev.community ? '' : TEMPLE_ADDRESS),
+      description: desc.filter(Boolean).join('\n\n')
+    };
+  }
+
+  // Google Calendar link: the same event. Google wants an all-day end to be the day after the last day.
+  function calendarUrl(ev, page) {
+    var c = calendarEvent(ev, safeLink(page));
     var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      + '&text=' + encodeURIComponent(ev.title)
-      + '&dates=' + ymd(ev.date) + '/' + ymd(endIso);
-    // an activity in the community is not at the temple: with no place given, the calendar gets none
-    var where = ev.venue || (ev.community ? '' : TEMPLE_ADDRESS);
-    if (where) url += '&location=' + encodeURIComponent(where);
-    if (ev.note) url += '&details=' + encodeURIComponent(ev.note);
+      + '&text=' + encodeURIComponent(c.title)
+      + '&dates=' + c.start + '/' + c.end;
+    if (c.where) url += '&location=' + encodeURIComponent(c.where);
+    if (c.description) url += '&details=' + encodeURIComponent(c.description);
     return url;
+  }
+
+  // RFC 5545 text: backslash, semicolon, comma and line breaks escaped; other control characters dropped
+  function icsText(s) {
+    return String(s || '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '')
+      .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+  // RFC 5545 folding: no line longer than 75 octets of UTF-8; a longer one goes on in lines that start with a
+  // space. A character is never split, not even one made of two UTF-16 halves, and neither is an escape
+  // such as "\n" (allowed by the standard, but some calendars read it wrongly).
+  function icsFold(line) {
+    var out = '', used = 0;
+    for (var i = 0; i < line.length; i++) {
+      var c = line.charCodeAt(i), ch = line.charAt(i), n = c < 0x80 ? 1 : c < 0x800 ? 2 : 3;
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < line.length) { ch += line.charAt(++i); n = 4; }
+      else if (ch === '\\' && i + 1 < line.length) { ch += line.charAt(++i); n = 2; }
+      if (used + n > 75) { out += '\r\n '; used = 1; }
+      out += ch; used += n;
+    }
+    return out;
+  }
+  // The same event every time it is added, so a calendar that sees it twice updates it rather than doubling it
+  function icsUid(ev) {
+    var h = 0x811c9dc5, s = ev.date + '|' + ev.title;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return 'ev-' + ev.date + '-' + ('0000000' + h.toString(16)).slice(-8) + '@yogahanuman.org';
+  }
+  // "vaikuntha-ekadashi-2026-12-20.ics"
+  function icsName(ev) {
+    var slug = String(ev.title || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48).replace(/-+$/, '');
+    return (slug || 'event') + '-' + ev.date + '.ics';
+  }
+  // The whole file. page is the event's own address on the Events page (https only); now is the time it is made.
+  function icsFor(ev, page, now) {
+    page = safeLink(page);
+    var c = calendarEvent(ev, page), n = now || new Date();
+    var stamp = n.getUTCFullYear() + two(n.getUTCMonth() + 1) + two(n.getUTCDate()) + 'T' + two(n.getUTCHours()) + two(n.getUTCMinutes()) + two(n.getUTCSeconds()) + 'Z';
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sri Yoga Hanuman Temple//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:' + icsUid(ev), 'DTSTAMP:' + stamp,
+      c.timed ? 'DTSTART:' + c.start : 'DTSTART;VALUE=DATE:' + c.start,
+      c.timed ? 'DTEND:' + c.end : 'DTEND;VALUE=DATE:' + c.end,
+      'SUMMARY:' + icsText(c.title)];
+    if (c.where) lines.push('LOCATION:' + icsText(c.where));
+    if (c.description) lines.push('DESCRIPTION:' + icsText(c.description));
+    if (page) lines.push('URL:' + page);
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+  // Hand the file to the browser: a phone offers to add it to its calendar, a computer saves it.
+  function saveIcs(win, ev, page) {
+    var doc = win.document, url = win.URL.createObjectURL(new win.Blob([icsFor(ev, page)], { type: 'text/calendar;charset=utf-8' }));
+    var a = doc.createElement('a');
+    a.href = url; a.download = icsName(ev); a.hidden = true;
+    doc.body.appendChild(a);
+    a.click();
+    doc.body.removeChild(a);
+    win.setTimeout(function () { win.URL.revokeObjectURL(url); }, 60000);
   }
 
   // Each event's anchor on the Events page: ev-2027-01-14, and ev-2027-01-14-2 for a second event that day
@@ -329,11 +459,31 @@
     box.appendChild(empty);
   }
 
+  // "Add to my calendar": a real button with a small calendar-and-plus drawn beside the words
+  function addButton(doc, ev, page) {
+    var b = el(doc, 'button', 'btn btn--line btn--sm ev-add');
+    b.type = 'button';
+    b.setAttribute('data-haptic', 'tick');
+    var NS = 'http://www.w3.org/2000/svg', svg = doc.createElementNS(NS, 'svg'), path = doc.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', 'ev-add__icon');
+    path.setAttribute('d', 'M8 3v3.5M16 3v3.5M4 9.5h16M5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5ZM12 12.5v5M9.5 15h5');
+    svg.appendChild(path);
+    b.appendChild(svg);
+    b.appendChild(doc.createTextNode('Add to my calendar'));
+    b.addEventListener('click', function () { saveIcs(doc.defaultView, ev, page); });
+    return b;
+  }
+
   function drawCards(doc, box, list, allIds) {
     var level = /^h[1-6]$/i.test(box.getAttribute('data-ev-heading') || '') ? box.getAttribute('data-ev-heading').toLowerCase() : 'h3';
     var max = parseInt(box.getAttribute('data-ev-max'), 10);
     var shown = max > 0 ? list.slice(0, max) : list;
     var brief = box.getAttribute('data-ev-layout') === 'grid';
+    // the Events page's own address as built (data-ev-page="{{og_url}}"), for each event's link in a calendar
+    var pageUrl = safeLink(box.getAttribute('data-ev-page')).replace(/#.*$/, '');
 
     box.textContent = '';
     box.className = (box.className.replace(/\bev-list(--grid)?\b/g, '').trim() + ' ev-list' + (box.getAttribute('data-ev-layout') === 'grid' ? ' ev-list--grid' : '')).trim();
@@ -397,7 +547,9 @@
 
       var ctas = el(doc, 'div', 'ev-card__ctas');
       if (ev.link) ctas.appendChild(newTab(doc, 'btn btn--maroon btn--sm', ev.link, linkLabel(ev.link)));
-      ctas.appendChild(newTab(doc, 'link', calendarUrl(ev), 'Add to Google Calendar'));
+      var page = pageUrl ? pageUrl + '#' + allIds[i] : '';
+      ctas.appendChild(addButton(doc, ev, page));
+      ctas.appendChild(newTab(doc, 'link', calendarUrl(ev, page), 'Add to Google Calendar'));
       body.appendChild(ctas);
       holder.appendChild(body);
       box.appendChild(card);
@@ -745,6 +897,7 @@
     run: run, parseCSV: parseCSV, parseDate: parseDate, readEvents: readEvents, upcoming: upcoming, past: past,
     usable: usable, tidyTime: tidyTime, hasRows: hasRows, paragraphs: paragraphs, linkLabel: linkLabel, field: field, posterUrl: posterUrl, safeLink: safeLink,
     calendarUrl: calendarUrl, ids: ids, vancouverToday: vancouverToday,
+    timeRange: timeRange, calendarEvent: calendarEvent, icsFor: icsFor, icsText: icsText, icsFold: icsFold, icsUid: icsUid, icsName: icsName,
     merge: merge, label: label, slideLink: slideLink, gather: gather, COMMUNITY_URL: COMMUNITY_URL
   };
 });

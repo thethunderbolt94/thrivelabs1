@@ -176,9 +176,9 @@
       <p><a class="link" href="about/">Read the temple's story</a></p>
       <p class="rated"><span class="rating__stars" aria-hidden="true">★★★★★</span> <span>Rated 5.0 on Google across 1,424 reviews (December 2026).</span> <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Yoga+Hanuman+Temple+13415+Comber+Way+Surrey+BC" target="_blank" rel="noopener">Read them on Google<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
-    <div class="split__media duo" data-reveal>
-      <figure class="frame duo__a" style="aspect-ratio: 4/3; --focus: 50% 60%"><img src="assets/img/photos/chanting-800.webp" srcset="assets/img/photos/chanting-360.webp 360w, assets/img/photos/chanting-560.webp 560w, assets/img/photos/chanting-800.webp 800w, assets/img/photos/chanting-1100.webp 1100w, assets/img/photos/chanting-1500.webp 1500w" sizes="(min-width: 54rem) 38vw, 92vw" width="4032" height="3024" alt="Devotees seated in rows, chanting before a painting of Yoga Hanuman" decoding="async" loading="lazy"></figure>
-      <figure class="frame duo__b" style="aspect-ratio: 4/3; --focus: 50% 55%"><img src="assets/img/photos/sparklers-560.webp" srcset="assets/img/photos/sparklers-360.webp 360w, assets/img/photos/sparklers-560.webp 560w, assets/img/photos/sparklers-800.webp 800w" sizes="(min-width: 54rem) 20vw, 52vw" width="1080" height="764" alt="Families with sparklers outside the temple at night" decoding="async" loading="lazy"></figure>
+    <div class="split__media duo">
+      <figure class="frame duo__a" style="aspect-ratio: 4/3; --focus: 50% 60%" data-reveal><img src="assets/img/photos/chanting-800.webp" srcset="assets/img/photos/chanting-360.webp 360w, assets/img/photos/chanting-560.webp 560w, assets/img/photos/chanting-800.webp 800w, assets/img/photos/chanting-1100.webp 1100w, assets/img/photos/chanting-1500.webp 1500w" sizes="(min-width: 54rem) 38vw, 92vw" width="4032" height="3024" alt="Devotees seated in rows, chanting before a painting of Yoga Hanuman" decoding="async" loading="lazy"></figure>
+      <figure class="frame duo__b" style="aspect-ratio: 4/3; --focus: 50% 55%" data-reveal><img src="assets/img/photos/sparklers-560.webp" srcset="assets/img/photos/sparklers-360.webp 360w, assets/img/photos/sparklers-560.webp 560w, assets/img/photos/sparklers-800.webp 800w" sizes="(min-width: 54rem) 20vw, 52vw" width="1080" height="764" alt="Families with sparklers outside the temple at night" decoding="async" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -197,7 +197,7 @@
         <p>Vishnu Sahasranamam and Hanuman Chalisa Paarayanam. Everyone is welcome to join.</p>
       </div>
       <div class="today__cell pan" data-pan="wait" aria-busy="true">
-        <p class="today__label">Today's panchangam</p>
+        <div class="pan__head"><p class="today__label">Today's panchangam</p><p class="pan__marks" data-pan-marks hidden></p></div>
         <p class="today__big pan__big"><span data-pan-big></span><svg class="pan__moon" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><circle r="11"/><path data-pan-moon d=""/></svg></p>
         <div class="pan__body">
           <p class="pan__lines"><span data-pan-line>Working out today's tithi, nakshatra and Rahu kalam.</span> <span data-pan-line></span> <span data-pan-line></span></p>
@@ -205,6 +205,7 @@
         </div>
       </div>
       <div class="pan-day" id="pan-day" hidden>
+        <ul class="pan-day__special" data-pan-special hidden></ul>
         <div class="pan-day__col">
           <p class="pan-day__head">The five angas</p>
           <dl class="pan-day__list">
@@ -233,6 +234,7 @@
             <div><dt>Samvatsara</dt><dd data-pan-f="samvatsara"></dd></div>
           </dl>
           <p class="pan-day__note">Times are for Surrey, BC, to the nearest minute.</p>
+          <p class="pan-day__share"><a class="btn btn--green btn--sm" data-pan-share data-pan-site="https://thrivelabs.ca/hanumantemple-demo/" data-haptic="tick" href="https://wa.me/" target="_blank" rel="noopener"><svg class="pan-day__wa" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Share on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </div>
     </div>
@@ -268,10 +270,10 @@
       <h2 class="display display--md">Ask for a seva</h2>
       <p>Tap one and the request form opens with it already chosen.</p>
     </div>
-    <ul class="sevaq__list" data-reveal>
-      <li>
+    <ul class="sevaq__list">
+      <li data-reveal>
         <a class="sevaq__item" href="sevas/?seva=Vehicle%20Pooja#request">
-          <span class="sevaq__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.28 30.1v-5.6c0-1.12.78-2.02 1.9-2.24l5.38-1.12 6.16-7.28h14l7.28 7.28 4.82 1.01c1.12.22 1.9 1.23 1.9 2.35v5.6"/><path d="M13.36 20.58h24.64"/><path d="M24 13.3v7.28"/><circle cx="12.8" cy="30.66" r="4.03"/><circle cx="35.2" cy="30.66" r="4.03"/><path d="M16.83 30.66h14.34M3.28 30.66h5.49M39.23 30.66h5.49"/><path d="M6.08 23.38c2.8 4.03 7.28 5.49 11.76 4.03" stroke-dasharray="0 3.1"/></svg></span>
+          <span class="sevaq__icon" aria-hidden="true"><i class="sevaq__lamp"></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.28 30.1v-5.6c0-1.12.78-2.02 1.9-2.24l5.38-1.12 6.16-7.28h14l7.28 7.28 4.82 1.01c1.12.22 1.9 1.23 1.9 2.35v5.6"/><path d="M13.36 20.58h24.64"/><path d="M24 13.3v7.28"/><circle cx="12.8" cy="30.66" r="4.03"/><circle cx="35.2" cy="30.66" r="4.03"/><path d="M16.83 30.66h14.34M3.28 30.66h5.49M39.23 30.66h5.49"/><path d="M6.08 23.38c2.8 4.03 7.28 5.49 11.76 4.03" stroke-dasharray="0 3.1"/></svg></span>
           <span class="sevaq__text">
             <h3 class="sevaq__name">Vehicle Pooja</h3>
             <span class="sevaq__line">A blessing for your vehicle, at the temple.</span>
@@ -279,9 +281,9 @@
           <span class="sevaq__go">Request a vehicle pooja<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></span>
         </a>
       </li>
-      <li>
+      <li data-reveal>
         <a class="sevaq__item" href="sevas/?where=home#request">
-          <span class="sevaq__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22.500 24 8.500l17 14"/><path d="M11 19.500V40h26V19.500"/><path d="M20 40v-8.500a4 4 0 0 1 8 0V40"/><path d="M15 24.500h18"/><path d="M17.500 24.500l1 3.500 1-3.500M22.500 24.500l1 3.500 1-3.500M27.500 24.500l1 3.500 1-3.500"/><path d="M5 40h38"/></svg></span>
+          <span class="sevaq__icon" aria-hidden="true"><i class="sevaq__lamp"></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22.500 24 8.500l17 14"/><path d="M11 19.500V40h26V19.500"/><path d="M20 40v-8.500a4 4 0 0 1 8 0V40"/><path d="M15 24.500h18"/><path d="M17.500 24.500l1 3.500 1-3.500M22.500 24.500l1 3.500 1-3.500M27.500 24.500l1 3.500 1-3.500"/><path d="M5 40h38"/></svg></span>
           <span class="sevaq__text">
             <h3 class="sevaq__name">Pooja at home</h3>
             <span class="sevaq__line">A priest from the temple comes to your home.</span>
@@ -289,9 +291,9 @@
           <span class="sevaq__go">Request a pooja at home<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></span>
         </a>
       </li>
-      <li>
+      <li data-reveal>
         <a class="sevaq__item" href="sevas/?seva=Preethi%20Bhojan%20Sponsorship#request">
-          <span class="sevaq__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4.74 21.33h38.52c0 8.88-8.35 14.77-19.26 14.77S4.74 30.21 4.74 21.33z"/><path d="M18.11 39.3h11.77"/><path d="M9.02 21.33c.64-7.92 7.06-12.63 14.98-12.63s14.34 4.71 14.98 12.63"/><path d="M16.94 15.87l1.28-.96M23.36 13.19h1.28M29.78 14.91l1.28.96M20.15 18.54l1.28-.53M26.57 18.01l1.28.54"/></svg></span>
+          <span class="sevaq__icon" aria-hidden="true"><i class="sevaq__lamp"></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4.74 21.33h38.52c0 8.88-8.35 14.77-19.26 14.77S4.74 30.21 4.74 21.33z"/><path d="M18.11 39.3h11.77"/><path d="M9.02 21.33c.64-7.92 7.06-12.63 14.98-12.63s14.34 4.71 14.98 12.63"/><path d="M16.94 15.87l1.28-.96M23.36 13.19h1.28M29.78 14.91l1.28.96M20.15 18.54l1.28-.53M26.57 18.01l1.28.54"/></svg></span>
           <span class="sevaq__text">
             <h3 class="sevaq__name">Sponsor Preethi Bhojan</h3>
             <span class="sevaq__line">A meal offered to devotees.</span>
@@ -394,9 +396,9 @@
       <p class="prose">Today the temple is in a rented unit, too small for the murtis and for many of the rituals, with no room for annadanam or a yagam. Next comes the building, in two phases, at an expected cost of $11 million. Every donor to the expansion receives a Sri Maha Lakshmi coin.</p>
       <p><a class="btn btn--maroon btn--lg" href="donate/#expansion">See the plan</a></p>
     </div>
-    <div class="phases" data-reveal>
-      <div class="phase phase--1"><span class="phase__n">Phase one</span><span class="phase__amt">$3 million</span><span class="phase__what">Land in Langley, and a temporary temple on it</span><span class="phase__done">Land secured</span></div>
-      <div class="phase phase--2"><span class="phase__n">Phase two</span><span class="phase__amt">$8 million</span><span class="phase__what">The main temple, with a goshala</span></div>
+    <div class="phases">
+      <div class="phase phase--1" data-reveal><span class="phase__n">Phase one</span><span class="phase__amt">$3 million</span><span class="phase__what">Land in Langley, and a temporary temple on it</span><span class="phase__done">Land secured</span></div>
+      <div class="phase phase--2" data-reveal><span class="phase__n">Phase two</span><span class="phase__amt">$8 million</span><span class="phase__what">The main temple, with a goshala</span></div>
     </div>
   </div>
 </section>
@@ -589,7 +591,7 @@
   </div>
   <div class="wrap foot__base">
     <p>© <span data-year>2026</span> Sri Yoga Hanuman Cultural Society</p>
-    <p class="foot__credit">Designed by <a href="https://thrivelabs.ca" target="_blank" rel="noopener">Thrive Labs<span class="sr-only"> (opens in a new tab)</span></a>. <a href="mailto:suhaas@thrivelabs.ca?subject=Sri%20Yoga%20Hanuman%20Temple%20website">Write to Suhaas</a>.</p>
+    <p class="foot__credit"><span>Designed and developed by <a href="https://thrivelabs.ca" target="_blank" rel="noopener">Thrive Labs<span class="sr-only"> (opens in a new tab)</span></a>.</span> <span>Want a website like this? <a href="mailto:suhaas@thrivelabs.ca?subject=Sri%20Yoga%20Hanuman%20Temple%20website">Write to Suhaas</a>.</span></p>
   </div>
 </footer>
 
@@ -604,5 +606,6 @@
 <script src="assets/js/vendor/astronomy.browser.min.js" defer></script>
 <script src="assets/js/panchang-calc.js" defer></script>
 <script src="assets/js/panchang.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>
