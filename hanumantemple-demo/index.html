@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Eczar:wght@400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@500&amp;family=Anek+Telugu:wght@500&amp;family=Anek+Kannada:wght@500&amp;display=swap&amp;text=%20%E0%AE%86%E0%AE%95%E0%AE%9C%E0%AE%A9%E0%AE%AE%E0%AE%AF%E0%AE%B0%E0%AE%B2%E0%AE%B8%E0%AE%B9%E0%AE%BE%E0%AF%80%E0%AF%81%E0%AF%86%E0%AF%8B%E0%AF%8D%E0%B0%82%E0%B0%97%E0%B0%9C%E0%B0%A6%E0%B0%A8%E0%B0%AE%E0%B0%AF%E0%B0%B0%E0%B0%B2%E0%B0%B5%E0%B0%B6%E0%B0%B9%E0%B0%BE%E0%B1%80%E0%B1%81%E0%B1%87%E0%B1%8B%E0%B1%8D%E0%B2%82%E0%B2%97%E0%B2%9C%E0%B2%A6%E0%B2%A8%E0%B2%AE%E0%B2%AF%E0%B2%B0%E0%B2%B2%E0%B2%B5%E0%B2%B6%E0%B2%B9%E0%B2%BE%E0%B3%80%E0%B3%81%E0%B3%87%E0%B3%8B%E0%B3%8D">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to the page</a>
@@ -77,7 +78,7 @@
         <a class="btn btn--turmeric btn--lg" href="#monthly">Give monthly</a>
         <a class="btn btn--line btn--lg" href="#visit">Hours and map</a>
       </div>
-      <p class="hero__status" data-open-status data-open-style="short">Open from 9:30 am, six days a week</p>
+      <p class="hero__status" data-open-status data-open-style="short">Open from 8:30 am, six days a week</p>
       <p class="hero__scripts hero__scripts--below" aria-hidden="true">
         <span class="deva" lang="hi">श्री योग हनुमान मंदिर</span>
         <span class="s-ta" lang="ta">ஸ்ரீ யோகா ஹனுமான் ஆலயம்</span>
@@ -164,29 +165,7 @@
   </div>
 </div>
 
-<section class="field field--cream field--tight field--plain" aria-label="Today at the temple">
-  <div class="wrap">
-    <div class="today" data-reveal>
-      <div class="today__cell">
-        <p class="today__label">Today at the temple</p>
-        <p class="today__big" data-today-status>Open from 9:30 am, six days a week</p>
-        <p data-today-hours>Closed on Wednesdays. <a href="#visit">See all hours</a></p>
-      </div>
-      <div class="today__cell">
-        <p class="today__label">Next chanting</p>
-        <p class="today__big" data-next-chant>Tuesday and Saturday at 6 pm</p>
-        <p>Vishnu Sahasranamam and Hanuman Chalisa Paarayanam. Everyone is welcome to join.</p>
-      </div>
-      <div class="today__cell">
-        <p class="today__label">Next festival</p>
-        <p class="today__big" data-ev="next.title" data-ev-none="Dates coming soon">See the calendar</p>
-        <p><span data-ev="next.when" data-ev-none="Ask on our WhatsApp community."></span> <span data-ev-sample hidden>(example date)</span> <a href="events/" data-ev-link="next">All events</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="field field--cream field--snug" id="welcome">
+<section class="field field--cream welcome" id="welcome">
   <div class="wrap split split--even">
     <div class="split__text" data-reveal>
       <h2 class="display display--lg">Everyone is welcome</h2>
@@ -201,6 +180,127 @@
       <figure class="frame duo__a" style="aspect-ratio: 4/3; --focus: 50% 60%"><img src="assets/img/photos/chanting-800.webp" srcset="assets/img/photos/chanting-360.webp 360w, assets/img/photos/chanting-560.webp 560w, assets/img/photos/chanting-800.webp 800w, assets/img/photos/chanting-1100.webp 1100w, assets/img/photos/chanting-1500.webp 1500w" sizes="(min-width: 54rem) 38vw, 92vw" width="4032" height="3024" alt="Devotees seated in rows, chanting before a painting of Yoga Hanuman" decoding="async" loading="lazy"></figure>
       <figure class="frame duo__b" style="aspect-ratio: 4/3; --focus: 50% 55%"><img src="assets/img/photos/sparklers-560.webp" srcset="assets/img/photos/sparklers-360.webp 360w, assets/img/photos/sparklers-560.webp 560w, assets/img/photos/sparklers-800.webp 800w" sizes="(min-width: 54rem) 20vw, 52vw" width="1080" height="764" alt="Families with sparklers outside the temple at night" decoding="async" loading="lazy"></figure>
     </div>
+  </div>
+</section>
+
+<section class="field field--sandal field--tight today-band" aria-label="Today at the temple">
+  <div class="wrap">
+    <div class="today" data-reveal>
+      <div class="today__cell">
+        <p class="today__label">Today at the temple</p>
+        <p class="today__big" data-today-status>Open from 8:30 am, six days a week</p>
+        <p data-today-hours>Closed on Wednesdays. <a href="#visit">See all hours</a></p>
+      </div>
+      <div class="today__cell">
+        <p class="today__label">Next chanting</p>
+        <p class="today__big" data-next-chant>Tuesday and Saturday at 6&nbsp;pm</p>
+        <p>Vishnu Sahasranamam and Hanuman Chalisa Paarayanam. Everyone is welcome to join.</p>
+      </div>
+      <div class="today__cell pan" data-pan="wait" aria-busy="true">
+        <p class="today__label">Today's panchangam</p>
+        <p class="today__big pan__big"><span data-pan-big></span><svg class="pan__moon" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><circle r="11"/><path data-pan-moon d=""/></svg></p>
+        <div class="pan__body">
+          <p class="pan__lines"><span data-pan-line>Working out today's tithi, nakshatra and Rahu kalam.</span> <span data-pan-line></span> <span data-pan-line></span></p>
+          <button class="pan__more" type="button" data-pan-toggle aria-expanded="false" aria-controls="pan-day"><span data-pan-label>See the whole day</span><svg class="pan__chev" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 1.75 6 6.25l4.5-4.5"/></svg></button>
+        </div>
+      </div>
+      <div class="pan-day" id="pan-day" hidden>
+        <div class="pan-day__col">
+          <p class="pan-day__head">The five angas</p>
+          <dl class="pan-day__list">
+            <div><dt>Vaara</dt><dd data-pan-f="vaara"></dd></div>
+            <div><dt>Tithi</dt><dd data-pan-f="tithi"></dd></div>
+            <div><dt>Nakshatra</dt><dd data-pan-f="nakshatra"></dd></div>
+            <div><dt>Yoga</dt><dd data-pan-f="yoga"></dd></div>
+            <div><dt>Karana</dt><dd data-pan-f="karana"></dd></div>
+          </dl>
+        </div>
+        <div class="pan-day__col">
+          <p class="pan-day__head">Times of the day</p>
+          <dl class="pan-day__list">
+            <div><dt>Sunrise</dt><dd data-pan-f="sunrise"></dd></div>
+            <div><dt>Sunset</dt><dd data-pan-f="sunset"></dd></div>
+            <div><dt>Rahu kalam</dt><dd data-pan-f="rahu"></dd></div>
+            <div><dt>Yamagandam</dt><dd data-pan-f="yama"></dd></div>
+            <div><dt>Gulika kalam</dt><dd data-pan-f="gulika"></dd></div>
+            <div><dt>Abhijit muhurtam</dt><dd data-pan-f="abhijit"></dd></div>
+          </dl>
+        </div>
+        <div class="pan-day__col">
+          <p class="pan-day__head">Month and year</p>
+          <dl class="pan-day__list">
+            <div><dt>Lunar month</dt><dd data-pan-f="masa"></dd></div>
+            <div><dt>Samvatsara</dt><dd data-pan-f="samvatsara"></dd></div>
+          </dl>
+          <p class="pan-day__note">Times are for Surrey, BC, to the nearest minute.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="field field--cream coming" id="events">
+  <div class="wrap coming__in">
+    <div class="coming__head" data-reveal>
+      <h2 class="display display--lg">Coming up</h2>
+      <p class="lede">Festivals at the temple, and the temple's activities in the community.</p>
+    </div>
+    <div class="coming__spot" data-reveal>
+      <p class="ev-sample" data-ev-sample hidden>Anything marked Example is a sample, shown until the temple adds its own dates.</p>
+      <div data-ev-list data-ev-layout="spotlight" data-ev-max="6" data-ev-heading="h3">
+        <noscript><p>Festival dates are listed on the <a class="link" href="events/">events page</a>, or call the temple on +1 778-780-1914.</p></noscript>
+      </div>
+    </div>
+    <div class="weekly coming__weekly" data-reveal>
+      <div class="weekly__days" aria-hidden="true"><div class="weekly__day">Tu</div><div class="weekly__day">Sa</div></div>
+      <p><b>Vishnu Sahasranamam and Hanuman Chalisa Paarayanam</b><span>Every Tuesday and Saturday at 6&nbsp;pm</span></p>
+    </div>
+    <div class="btn-row coming__btns">
+      <a class="btn btn--maroon" href="events/">See all events</a>
+      <a class="btn btn--line" href="https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr" target="_blank" rel="noopener">Join the WhatsApp community<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="field field--sandal sevaq" id="sevas">
+  <div class="wrap">
+    <div class="sevaq__head" data-reveal>
+      <h2 class="display display--md">Ask for a seva</h2>
+      <p>Tap one and the request form opens with it already chosen.</p>
+    </div>
+    <ul class="sevaq__list" data-reveal>
+      <li>
+        <a class="sevaq__item" href="sevas/?seva=Vehicle%20Pooja#request">
+          <span class="sevaq__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.28 30.1v-5.6c0-1.12.78-2.02 1.9-2.24l5.38-1.12 6.16-7.28h14l7.28 7.28 4.82 1.01c1.12.22 1.9 1.23 1.9 2.35v5.6"/><path d="M13.36 20.58h24.64"/><path d="M24 13.3v7.28"/><circle cx="12.8" cy="30.66" r="4.03"/><circle cx="35.2" cy="30.66" r="4.03"/><path d="M16.83 30.66h14.34M3.28 30.66h5.49M39.23 30.66h5.49"/><path d="M6.08 23.38c2.8 4.03 7.28 5.49 11.76 4.03" stroke-dasharray="0 3.1"/></svg></span>
+          <span class="sevaq__text">
+            <h3 class="sevaq__name">Vehicle Pooja</h3>
+            <span class="sevaq__line">A blessing for your vehicle, at the temple.</span>
+          </span>
+          <span class="sevaq__go">Request a vehicle pooja<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="sevaq__item" href="sevas/?where=home#request">
+          <span class="sevaq__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22.500 24 8.500l17 14"/><path d="M11 19.500V40h26V19.500"/><path d="M20 40v-8.500a4 4 0 0 1 8 0V40"/><path d="M15 24.500h18"/><path d="M17.500 24.500l1 3.500 1-3.500M22.500 24.500l1 3.500 1-3.500M27.500 24.500l1 3.500 1-3.500"/><path d="M5 40h38"/></svg></span>
+          <span class="sevaq__text">
+            <h3 class="sevaq__name">Pooja at home</h3>
+            <span class="sevaq__line">A priest from the temple comes to your home.</span>
+          </span>
+          <span class="sevaq__go">Request a pooja at home<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="sevaq__item" href="sevas/?seva=Preethi%20Bhojan%20Sponsorship#request">
+          <span class="sevaq__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4.74 21.33h38.52c0 8.88-8.35 14.77-19.26 14.77S4.74 30.21 4.74 21.33z"/><path d="M18.11 39.3h11.77"/><path d="M9.02 21.33c.64-7.92 7.06-12.63 14.98-12.63s14.34 4.71 14.98 12.63"/><path d="M16.94 15.87l1.28-.96M23.36 13.19h1.28M29.78 14.91l1.28.96M20.15 18.54l1.28-.53M26.57 18.01l1.28.54"/></svg></span>
+          <span class="sevaq__text">
+            <h3 class="sevaq__name">Sponsor Preethi Bhojan</h3>
+            <span class="sevaq__line">A meal offered to devotees.</span>
+          </span>
+          <span class="sevaq__go">Offer to sponsor<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="sevaq__more"><a class="link" href="sevas/">See every seva</a><a class="link" href="tel:+17787801914">Call +1 778-780-1914</a></p>
   </div>
 </section>
 
@@ -388,49 +488,13 @@
   </div>
 </section>
 
-<section class="field field--cream" id="events">
-  <div class="wrap">
-    <div class="field__head" data-reveal>
-      <h2 class="display display--lg">Coming up at the temple</h2>
-    </div>
-    <div class="weekly" data-reveal>
-      <div class="weekly__days" aria-hidden="true"><div class="weekly__day">Tu</div><div class="weekly__day">Sa</div></div>
-      <p><b>Vishnu Sahasranamam and Hanuman Chalisa Paarayanam</b><span>Every Tuesday and Saturday at 6 pm</span></p>
-    </div>
-    <p class="ev-sample" data-ev-sample hidden>Example dates from the Hindu calendar, shown until the temple adds its own.</p>
-    <div data-ev-list data-ev-max="2" data-ev-layout="grid" data-ev-heading="h3">
-      <noscript><p>Festival dates are listed on the <a href="events/">events page</a>, or call the temple on +1 778-780-1914.</p></noscript>
-    </div>
-    <div class="btn-row" style="margin-top: 1.8rem">
-      <a class="btn btn--maroon" href="events/">See all events</a>
-      <a class="btn btn--line" href="https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr" target="_blank" rel="noopener">Join the WhatsApp community<span class="sr-only"> (opens in a new tab)</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="field field--sandal" id="sevas">
-  <div class="wrap">
-    <div class="split">
-      <div class="split__text" data-reveal>
-        <h2 class="display display--lg">Sevas and poojas</h2>
-        <p class="lede">Have an archana said in your family's name, sponsor the day's prasadam, or ask the priest to bless a new home. Call the temple to arrange one.</p>
-        <div class="btn-row">
-          <a class="btn btn--maroon btn--lg" href="sevas/">See every seva</a>
-          <a class="btn btn--line btn--lg" href="tel:+17787801914">Call +1 778-780-1914</a>
-        </div>
-      </div>
-      <figure class="split__media frame" data-reveal style="aspect-ratio: 3/2; --focus: 50% 40%"><img src="assets/img/photos/abhishekam-900.webp" srcset="assets/img/photos/abhishekam-360.webp 360w, assets/img/photos/abhishekam-560.webp 560w, assets/img/photos/abhishekam-800.webp 800w, assets/img/photos/abhishekam-900.webp 900w, assets/img/photos/abhishekam-1100.webp 1100w, assets/img/photos/abhishekam-1500.webp 1500w" sizes="(min-width: 54rem) 36vw, 92vw" width="4898" height="3265" alt="A priest pours milk over a small Hanuman murti during abhishekam" decoding="async" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
 <section class="field field--maroon field--last" id="visit">
   <div class="wrap visit">
     <div class="visit__info" data-reveal>
       <h2 class="display display--lg">Come for darshan</h2>
       <dl class="hours" data-hours>
-        <div data-days="0 1 4 5"><dt>Sunday, Monday, Thursday, Friday</dt><dd>9:30 am to 1 pm<br>3 pm to 8:30 pm</dd></div>
-        <div data-days="2 6"><dt>Tuesday and Saturday</dt><dd>9:30 am to 8:30 pm</dd></div>
+        <div data-days="0 1 4 5"><dt>Sunday, Monday, Thursday, Friday</dt><dd>8:30 am to 1 pm<br>3 pm to 8:30 pm</dd></div>
+        <div data-days="2 6"><dt>Tuesday and Saturday</dt><dd>8:30 am to 8:30 pm</dd></div>
         <div data-days="3"><dt>Wednesday</dt><dd>Closed</dd></div>
       </dl>
       <address class="facts">
@@ -507,18 +571,18 @@
     <div class="foot__col foot__col--said">
       <h2 class="foot__h">Temple hours</h2>
       <dl class="foot__hours">
-        <div><dt>Sun, Mon, Thu, Fri</dt><dd>9:30 am to 1 pm<br>3 pm to 8:30 pm</dd></div>
-        <div><dt>Tue and Sat</dt><dd>9:30 am to 8:30 pm</dd></div>
+        <div><dt>Sun, Mon, Thu, Fri</dt><dd>8:30 am to 1 pm<br>3 pm to 8:30 pm</dd></div>
+        <div><dt>Tue and Sat</dt><dd>8:30 am to 8:30 pm</dd></div>
         <div><dt>Wednesday</dt><dd>Closed</dd></div>
       </dl>
     </div>
     <div class="foot__col">
       <h2 class="foot__h">Follow the temple</h2>
       <ul class="foot__links">
-        <li><a href="https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr" target="_blank" rel="noopener">WhatsApp community<span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a href="https://instagram.com/yogahanumantemplesurrey" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a href="https://www.facebook.com/sriyogahanumantemple" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a href="https://youtube.com/@yogahanumanculturalsociety" target="_blank" rel="noopener">YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr" target="_blank" rel="noopener"><svg class="foot__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp community</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://instagram.com/yogahanumantemplesurrey" target="_blank" rel="noopener"><svg class="foot__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.facebook.com/sriyogahanumantemple" target="_blank" rel="noopener"><svg class="foot__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://youtube.com/@yogahanumanculturalsociety" target="_blank" rel="noopener"><svg class="foot__icon foot__icon--wide" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span><span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
       <a class="btn btn--turmeric foot__give" href="donate/#monthly">Give monthly</a>
     </div>
@@ -537,5 +601,8 @@
 
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/events.js" defer></script>
+<script src="assets/js/vendor/astronomy.browser.min.js" defer></script>
+<script src="assets/js/panchang-calc.js" defer></script>
+<script src="assets/js/panchang.js" defer></script>
 </body>
 </html>

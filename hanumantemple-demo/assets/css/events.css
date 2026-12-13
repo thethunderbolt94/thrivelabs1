@@ -6,3 +6,11 @@
   #upcoming .ev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #upcoming .ev-card--feature { grid-column: 1 / -1; }
 }
+
+/* In the community: activities outside the temple, the same card with its label and a turmeric date */
+.ev-group { margin-top: clamp(2.8rem, 5.5vw, 4rem); }
+.ev-group .field__head { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.ev-card--community .ev-date { background: var(--manjal); color: var(--arakku-deep); box-shadow: inset 0 3px 0 var(--arakku); }
+.ev-card--community .ev-date__mon { color: var(--arakku); }
+/* a made-up row from the bundled file says so on its card */
+.ev-eg { display: inline-block; margin-left: .55rem; padding: .02rem .55rem .06rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(90, 13, 26, .4); color: var(--ink-soft); font-size: .82rem; font-weight: 600; line-height: 1.4; vertical-align: .08em; }

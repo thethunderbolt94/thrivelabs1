@@ -28,6 +28,221 @@
   name.addEventListener('input', function () { if (name.value.trim()) clearError(name); });
   seva.addEventListener('change', function () { if (seva.value) clearError(seva); });
 
+  /* ---------- one tap from any seva to the form ---------- */
+  // Each seva and priest service on the page is a link to #request carrying data-seva (the option's exact text)
+  // and, for priest services, data-where="home". Without this script the links still jump to the form.
+  var where = form.elements.where;
+  var card = form.closest('.request__card') || form;
+  var chosen = document.querySelector('[data-seva-chosen]');
+  var chosenName = document.querySelector('[data-seva-chosen-name]');
+  var chosenWhere = document.querySelector('[data-seva-chosen-where]');
+  var announce = document.querySelector('[data-seva-announce]');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOME = 1, TEMPLE = 0;   // positions of the two options in #sv-where
+  // "Pooja at home" on the home page arrives on this option; the visitor then says which pooja
+  var ANY = 'Pooja at home (tell us which)';
+  var quick = document.querySelector('[data-seva-quick]');
+  var picks = quick ? [].slice.call(quick.querySelectorAll('[data-seva-pick]')) : [];
+  var notesField = form.elements.notes;
+  var notesHint = document.getElementById('sv-notes-hint');
+
+  // Names match loosely, so ?seva=vehicle%20pooja or VEHICLE+POOJA still find "Vehicle Pooja".
+  function norm(s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function findOption(text) {
+    var want = norm(text);
+    for (var i = 0; i < seva.options.length; i++) {
+      var o = seva.options[i];
+      if (o.value && norm(o.text) === want) return o;
+    }
+    return null;
+  }
+  // Where a seva is done follows its group in the list, as the links on this page do.
+  function placeOf(opt) {
+    var group = opt && opt.parentNode && opt.parentNode.label;
+    return group === 'Priest services' ? HOME : group === 'At the temple' ? TEMPLE : -1;
+  }
+  // The name shown in the panel and written in the email
+  function nameOf(opt, atHome) {
+    if (opt.text === ANY) return atHome ? 'Pooja at home' : 'A pooja';
+    return opt.text;
+  }
+  function isPick(text) {
+    for (var i = 0; i < picks.length; i++) if (picks[i].getAttribute('data-seva-pick') === text) return true;
+    return false;
+  }
+  function say(text) { if (announce) announce.textContent = text; }
+
+  var used = false;     // the panel only appears once a tap or the address has made a choice
+  var picking = false;  // the quick picks stay while the choice is "Pooja at home" or one of them
+  // Draws the panel from the two menus. motion: 'arrive' (the panel comes in), 'swap' (only the name changes), '' (still)
+  function showChoice(motion) {
+    if (!chosen) return;
+    var opt = seva.options[seva.selectedIndex];
+    var atHome = where.selectedIndex === HOME;
+    var any = opt.text === ANY;
+    if (any) picking = true;
+    else if (!seva.value || !isPick(opt.text)) picking = false;
+    if (notesHint) {   // the message asks which pooja only while nobody has said
+      notesHint.hidden = !any;
+      if (any) notesField.setAttribute('aria-describedby', notesHint.id);
+      else notesField.removeAttribute('aria-describedby');
+    }
+    if (!used || (!seva.value && !atHome)) { chosen.hidden = true; return; }
+    chosenName.textContent = seva.value ? nameOf(opt, atHome) : 'A pooja at your home';
+    chosenWhere.textContent = !seva.value ? 'Choose which one under "Which seva".'
+      : atHome ? 'At your home. The temple will confirm.' : 'At the temple';
+    if (quick) {
+      quick.hidden = !picking;
+      picks.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-seva-pick') === seva.value ? 'true' : 'false'); });
+    }
+    chosen.hidden = false;
+    if (reduced || !motion) return;
+    // a short arrival so the eye finds it, restarted on every tap; a quick pick only changes the name under the finger
+    chosen.classList.remove('is-new', 'is-swap'); void chosen.offsetWidth;
+    chosen.classList.add(motion === 'swap' ? 'is-swap' : 'is-new');
+  }
+  // Says the choice as it now stands, so the live region never holds an older one
+  function sayChosen() {
+    var opt = seva.options[seva.selectedIndex];
+    var atHome = where.selectedIndex === HOME;
+    if (!seva.value) say('No seva chosen yet' + (atHome ? ', at your home.' : '.'));
+    else if (opt.text === ANY) say('Chosen: ' + (atHome ? 'a pooja at your home' : 'a pooja') + '. Choose which pooja at the top of the form, or write it under "Anything else".');
+    else say('Chosen: ' + opt.text + ', ' + (atHome ? 'at your home' : 'at the temple') + '.');
+  }
+  // Sets the form to a seva and a place. Returns false for a name that is not in the list.
+  function choose(text, atHome, motion) {
+    var opt = findOption(text);
+    if (!opt) return false;
+    seva.value = opt.value;
+    where.selectedIndex = atHome ? HOME : TEMPLE;
+    clearError(seva);
+    used = true;
+    showChoice(motion);
+    sayChosen();
+    return true;
+  }
+  function goToForm(smooth) {
+    // scroll-margin on the card and the page's scroll-padding keep it clear of the sticky header
+    card.scrollIntoView({ block: 'start', behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }
+
+  /* ---------- the address holds the choice ---------- */
+  // ?seva=<the option> with &where=home, or &where=temple for a priest service at the temple. ?where=home alone
+  // (the home page's "Pooja at home") is "Pooja at home (tell us which)". A tap on the list adds a history step;
+  // quick picks and choices by hand rewrite the current one. So a reload, Back and Forward show what the address says.
+  function addressFor() {
+    var opt = seva.options[seva.selectedIndex], home = where.selectedIndex === HOME, q = '';
+    if (seva.value) q = '?seva=' + encodeURIComponent(opt.text) + (home ? '&where=home' : placeOf(opt) === HOME ? '&where=temple' : '');
+    else if (home) q = '?seva=&where=home';
+    return location.pathname + q + '#request';
+  }
+  function remember() {
+    try { history.replaceState(history.state, '', addressFor()); } catch (err) {}
+  }
+  // What the address asks for: { opt, home }, or null for nothing chosen
+  function wanted() {
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (err) { return null; }
+    var text = params.get('seva'), place = params.get('where');
+    var opt = text ? findOption(text) : null;
+    if (!opt && place === 'home' && text !== '') opt = findOption(ANY);   // ?where=home, or a name we do not know, at home
+    var home = place === 'home' || (place !== 'temple' && placeOf(opt) === HOME);
+    return opt || home ? { opt: opt, home: home } : null;
+  }
+  function apply(w, motion) {
+    if (w && w.opt) { choose(w.opt.text, w.home, motion); return; }
+    seva.value = '';
+    where.selectedIndex = w && w.home ? HOME : TEMPLE;
+    clearError(seva);
+    if (w) used = true;
+    showChoice(motion);
+    if (w) sayChosen(); else say('');
+  }
+  function matches(w) {
+    return where.selectedIndex === (w && w.home ? HOME : TEMPLE) && seva.value === (w && w.opt ? w.opt.value : '');
+  }
+  // Back and Forward between choices, or a page brought back whose menus the browser restored on its own:
+  // line the form and the panel up with the address again.
+  function fromHistory() {
+    var w = wanted();
+    if (matches(w)) showChoice(''); else apply(w, '');
+  }
+  window.addEventListener('popstate', fromHistory);
+  window.addEventListener('pageshow', fromHistory);
+
+  /* ---------- choosing by hand ---------- */
+  // "Where" follows the seva (temple sevas at the temple, priest services at home) until the visitor sets
+  // "Where" themself. "Pooja at home" always means at home.
+  var whereSet = false;
+  seva.addEventListener('change', function () {
+    var opt = seva.options[seva.selectedIndex];
+    var any = opt.text === ANY;
+    var place = placeOf(opt);
+    if (place > -1 && (any || !whereSet)) where.selectedIndex = place;
+    var opening = any && (!chosen || chosen.hidden);
+    if (any) used = true;   // "Pooja at home" brings the panel with its quick picks
+    showChoice(opening ? 'arrive' : '');
+    sayChosen();
+    remember();
+    if (any) {   // the panel sits above the form; if it is off the top of the screen, bring it into view
+      var head = document.querySelector('[data-top]');
+      if (chosen && !chosen.hidden && chosen.getBoundingClientRect().top < (head ? head.getBoundingClientRect().bottom : 0)) goToForm(true);
+    }
+  });
+  where.addEventListener('change', function () { whereSet = true; showChoice(''); sayChosen(); remember(); });
+  var change = document.querySelector('[data-seva-change]');
+  if (change) change.addEventListener('click', function () {
+    seva.focus();
+    // open the list straight away where the browser allows it, so "Change" is one tap
+    try { if (seva.showPicker) seva.showPicker(); } catch (err) {}
+  });
+
+  // Quick picks: one tap chooses that pooja, keeps "At my home", and leaves the page where it is.
+  // Tapping the chosen one again goes back to "tell us which". Only poojas in the list are offered.
+  picks.forEach(function (b) {
+    var text = b.getAttribute('data-seva-pick');
+    if (placeOf(findOption(text)) !== HOME) { b.parentNode.hidden = true; return; }
+    b.addEventListener('click', function () {
+      choose(b.getAttribute('aria-pressed') === 'true' ? ANY : text, true, 'swap');
+      remember();
+    });
+  });
+
+  /* ---------- one tap from any seva on the page ---------- */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[data-seva]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!choose(link.getAttribute('data-seva'), link.getAttribute('data-where') === 'home', 'arrive')) return;   // let the plain #request jump happen
+    e.preventDefault();
+    goToForm(true);
+    // focus inside the tap itself, or phones will not open the keyboard; preventScroll keeps the smooth scroll
+    try { name.focus({ preventScroll: true }); } catch (err) { name.focus(); }
+    try { history.pushState(null, '', addressFor()); } catch (err) {}   // Back returns to the list; a reload keeps the choice
+  });
+
+  /* ---------- arriving with a choice: sevas/?seva=Vehicle%20Pooja#request or ?where=home ---------- */
+  var params = null;
+  try { params = new URLSearchParams(location.search); } catch (err) {}
+  if (params && (params.get('seva') || params.get('where'))) {
+    apply(wanted(), 'arrive');
+    var moved = false;   // once the visitor moves the page themself, leave it alone (as site.js does)
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+      window.addEventListener(t, function () { moved = true; }, { passive: true, once: true });
+    });
+    // site.js re-jumps to the #request section when the page has loaded; this runs after it and moves
+    // the last few lines down to the form card itself, so on a phone the form is what shows first.
+    var land = function () {
+      if (moved) return;
+      goToForm(false);
+      // "Pooja at home": the next step is which pooja, so start on the panel (Tab goes to the picks, then the name)
+      var target = seva.value === ANY && chosen && !chosen.hidden ? chosen : name;
+      if (target === chosen) chosen.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (err) {}
+    };
+    if (document.readyState === 'complete') land();
+    else window.addEventListener('load', function () { setTimeout(land, 0); });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var first = null;
@@ -40,22 +255,27 @@
     if (first) { first.focus(); return; }
 
     var f = form.elements;
+    var notes = f.notes.value.trim();
+    var opt = seva.options[seva.selectedIndex];
+    var atHome = where.selectedIndex === HOME;
+    var any = opt.text === ANY;   // "Pooja at home": which pooja is in the message, or the temple advises
+    var sevaName = nameOf(opt, atHome);
     var lines = [
       'Namaste,',
       '',
-      'I would like to request a seva.',
+      any ? (atHome ? 'I would like a priest from the temple to perform a pooja at my home.' : 'I would like to request a pooja.')
+        : 'I would like to request a seva.',
       '',
       'Name: ' + f.name.value.trim(),
       'Phone: ' + (f.phone.value.trim() || 'not given'),
-      'Seva: ' + f.seva.value,
+      'Seva: ' + sevaName + (any ? (notes ? ' (which pooja is in my note below)' : ' (please advise which pooja)') : ''),
       'Where: ' + f.where.value,
       'Preferred date: ' + (f.date.value ? readableDate(f.date.value) : 'no preference'),
     ];
-    var notes = f.notes.value.trim();
-    if (notes) lines.push('', 'Anything else:', notes);
+    if (notes) lines.push('', any ? 'Which pooja, and anything else:' : 'Anything else:', notes);
     lines.push('', 'Thank you.', f.name.value.trim());
 
-    var subject = 'Seva request: ' + f.seva.value;
+    var subject = 'Seva request: ' + sevaName;
     var body = lines.join('\r\n');
     window.location.href = 'mailto:' + TO +
       '?subject=' + encodeURIComponent(subject) +

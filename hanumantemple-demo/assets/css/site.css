@@ -798,7 +798,7 @@ html:not(.js) .amts { display: none; }
 .faq details p { padding: 0 2.5rem 1.3rem 0; max-width: 40em; }
 
 /* ---------- footer ---------- */
-.foot { position: relative; background: var(--arakku-deep); color: var(--malli); padding-top: clamp(3.5rem, 7vw, 5.5rem); font-size: .98rem; }
+.foot { position: relative; background: var(--arakku-deep); color: var(--malli); padding-top: calc(26px + clamp(.5rem, 1vw, .8rem)); font-size: .98rem; }
 .temple-edge { position: absolute; inset: 0 0 auto 0; height: 26px; background: linear-gradient(var(--manjal), var(--manjal)) top / 100% 6px no-repeat; }
 .temple-edge::after { content: ""; position: absolute; inset: 6px 0 auto 0; height: 20px; background: var(--manjal); -webkit-mask: var(--tooth) top left / 28px 20px repeat-x; mask: var(--tooth) top left / 28px 20px repeat-x; }
 .foot__grid { display: grid; grid-template-columns: 1.5fr 1fr 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -813,7 +813,18 @@ html:not(.js) .amts { display: none; }
 .foot__hours div { padding: .35rem 0; }
 .foot__hours dt { font-weight: 600; }
 .foot__hours dd { opacity: .9; }
-.foot__links { display: grid; gap: .45rem; }
+/* follow the temple: the official white brand mark beside each name, each row a full 44px tap */
+.foot__links { display: grid; gap: .15rem; margin-inline: -.65rem; }
+.foot__links a { display: flex; align-items: center; gap: .8rem; min-height: 2.9rem; padding: .35rem .65rem; border-radius: 8px; color: var(--malli); font-weight: 550; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .2s var(--ease), color .2s var(--ease), transform .12s var(--ease); }
+.foot__links a > span:not(.sr-only) { padding-block: .1rem; border-bottom: 1px solid rgba(199, 154, 58, .55); transition: border-color .2s var(--ease); }
+.foot__icon { flex: none; width: 22px; height: 22px; margin-inline: 1px; fill: #fff; stroke: none; transition: transform .25s var(--ease-out); }
+/* the YouTube mark is a wide box, so it gets a slightly larger square to match the round marks optically */
+.foot__icon--wide { width: 26px; height: 26px; margin-inline: -1px; }
+.foot__links a:hover { background: rgba(243, 182, 31, .1); color: var(--manjal-soft); }
+.foot__links a:hover > span { border-color: var(--manjal-soft); }
+.foot__links a:hover .foot__icon { transform: scale(1.08); }
+.foot__links a:focus-visible { outline-offset: 0; border-radius: 8px; background: rgba(243, 182, 31, .1); }
+.foot__links a:active { background: rgba(243, 182, 31, .2); transform: scale(.98); }
 .foot__give { margin-top: 1.2rem; }
 .foot__base { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; padding-block: 1.3rem calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(199, 154, 58, .4); font-size: .9rem; }
 .foot__credit { line-height: 2; }
@@ -1060,8 +1071,40 @@ html.reveal-ready .tier[data-reveal].is-in .tier__coin { transform: none; }
 .scroll--names + .field { --edge: var(--arakku-deep); }
 .scroll--names .scroll__lead { font-family: var(--text); font-size: .44em; font-weight: 600; font-stretch: 90%; color: var(--malli); }
 /* above the footer of every page: salutations */
-.scroll--foot { margin-bottom: clamp(2rem, 4vw, 3rem); padding-block: .6rem; border-block: 1px solid rgba(199, 154, 58, .4); color: var(--manjal-soft); font-family: var(--display); font-size: 1.1rem; line-height: 1.3; }
+/* a woven band under the temple border: gold thread, a row of zari beads and a fine line above and below, the salutations large between them, a lotus between one and the next */
+.scroll--foot {
+  --thread: 11px;
+  margin-bottom: clamp(2.4rem, 5vw, 3.6rem);
+  padding-block: calc(var(--thread) + clamp(1.05rem, 1.8vw, 1.45rem));
+  color: var(--manjal-soft); font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.5rem, 1.12rem + 1.6vw, 2.4rem); line-height: 1.2;
+  background:
+    linear-gradient(var(--zari), var(--zari)) top / 100% 2px no-repeat,
+    radial-gradient(circle, var(--zari) 1.3px, transparent 1.9px) 0 2px / 14px 7px repeat-x,
+    linear-gradient(var(--zari), var(--zari)) 0 10px / 100% 1px no-repeat,
+    linear-gradient(var(--zari), var(--zari)) bottom / 100% 2px no-repeat,
+    radial-gradient(circle, var(--zari) 1.3px, transparent 1.9px) 0 calc(100% - 2px) / 14px 7px repeat-x,
+    linear-gradient(var(--zari), var(--zari)) 0 calc(100% - 10px) / 100% 1px no-repeat,
+    var(--arakku);
+}
+/* the words come in out of the maroon at each side rather than being cut off */
+.scroll--foot::before, .scroll--foot::after { content: ""; position: absolute; z-index: 1; inset: var(--thread) auto var(--thread) 0; width: clamp(1.5rem, 7vw, 6rem); background: linear-gradient(90deg, var(--arakku), rgba(90, 13, 26, 0)); pointer-events: none; }
+.scroll--foot::after { inset: var(--thread) 0 var(--thread) auto; background: linear-gradient(-90deg, var(--arakku), rgba(90, 13, 26, 0)); }
+/* the ornament: a lotus in zari, drawn as a mask so it takes the gold of the band */
+.scroll--foot .scroll__set li::after { width: 1.2em; height: .9em; margin-inline: .8em; border-radius: 0; opacity: 1; background: var(--zari-bright); -webkit-mask: var(--lotus) center / contain no-repeat; mask: var(--lotus) center / contain no-repeat;
+  --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M16 1.5C20.2 6.6 20.6 12.6 16 19 11.4 12.6 11.8 6.6 16 1.5Z M14.3 19.2C9.2 18.6 4.9 14.6 3.6 8.8 8.4 9.9 12.3 13.6 14.3 19.2Z M17.7 19.2C22.8 18.6 27.1 14.6 28.4 8.8 23.6 9.9 19.7 13.6 17.7 19.2Z M6 21H26V22.8H6Z M1 21.9a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0Z M28.4 21.9a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0Z'/%3E%3C/svg%3E"); }
+.scroll--foot .scroll__pause { background: var(--arakku-deep); }
+/* less motion: the seven salutations stand still, centred, a little smaller; on a phone one to a line, with no lotus left hanging at a line's end */
+@media (prefers-reduced-motion: reduce) {
+  .scroll--foot { font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem); line-height: 1.45; }
+  .scroll--foot::before, .scroll--foot::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 47.99rem) {
+  .scroll--foot .scroll__set { flex-direction: column; row-gap: .15rem; }
+  .scroll--foot .scroll__set li::after { display: none; }
+}
 .page-give .scroll--foot { display: none; }
+.page-give .foot { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
 /* devotees' words, when the temple has sent some */
 #words { padding-bottom: clamp(3rem, 6vw, 5rem); }
 .scroll--words { margin-top: 1.6rem; padding-block: .3rem .6rem; }

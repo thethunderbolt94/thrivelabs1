@@ -53,26 +53,42 @@
 
   /* ---------- temple hours, in Vancouver time ---------- */
   // minutes from midnight; day 0 is Sunday
-  var SPLIT = [[570, 780], [900, 1230]], FULL = [[570, 1230]];
+  var SPLIT = [[510, 780], [900, 1230]], FULL = [[510, 1230]];
   var HOURS = [SPLIT, SPLIT, FULL, [], SPLIT, SPLIT, FULL];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var CHANT_DAYS = [2, 6], CHANT_AT = 1080;
 
-  function vancouverNow() {
+  /* ---------- Vancouver time, shared with events.js and panchang.js as SYHT.vancouver(date) ---------- */
+  // B.C. has stayed on UTC-7 all year since 8 March 2026 (no fall-back on 1 Nov 2026). Phones and browsers with
+  // older time-zone data still say UTC-8 in winter, so from that date the offset is fixed here instead of asked
+  // of the browser. If B.C. ever changes its clocks again, this is the one place to change.
+  var BC_UTC7_FROM = Date.UTC(2026, 2, 8, 10);   // 2 am PST on 8 March 2026
+  function vancouverParts(date) {
+    var t = (date || new Date()).getTime(), v;
+    if (t >= BC_UTC7_FROM) {
+      v = new Date(t - 7 * 3600000);
+      return { y: v.getUTCFullYear(), m: v.getUTCMonth() + 1, d: v.getUTCDate(), day: v.getUTCDay(), mins: v.getUTCHours() * 60 + v.getUTCMinutes(), offset: -420 };
+    }
     try {
       var parts = {};
-      new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-        .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+      new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date(t)).forEach(function (p) { parts[p.type] = p.value; });
       var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-      if (day > -1) return { day: day, mins: (+parts.hour % 24) * 60 + (+parts.minute) };
+      if (day > -1) {
+        var mins = (+parts.hour % 24) * 60 + (+parts.minute);
+        return { y: +parts.year, m: +parts.month, d: +parts.day, day: day, mins: mins, offset: Math.round((Date.UTC(+parts.year, +parts.month - 1, +parts.day) + mins * 60000 - t) / 60000) };
+      }
     } catch (e) { /* fall through to the visitor's own clock */ }
-    var t = new Date();
-    return { day: t.getDay(), mins: t.getHours() * 60 + t.getMinutes() };
+    v = new Date(t);
+    return { y: v.getFullYear(), m: v.getMonth() + 1, d: v.getDate(), day: v.getDay(), mins: v.getHours() * 60 + v.getMinutes(), offset: -v.getTimezoneOffset() };
   }
+  window.SYHT = window.SYHT || {};
+  window.SYHT.vancouver = vancouverParts;
+  function vancouverNow() { return vancouverParts(new Date()); }
   function clock(m) {
     var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am';
     h = h % 12 || 12;
-    return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + ' ' + ap;
+    return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + '\u00a0' + ap;   // a no-break space keeps "8:30 pm" on one line
   }
   function nextOpening(day) {
     for (var i = 1; i <= 7; i++) {

@@ -47,3 +47,139 @@
 .twin { margin-top: clamp(1.8rem, 3.5vw, 2.8rem); }
 .rite--more p, .request__hint, .media-note { text-wrap: pretty; }
 .request__card .form input, .request__card .form select { min-height: 3.3rem; }
+
+/* ---------- every seva is one tap from the form ---------- */
+.chev { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .28s var(--ease-out); }
+
+/* the list "At the temple": each row is the link */
+.sevalist--pick li { display: block; padding: 0; }
+.sevalist--pick li::before { content: none; }
+.pick {
+  position: relative; display: flex; align-items: center; gap: .85rem;
+  min-height: 3.4rem; padding: .8rem .7rem; margin-inline: -.7rem; border-radius: 10px;
+  color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s, transform .18s var(--ease-out);
+}
+.pick::before { content: ""; flex: none; align-self: flex-start; width: .5rem; height: .5rem; margin-top: .5em; rotate: 45deg; background: var(--kumkum); transition: transform .28s var(--ease-out); }
+.pick__name { flex: 1; min-width: 0; }
+.pick__go {
+  flex: none; display: inline-flex; align-items: center; gap: .25rem;
+  padding: .35rem .55rem .35rem .8rem; border-radius: 999px;
+  font-family: var(--text); font-size: .9rem; font-weight: 650; line-height: 1.1; color: var(--arakku);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 85%, transparent);
+  transition: background-color .2s, color .2s, box-shadow .2s;
+}
+.pick:focus-visible { outline-offset: 0; }
+.pick:active { transform: translateY(1px); background: color-mix(in srgb, var(--zari) 22%, var(--sandal)); }
+@media (hover: hover) {
+  .pick:hover { background: var(--sandal); }
+  .pick:hover::before { transform: scale(1.3); }
+  .pick:hover .pick__go { background: var(--arakku); color: var(--malli); box-shadow: none; }
+  .pick:hover .chev { transform: translateX(3px); }
+}
+
+/* the abhishekams and "Also offered": chips that are links */
+.chips--pick li { padding: 0; background: none; box-shadow: none; }
+.field--sandal .chips--pick li { background: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  min-height: 2.75rem; padding: .45rem .7rem .45rem 1rem; border-radius: 999px;
+  background: var(--sandal); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zari) 80%, transparent);
+  font-weight: 550; font-size: .98rem; line-height: 1.25;
+  transition: background-color .2s, color .2s, transform .18s var(--ease-out);
+}
+.field--sandal .chip { background: var(--malli); }
+.chip .chev { color: var(--kumkum); }
+.chip:active { transform: translateY(1px); }
+@media (hover: hover) {
+  .chip:hover, .field--sandal .chip:hover { background: var(--arakku); color: var(--malli); }
+  .chip:hover .chev { color: var(--manjal); transform: translateX(2px); }
+}
+
+/* a quiet "Request ..." line: Mahalakshmi Pooja and each priest service */
+/* the same gold-edged "Request" as the list, for Mahalakshmi Pooja and each priest service */
+.ask {
+  display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem;
+  padding: .4rem .7rem .4rem 1rem; border-radius: 999px;
+  font-size: .95rem; font-weight: 650; line-height: 1.15; color: var(--arakku); text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 85%, transparent);
+  -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
+}
+.ask:not(.rite__ask):active { transform: translateY(1px); }   /* not on the stretched link: a transform would shrink its ::after mid-tap and lose the click */
+@media (hover: hover) { .ask:hover { background: var(--arakku); color: var(--malli); box-shadow: none; } .ask:hover .chev { transform: translateX(3px); } }
+.twin__item p:has(> .ask) { margin-top: 1.1rem; }
+
+/* priest services: the whole entry is the tap target (the link's ::after covers it) */
+.rite--pick { position: relative; display: flex; flex-direction: column; padding-inline: .9rem; margin-inline: -.9rem; border-bottom: 0; transition: background-color .2s; }
+.rite--pick::before { content: ""; position: absolute; inset: auto .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--zari) 55%, transparent); }
+.rite--pick > p { margin-bottom: .9rem; }
+.rite__ask { align-self: flex-start; margin-top: auto; }   /* side by side, the two buttons of a row line up */
+/* the long "At my home (the temple will confirm)" was cut off in a half-width select: give "Where" the full width */
+.request__card .form__row { grid-template-columns: 1fr; }
+.rite__ask::after { content: ""; position: absolute; inset: 0; }
+.rite__ask:focus-visible { outline: none; }
+.rite--pick:has(.rite__ask:focus-visible) { outline: 3px solid var(--arakku); outline-offset: -3px; border-radius: 6px; }
+.rite--pick:has(.rite__ask:active) { background: color-mix(in srgb, var(--zari) 20%, var(--malli)); }
+@media (hover: hover) {
+  .rite--pick:has(.rite__ask:hover) { background: var(--malli); }
+  .rite--pick:has(.rite__ask:hover) .rite__ask { background: var(--arakku); color: var(--malli); box-shadow: none; }
+  .rite--pick:has(.rite__ask:hover) .chev { transform: translateX(3px); }
+}
+
+/* the choice, shown at the top of the form */
+.request__card { scroll-margin-top: 1rem; }
+/* a small band of the same silk: sandal ground, a double gold thread above and below, like a sari border */
+.chosen {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
+  margin: 0 0 1.4rem; padding: .7rem 1.1rem 1rem; border-radius: 4px; background: var(--sandal);
+}
+.chosen::before, .chosen::after {
+  content: ""; position: absolute; inset-inline: 0; height: 6px; pointer-events: none; opacity: .9;
+  background: linear-gradient(var(--zari), var(--zari)) top / 100% 2px no-repeat, linear-gradient(var(--zari), var(--zari)) bottom / 100% 1px no-repeat;
+}
+.chosen::before { top: 5px; }
+.chosen::after { bottom: 5px; scale: 1 -1; }
+.chosen[hidden] { display: none; }
+.chosen:focus { outline: none; }   /* focused only as the starting place on arrival; its buttons show their own focus */
+.chosen > * { grid-column: 1 / -1; }
+.chosen__k { grid-column: 1; margin-top: .35rem; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.chosen__change { grid-column: 2; grid-row: 1; margin-top: .35rem; padding-block: .3rem; font-size: .95rem; color: var(--ink); }
+.chosen__v { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 1.2rem + .8vw, 1.65rem); line-height: 1.15; color: var(--arakku); text-wrap: balance; }
+.chosen__where { margin-top: .2rem; padding-bottom: .4rem; font-weight: 550; text-wrap: balance; }
+.chosen.is-new { animation: chosen-in .6s var(--ease-out); }
+.chosen.is-new .chosen__v { animation: chosen-name .7s var(--ease-out); }
+.chosen.is-swap .chosen__v { animation: chosen-name .45s var(--ease-out); }
+@keyframes chosen-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes chosen-name { from { opacity: 0; transform: translateX(-10px); } }
+
+/* "Pooja at home": quick picks for the poojas families most often ask for at home, inside the panel */
+.chosen__quick { margin-top: .5rem; padding-bottom: .5rem; }
+.chosen__quick[hidden] { display: none; }
+.chosen__ask { font-size: .95rem; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.quick li { min-width: 0; max-width: 100%; }
+.quick__pick {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; max-width: 100%;
+  padding: .45rem 1rem .45rem .9rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--malli); color: var(--ink); font: inherit; font-weight: 550; font-size: .98rem; line-height: 1.25; text-align: left;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zari) 80%, transparent);
+  -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
+}
+/* the same small kumkum diamond as the list of sevas; gold once chosen */
+.quick__pick::before { content: ""; flex: none; width: .45rem; height: .45rem; rotate: 45deg; background: var(--kumkum); transition: background-color .2s; }
+.quick__pick[aria-pressed="true"] { background: var(--arakku); color: var(--malli); box-shadow: none; }
+.quick__pick[aria-pressed="true"]::before { background: var(--manjal); }
+.quick__pick:active { transform: translateY(1px); }
+@media (hover: hover) {
+  .quick__pick[aria-pressed="false"]:hover { background: #fffdf7; box-shadow: inset 0 0 0 1.5px var(--zari); }
+}
+
+/* the message asks which pooja while the choice is "Pooja at home" */
+.form__hint { font-size: .92rem; line-height: 1.4; color: var(--ink-soft); text-wrap: pretty; }
+.form__hint[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chosen.is-new, .chosen.is-new .chosen__v, .chosen.is-swap .chosen__v { animation: none; }
+  .pick, .chip, .ask, .rite--pick, .chev, .quick__pick, .quick__pick::before { transition: none; }
+}
