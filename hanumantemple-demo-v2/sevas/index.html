@@ -67,7 +67,7 @@
       <h1 class="display display--lg">Sevas and priest services</h1>
       <p class="lede">Offer a seva at the temple, or ask a priest to perform a ceremony for your family. Call or write to the temple to arrange one.</p>
       <div class="btn-row">
-        <a class="btn btn--turmeric" href="#request">Request a seva</a>
+        <a class="btn btn--turmeric" href="#request" data-haptic="tick">Request a seva</a>
         <a class="btn btn--line" href="tel:+17787801914">Call +1 778-780-1914</a>
       </div>
     </div>
@@ -77,12 +77,12 @@
 
 <section class="field field--cream" id="temple">
   <div class="wrap">
-    <div class="field__head">
+    <div class="field__head" data-reveal>
       <h2 class="display display--md">At the temple</h2>
       <p class="lede">Ten sevas you can offer in person. Tap one to ask for it in the form below, or contact the temple for details of each.</p>
     </div>
     <div class="split split--top">
-      <div class="split__text">
+      <div class="split__text" data-reveal>
         <ul class="sevalist sevalist--pick">
           <li><a class="pick" href="#request" data-seva="Divya Darshanam"><span class="pick__name">Divya Darshanam</span><span class="pick__go">Request<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
           <li><a class="pick" href="#request" data-seva="Thirumanjanam (Abhishekam)"><span class="pick__name">Thirumanjanam (Abhishekam) <span class="gloss">the ritual bathing of the deity</span></span><span class="pick__go">Request<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
@@ -96,14 +96,14 @@
           <li><a class="pick" href="#request" data-seva="Navagraha Pooja"><span class="pick__name">Navagraha Pooja</span><span class="pick__go">Request<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
         </ul>
       </div>
-      <div class="split__media">
+      <div class="split__media" data-reveal>
         <figure class="frame" style="aspect-ratio: 3/2"><img src="../assets/img/photos/aarti-700.webp" srcset="../assets/img/photos/aarti-360.webp 360w, ../assets/img/photos/aarti-560.webp 560w, ../assets/img/photos/aarti-700.webp 700w, ../assets/img/photos/aarti-800.webp 800w, ../assets/img/photos/aarti-1100.webp 1100w" sizes="(min-width: 54rem) 30vw, 90vw" width="2731" height="1537" alt="A priest raises the lamp during aarti" decoding="async" loading="lazy"></figure>
         <p class="prose media-note">Not sure which seva suits you or your family? Call the temple and ask.</p>
       </div>
     </div>
 
     <div class="twin">
-      <div class="twin__item">
+      <div class="twin__item" data-reveal>
         <h3 class="display display--sm">Thirumanjanam on request</h3>
         <p>Thirumanjanam can be offered as any of these abhishekams.</p>
         <ul class="chips chips--pick">
@@ -115,7 +115,7 @@
           <li><a class="chip" href="#request" data-seva="Navagraha Abhishekam">Navagraha Abhishekam<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a></li>
         </ul>
       </div>
-      <div class="twin__item">
+      <div class="twin__item" data-reveal>
         <h3 class="display display--sm">Mahalakshmi Pooja</h3>
         <p>A special archana is performed in the name of the whole family or the person. A special prasadam is cooked while Veda mantras are chanted, and it is given to all devotees who visit the temple that day.</p>
         <p><a class="ask" href="#request" data-seva="Mahalakshmi Pooja (at the temple)">Request Mahalakshmi Pooja<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a></p>
@@ -126,52 +126,52 @@
 
 <section class="field field--sandal" id="home">
   <div class="wrap">
-    <div class="field__head">
+    <div class="field__head" data-reveal>
       <h2 class="display display--md">Priest services for your family</h2>
       <p class="lede">A priest from the temple can perform these ceremonies for your family. These are the temple's own descriptions. Tap one to request it, or contact the temple to book.</p>
     </div>
     <div class="rites">
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Ganapathy Homam</h3>
         <p>The Ganesha idol is installed and mantras are chanted invoking Lord Ganapathi. A sip of the holy water is taken for the inner purification of body and soul, and water is sprinkled on oneself. Sankalpam is performed, and the blessings of Lord Agni (the fire god) are taken by lighting the homakundam.</p>
         <a class="ask rite__ask" href="#request" data-seva="Ganapathy Homam" data-where="home"><span>Request<span class="sr-only"> Ganapathy Homam</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Punyahavachanam</h3>
         <p>Cleansing and purifying the house by performing Ganapathy pooja and Kalasha pooja and chanting mantras to invoke the power in the water. The purified water is sprinkled on babies, parents and everyone in the house, and prokshanam is done in all parts of the house.</p>
         <a class="ask rite__ask" href="#request" data-seva="Punyahavachanam" data-where="home"><span>Request<span class="sr-only"> Punyahavachanam</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Gruhapravesham</h3>
         <p>Griha Pravesh pooja is a sacred ceremony to seek blessings from the gods and goddesses, safeguard the home and fill it with positive energies. It is performed on an auspicious day, before entering the new home.</p>
         <a class="ask rite__ask" href="#request" data-seva="Gruhapravesham" data-where="home"><span>Request<span class="sr-only"> Gruhapravesham</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Aayush Homam</h3>
         <p>Ayushya means lifespan in Sanskrit. Ayush homam is the worship of Ayur Devatha (the god of life), and by performing it one is blessed with good health and long life. As mentioned in the Bodhayana sutras, if a child falls ill often, this homam can be performed regularly until the child gets better.</p>
         <a class="ask rite__ask" href="#request" data-seva="Aayush Homam" data-where="home"><span>Request<span class="sr-only"> Aayush Homam</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Seemantham</h3>
         <p>A traditional baby shower function.</p>
         <a class="ask rite__ask" href="#request" data-seva="Seemantham" data-where="home"><span>Request<span class="sr-only"> Seemantham</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Sri Sathyanarayana Pooja</h3>
         <p>Narayana means the one who abides in everything and everybody. The worship of Satyanarayan, a form of Lord Vishnu, is done to overcome problems and difficulties in life by worshipping the Lord of Truth.</p>
         <a class="ask rite__ask" href="#request" data-seva="Sri Sathyanarayana Pooja" data-where="home"><span>Request<span class="sr-only"> Sri Sathyanarayana Pooja</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Sri Mahalakshmi Pooja</h3>
         <p>A holy bath is given to the idols of Lakshmi and Ganesh with pure water, panchamrit, sandal water and rose water. The idols are decorated with turmeric, sandal paste and sindoor, and with flowers and garlands.</p>
         <a class="ask rite__ask" href="#request" data-seva="Sri Mahalakshmi Pooja" data-where="home"><span>Request<span class="sr-only"> Sri Mahalakshmi Pooja</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--pick">
+      <article class="rite rite--pick" data-reveal>
         <h3>Maha Sudarshana Homam</h3>
         <p>Performed to appease Lord Sudarshana: to remove difficulties and negative energies, achieve victory and success, attain good health, wealth and prosperity, and bring harmony to the family.</p>
         <a class="ask rite__ask" href="#request" data-seva="Maha Sudarshana Homam" data-where="home"><span>Request<span class="sr-only"> Maha Sudarshana Homam</span> at home</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
       </article>
-      <article class="rite rite--more">
+      <article class="rite rite--more" data-reveal>
         <h3>Also offered</h3>
         <ul class="chips chips--pick">
           <li><a class="chip" href="#request" data-seva="Sri Navagraha Homam" data-where="home">Sri Navagraha Homam<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a></li>
@@ -186,7 +186,7 @@
 
 <section class="field field--maroon" id="request">
   <div class="wrap request">
-    <div class="request__how">
+    <div class="request__how" data-reveal>
       <h2 class="display display--md">Request a seva</h2>
       <p class="lede">Sevas and priest services are arranged with the temple directly. Call or write, and say which one you have in mind and when.</p>
       <ul class="reach">
@@ -196,7 +196,7 @@
       <p class="request__hint">Or fill in the form. It writes the email for you, and you send it from your own email app.</p>
     </div>
 
-    <div class="givecard request__card">
+    <div class="givecard request__card" data-reveal>
       <h3 class="givecard__title">Write to the temple</h3>
       <noscript><p class="givecard__fine">This form needs JavaScript. Please call +1 778-780-1914 or write to info@yogahanuman.org instead.</p></noscript>
       <div class="chosen" data-seva-chosen hidden>
@@ -295,7 +295,7 @@
 </section>
 
 <section class="field field--green closing field--last">
-  <div class="wrap">
+  <div class="wrap" data-reveal>
     <h2 class="display display--lg">Sponsor prasadam and flowers</h2>
     <p class="lede">Groceries, prasadam, fruits and pushpa mala (flower garlands) can be sponsored for the temple. If you cannot be here for a seva, this is another way to take part.</p>
     <div class="btn-row"><a class="btn btn--turmeric btn--lg" href="../donate/">Sponsor prasadam and flowers</a></div>

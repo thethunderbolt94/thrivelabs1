@@ -55,26 +55,51 @@
 .sevalist--pick li { display: block; padding: 0; }
 .sevalist--pick li::before { content: none; }
 .pick {
-  position: relative; display: flex; align-items: center; gap: .85rem;
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: .85rem;
   min-height: 3.4rem; padding: .8rem .7rem; margin-inline: -.7rem; border-radius: 10px;
   color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
-  transition: background-color .2s, transform .18s var(--ease-out);
 }
-.pick::before { content: ""; flex: none; align-self: flex-start; width: .5rem; height: .5rem; margin-top: .5em; rotate: 45deg; background: var(--kumkum); transition: transform .28s var(--ease-out); }
+/* each seva carries a small lamp flame, kumkum with a gold heart, where other lists have the kumkum diamond */
+.pick::before {
+  content: ""; flex: none; align-self: flex-start; width: .62rem; height: .93rem; margin-top: calc(.5em - .22rem);
+  background: radial-gradient(40% 30% at 50% 76%, var(--manjal-soft) 15%, var(--manjal) 50%, transparent 90%), var(--kumkum);
+  -webkit-mask: var(--flame) center / contain no-repeat; mask: var(--flame) center / contain no-repeat;
+  transform-origin: 50% 92%; transition: transform .5s var(--ease-spring);
+}
 .pick__name { flex: 1; min-width: 0; }
 .pick__go {
   flex: none; display: inline-flex; align-items: center; gap: .25rem;
   padding: .35rem .55rem .35rem .8rem; border-radius: 999px;
   font-family: var(--text); font-size: .9rem; font-weight: 650; line-height: 1.1; color: var(--arakku);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 85%, transparent);
-  transition: background-color .2s, color .2s, box-shadow .2s;
+  transition: background-color .25s var(--ease-quart), color .25s var(--ease-quart), box-shadow .25s var(--ease-quart);
 }
 .pick:focus-visible { outline-offset: 0; }
-.pick:active { transform: translateY(1px); background: color-mix(in srgb, var(--zari) 22%, var(--sandal)); }
+
+/* ---------- lamplight: a seva touched warms as the home page's shrine tiles do (home.css, .sevaq) ---------- */
+/* The light is one layer under the words that only fades in and out: a pool of gold spreading from the lamp at the
+   start of the row (or from the Request at the foot of a priest service), a gold edge, and a soft halo. The flame
+   rises a little, and Request turns maroon with a warm ring. Up at once under the thumb, slower to fade. */
+:root {
+  --flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M6.8 0C7.4 3.6 11 6.8 11 11.6 11 15.2 8.8 18 6 18S1 15.2 1 11.6C1 7.4 5.6 5 6.8 0Z'/%3E%3C/svg%3E");
+  --lit-ring: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 80%, transparent);
+  --lit-halo: 0 0 0 4px rgba(243, 182, 31, .12), 0 0 30px 2px rgba(243, 182, 31, .3);
+  --lit-go: 0 0 0 3px rgba(243, 182, 31, .3), 0 8px 16px -8px rgba(122, 52, 8, .6);
+}
+.pick::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(20rem 7rem at 1rem calc(.8rem + .6em), rgba(248, 213, 113, .5), rgba(248, 213, 113, .14) 55%, transparent 80%), color-mix(in srgb, var(--malli) 70%, transparent);
+  box-shadow: var(--lit-ring), var(--lit-halo);
+  opacity: 0; transition: opacity .5s var(--ease-out);
+}
+.pick:is(:focus-visible, :active)::after { opacity: 1; }
+.pick:is(:focus-visible, :active)::before { transform: scale(1.25); }
+.pick:is(:focus-visible, :active) .pick__go { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+.pick:active::after { transition-duration: .12s; }
 @media (hover: hover) {
-  .pick:hover { background: var(--sandal); }
-  .pick:hover::before { transform: scale(1.3); }
-  .pick:hover .pick__go { background: var(--arakku); color: var(--malli); box-shadow: none; }
+  .pick:hover::after { opacity: 1; }
+  .pick:hover::before { transform: scale(1.25); }
+  .pick:hover .pick__go { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
   .pick:hover .chev { transform: translateX(3px); }
 }
 
@@ -92,8 +117,11 @@
 .field--sandal .chip { background: var(--malli); }
 .chip .chev { color: var(--kumkum); }
 .chip:active { transform: translateY(1px); }
+/* lit: maroon in a warm gold ring, as Request is */
+.chip:active, .field--sandal .chip:active { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+.chip:active .chev { color: var(--manjal); }
 @media (hover: hover) {
-  .chip:hover, .field--sandal .chip:hover { background: var(--arakku); color: var(--malli); }
+  .chip:hover, .field--sandal .chip:hover { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
   .chip:hover .chev { color: var(--manjal); transform: translateX(2px); }
 }
 
@@ -107,11 +135,12 @@
   -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
 }
 .ask:not(.rite__ask):active { transform: translateY(1px); }   /* not on the stretched link: a transform would shrink its ::after mid-tap and lose the click */
-@media (hover: hover) { .ask:hover { background: var(--arakku); color: var(--malli); box-shadow: none; } .ask:hover .chev { transform: translateX(3px); } }
+.ask:active { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+@media (hover: hover) { .ask:hover { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); } .ask:hover .chev { transform: translateX(3px); } }
 .twin__item p:has(> .ask) { margin-top: 1.1rem; }
 
 /* priest services: the whole entry is the tap target (the link's ::after covers it) */
-.rite--pick { position: relative; display: flex; flex-direction: column; padding-inline: .9rem; margin-inline: -.9rem; border-bottom: 0; transition: background-color .2s; }
+.rite--pick { position: relative; isolation: isolate; display: flex; flex-direction: column; padding-inline: .9rem; margin-inline: -.9rem; border-bottom: 0; border-radius: 12px; }
 .rite--pick::before { content: ""; position: absolute; inset: auto .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--zari) 55%, transparent); }
 .rite--pick > p { margin-bottom: .9rem; }
 .rite__ask { align-self: flex-start; margin-top: auto; }   /* side by side, the two buttons of a row line up */
@@ -119,11 +148,21 @@
 .request__card .form__row { grid-template-columns: 1fr; }
 .rite__ask::after { content: ""; position: absolute; inset: 0; }
 .rite__ask:focus-visible { outline: none; }
-.rite--pick:has(.rite__ask:focus-visible) { outline: 3px solid var(--arakku); outline-offset: -3px; border-radius: 6px; }
-.rite--pick:has(.rite__ask:active) { background: color-mix(in srgb, var(--zari) 20%, var(--malli)); }
+.rite--pick:has(.rite__ask:focus-visible) { outline: 3px solid var(--arakku); outline-offset: -3px; }
+/* lit, the entry becomes a lamplit card: the light rises from its Request and comes up a hair, the edge turns gold.
+   The entry itself never moves (its entrance owns its movement, and its whole surface is the link's tap target). */
+.rite--pick::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(34rem 15rem at 5rem 100%, rgba(248, 213, 113, .42), rgba(248, 213, 113, .1) 60%, transparent 82%), var(--malli);
+  box-shadow: var(--lit-ring), var(--lit-halo), 0 22px 34px -22px rgba(122, 52, 8, .5);
+  opacity: 0; transform: scale(.985); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+}
+.rite--pick:has(.rite__ask:is(:focus-visible, :active))::after { opacity: 1; transform: none; }
+.rite--pick:has(.rite__ask:active)::after { transition-duration: .12s; }
+.rite--pick:has(.rite__ask:is(:focus-visible, :active)) .rite__ask { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
 @media (hover: hover) {
-  .rite--pick:has(.rite__ask:hover) { background: var(--malli); }
-  .rite--pick:has(.rite__ask:hover) .rite__ask { background: var(--arakku); color: var(--malli); box-shadow: none; }
+  .rite--pick:has(.rite__ask:hover)::after { opacity: 1; transform: none; }
+  .rite--pick:has(.rite__ask:hover) .rite__ask { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
   .rite--pick:has(.rite__ask:hover) .chev { transform: translateX(3px); }
 }
 
@@ -166,8 +205,13 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zari) 80%, transparent);
   -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
 }
-/* the same small kumkum diamond as the list of sevas; gold once chosen */
-.quick__pick::before { content: ""; flex: none; width: .45rem; height: .45rem; rotate: 45deg; background: var(--kumkum); transition: background-color .2s; }
+/* the same small lamp flame as the list of sevas (as wide as the diamond it replaces, so no label wraps anew);
+   all gold once chosen, a lamp lit */
+.quick__pick::before {
+  content: ""; flex: none; width: .45rem; height: .675rem;
+  background: radial-gradient(40% 30% at 50% 76%, var(--manjal-soft) 15%, var(--manjal) 50%, transparent 90%), var(--kumkum);
+  -webkit-mask: var(--flame) center / contain no-repeat; mask: var(--flame) center / contain no-repeat;
+}
 .quick__pick[aria-pressed="true"] { background: var(--arakku); color: var(--malli); box-shadow: none; }
 .quick__pick[aria-pressed="true"]::before { background: var(--manjal); }
 .quick__pick:active { transform: translateY(1px); }
@@ -179,7 +223,40 @@
 .form__hint { font-size: .92rem; line-height: 1.4; color: var(--ink-soft); text-wrap: pretty; }
 .form__hint[hidden] { display: none; }
 
+/* ---------- the choice lands: "Which seva", and "Where" when it changed, glow gold once and settle ---------- */
+/* sevas.js adds .is-lit when a tap, a quick pick, Back or Forward, or the address sets the form, once the page has
+   come to rest there. The light is a layer laid exactly over the menu (it shares the menu's grid cell) that never
+   takes a tap: a gold edge, a warm wash inside it and a halo round it. It comes down onto the menu from a little
+   wider, holds, and fades; "Where" follows a beat later. With less motion asked for, the gold edge simply shows for
+   a moment. */
+.request__card .field-row:has(> select) > label { grid-row: 1; }
+.request__card .field-row:has(> select) > select, .request__card .field-row:has(> select)::after { grid-row: 2; grid-column: 1; }
+.request__card .field-row:has(> select) > .form__err { grid-row: 3; }
+.request__card .field-row:has(> select)::after {
+  content: ""; z-index: 1; border-radius: 8px; pointer-events: none; opacity: 0;
+  box-shadow: inset 0 0 0 2px var(--zari), inset 0 0 18px rgba(243, 182, 31, .4), 0 0 0 5px rgba(243, 182, 31, .2), 0 0 32px 6px rgba(243, 182, 31, .48);
+}
+.request__card .field-row.is-lit::after { animation: lit 1.9s var(--ease-out) both; }
+.request__card .form__row .field-row.is-lit::after { animation-delay: .18s; }
+/* the chosen name in the panel lights with "Which seva" (on a small phone, or with the keyboard up, the menus may be
+   out of sight): a warm pool of lamplight comes up behind the words and fades */
+.chosen__v { position: relative; isolation: isolate; justify-self: start; }
+.chosen__v::before {
+  content: ""; position: absolute; inset: -.55rem -1.4rem; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(243, 182, 31, .5), rgba(243, 182, 31, .16) 62%, transparent);
+}
+.chosen.is-lit .chosen__v::before { animation: lit 1.9s var(--ease-out) both; }
+@keyframes lit {
+  0% { opacity: 0; transform: scale(1.05, 1.18); }
+  20% { opacity: 1; transform: none; }
+  55% { opacity: .9; }
+  100% { opacity: 0; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chosen.is-new, .chosen.is-new .chosen__v, .chosen.is-swap .chosen__v { animation: none; }
   .pick, .chip, .ask, .rite--pick, .chev, .quick__pick, .quick__pick::before { transition: none; }
+  /* the light still comes up under a touch, but nothing grows */
+  .pick::before, .rite--pick::after, .pick:is(:hover, :focus-visible, :active)::before { transform: none; }
+  .request__card .field-row.is-lit::after, .chosen.is-lit .chosen__v::before { animation: none; opacity: 1; }
 }
