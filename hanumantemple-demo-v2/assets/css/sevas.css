@@ -59,13 +59,7 @@
   min-height: 3.4rem; padding: .8rem .7rem; margin-inline: -.7rem; border-radius: 10px;
   color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
-/* each seva carries a small lamp flame, kumkum with a gold heart, where other lists have the kumkum diamond */
-.pick::before {
-  content: ""; flex: none; align-self: flex-start; width: .62rem; height: .93rem; margin-top: calc(.5em - .22rem);
-  background: radial-gradient(40% 30% at 50% 76%, var(--manjal-soft) 15%, var(--manjal) 50%, transparent 90%), var(--kumkum);
-  -webkit-mask: var(--flame) center / contain no-repeat; mask: var(--flame) center / contain no-repeat;
-  transform-origin: 50% 92%; transition: transform .5s var(--ease-spring);
-}
+.pick::before { content: ""; flex: none; align-self: flex-start; width: .5rem; height: .5rem; margin-top: .5em; rotate: 45deg; background: var(--kumkum); transition: transform .28s var(--ease-out); }
 .pick__name { flex: 1; min-width: 0; }
 .pick__go {
   flex: none; display: inline-flex; align-items: center; gap: .25rem;
@@ -78,10 +72,10 @@
 
 /* ---------- lamplight: a seva touched warms as the home page's shrine tiles do (home.css, .sevaq) ---------- */
 /* The light is one layer under the words that only fades in and out: a pool of gold spreading from the lamp at the
-   start of the row (or from the Request at the foot of a priest service), a gold edge, and a soft halo. The flame
-   rises a little, and Request turns maroon with a warm ring. Up at once under the thumb, slower to fade. */
+   start of the row (or from the Request at the foot of a priest service), a gold edge, and a soft halo. The kumkum
+   diamond grows a little, as it always has, and Request turns maroon with a warm ring. Up at once under the thumb,
+   slower to fade. */
 :root {
-  --flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M6.8 0C7.4 3.6 11 6.8 11 11.6 11 15.2 8.8 18 6 18S1 15.2 1 11.6C1 7.4 5.6 5 6.8 0Z'/%3E%3C/svg%3E");
   --lit-ring: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 80%, transparent);
   --lit-halo: 0 0 0 4px rgba(243, 182, 31, .12), 0 0 30px 2px rgba(243, 182, 31, .3);
   --lit-go: 0 0 0 3px rgba(243, 182, 31, .3), 0 8px 16px -8px rgba(122, 52, 8, .6);
@@ -93,12 +87,12 @@
   opacity: 0; transition: opacity .5s var(--ease-out);
 }
 .pick:is(:focus-visible, :active)::after { opacity: 1; }
-.pick:is(:focus-visible, :active)::before { transform: scale(1.25); }
+.pick:is(:focus-visible, :active)::before { transform: scale(1.3); }
 .pick:is(:focus-visible, :active) .pick__go { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
 .pick:active::after { transition-duration: .12s; }
 @media (hover: hover) {
   .pick:hover::after { opacity: 1; }
-  .pick:hover::before { transform: scale(1.25); }
+  .pick:hover::before { transform: scale(1.3); }
   .pick:hover .pick__go { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
   .pick:hover .chev { transform: translateX(3px); }
 }
@@ -149,12 +143,25 @@
 .rite__ask::after { content: ""; position: absolute; inset: 0; }
 .rite__ask:focus-visible { outline: none; }
 .rite--pick:has(.rite__ask:focus-visible) { outline: 3px solid var(--arakku); outline-offset: -3px; }
-/* lit, the entry becomes a lamplit card: the light rises from its Request and comes up a hair, the edge turns gold.
-   The entry itself never moves (its entrance owns its movement, and its whole surface is the link's tap target). */
+/* lit, the entry becomes a lamplit card: the light rises from its Request and comes up a hair, the edge turns gold,
+   and under a mouse or the keyboard the card lifts a little like the home page's seva tiles (home.css, .sevaq), then
+   springs back. The lift is the card's own `translate`, which adds to its entrance's `transform`; the link inside
+   never moves, so its ::after keeps covering the whole card. No lift under a thumb (a tap would leave it stuck up). */
+.rite--pick { transition: translate .55s var(--ease-spring); }
+/* the entrance sets the card's transition (site.css, "entrances"); keep its timings and stagger and add the lift */
+html.reveal-ready .rite--pick[data-reveal].is-in {
+  transition: opacity .8s var(--ease-out) calc(var(--i, 0) * 120ms), transform 1s var(--ease-out) calc(var(--i, 0) * 120ms), translate .55s var(--ease-spring);
+}
+.rite--pick:has(.rite__ask:focus-visible) { translate: 0 -5px; }
+@media (hover: hover) and (pointer: fine) {
+  .rite--pick:has(.rite__ask:hover) { translate: 0 -5px; }
+  /* lifted, the link reaches down to where the card was, so a pointer at its foot does not set it bobbing */
+  .rite--pick:has(.rite__ask:hover) .rite__ask::after { bottom: -5px; }
+}
 .rite--pick::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: radial-gradient(34rem 15rem at 5rem 100%, rgba(248, 213, 113, .42), rgba(248, 213, 113, .1) 60%, transparent 82%), var(--malli);
-  box-shadow: var(--lit-ring), var(--lit-halo), 0 22px 34px -22px rgba(122, 52, 8, .5);
+  box-shadow: var(--lit-ring), var(--lit-halo), 0 26px 36px -20px rgba(122, 52, 8, .56);
   opacity: 0; transform: scale(.985); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
 }
 .rite--pick:has(.rite__ask:is(:focus-visible, :active))::after { opacity: 1; transform: none; }
@@ -205,13 +212,8 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zari) 80%, transparent);
   -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
 }
-/* the same small lamp flame as the list of sevas (as wide as the diamond it replaces, so no label wraps anew);
-   all gold once chosen, a lamp lit */
-.quick__pick::before {
-  content: ""; flex: none; width: .45rem; height: .675rem;
-  background: radial-gradient(40% 30% at 50% 76%, var(--manjal-soft) 15%, var(--manjal) 50%, transparent 90%), var(--kumkum);
-  -webkit-mask: var(--flame) center / contain no-repeat; mask: var(--flame) center / contain no-repeat;
-}
+/* the same small kumkum diamond as the list of sevas; gold once chosen */
+.quick__pick::before { content: ""; flex: none; width: .45rem; height: .45rem; rotate: 45deg; background: var(--kumkum); transition: background-color .2s; }
 .quick__pick[aria-pressed="true"] { background: var(--arakku); color: var(--malli); box-shadow: none; }
 .quick__pick[aria-pressed="true"]::before { background: var(--manjal); }
 .quick__pick:active { transform: translateY(1px); }
@@ -258,5 +260,7 @@
   .pick, .chip, .ask, .rite--pick, .chev, .quick__pick, .quick__pick::before { transition: none; }
   /* the light still comes up under a touch, but nothing grows */
   .pick::before, .rite--pick::after, .pick:is(:hover, :focus-visible, :active)::before { transform: none; }
+  .rite--pick, .rite--pick:has(.rite__ask:is(:hover, :focus-visible)) { translate: none; }
+  .rite--pick:has(.rite__ask:hover) .rite__ask::after { bottom: 0; }
   .request__card .field-row.is-lit::after, .chosen.is-lit .chosen__v::before { animation: none; opacity: 1; }
 }
