@@ -813,12 +813,13 @@ html:not(.js) .amts { display: none; }
 .foot__hours div { padding: .35rem 0; }
 .foot__hours dt { font-weight: 600; }
 .foot__hours dd { opacity: .9; }
-/* follow the temple: a white hand-drawn mark beside each name, each row a full 44px tap */
+/* follow the temple: the official white brand mark beside each name, each row a full 44px tap */
 .foot__links { display: grid; gap: .15rem; margin-inline: -.65rem; }
 .foot__links a { display: flex; align-items: center; gap: .8rem; min-height: 2.9rem; padding: .35rem .65rem; border-radius: 8px; color: var(--malli); font-weight: 550; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .2s var(--ease), color .2s var(--ease), transform .12s var(--ease); }
 .foot__links a > span:not(.sr-only) { padding-block: .1rem; border-bottom: 1px solid rgba(199, 154, 58, .55); transition: border-color .2s var(--ease); }
-.foot__icon { flex: none; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease-out); }
-.foot__icon .foot__icon-fill { fill: #fff; stroke: none; }
+.foot__icon { flex: none; width: 22px; height: 22px; margin-inline: 1px; fill: #fff; stroke: none; transition: transform .25s var(--ease-out); }
+/* the YouTube mark is a wide box, so it gets a slightly larger square to match the round marks optically */
+.foot__icon--wide { width: 26px; height: 26px; margin-inline: -1px; }
 .foot__links a:hover { background: rgba(243, 182, 31, .1); color: var(--manjal-soft); }
 .foot__links a:hover > span { border-color: var(--manjal-soft); }
 .foot__links a:hover .foot__icon { transform: scale(1.08); }

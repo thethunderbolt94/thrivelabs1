@@ -549,7 +549,7 @@
     var stage = spot.querySelector('.spot__stage'), count = spot.querySelector('.spot__count');
     var pause = spot.querySelector('.spot__pause'), pauseText = spot.querySelector('.spot__pausetext');
     var still = !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var at = 0, leaving = null;
+    var at = 0, leaving = null, turn = 0;
     spot.classList.add(still ? 'is-still' : 'is-turning');
 
     var setOn = function (s, on) {
@@ -574,13 +574,16 @@
       i = (i + n) % n;
       stage.setAttribute('aria-live', byHand ? 'polite' : 'off');
       if (i === at) { restart(); return; }
-      stage.style.setProperty('--dir', String(dir));
+      // a change still under way ends at once, so the card never holds more than two events
       if (leaving) leaving.classList.remove('is-leaving');
+      // the card stays; the next event's words wait on the side they come from, and the browser sees them there first
+      stage.style.setProperty('--dir', String(dir));
+      void slides[i].offsetWidth;
       leaving = slides[at];
       leaving.classList.add('is-leaving');
       setOn(leaving, false);
-      var gone = leaving;
-      win.setTimeout(function () { gone.classList.remove('is-leaving'); if (leaving === gone) leaving = null; }, 600);
+      var gone = leaving, mine = ++turn;
+      win.setTimeout(function () { if (mine !== turn) return; gone.classList.remove('is-leaving'); leaving = null; }, 600);
       setOn(slides[i], true);
       marks[at].removeAttribute('aria-current');
       marks[i].setAttribute('aria-current', 'true');
@@ -633,15 +636,18 @@
     restart();
   }
 
+  // Today's date in Vancouver, "2026-12-13". B.C. has kept UTC-7 all year since 8 March 2026, and phones with
+  // older time-zone data still say UTC-8 in winter, so the browser is not asked: site.js knows the rule
+  // (SYHT.vancouver). Without site.js (tests in Node) the same rule is applied here.
   function vancouverToday() {
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
     try {
-      var p = {};
-      new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit' })
-        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      if (p.year) return p.year + '-' + p.month + '-' + p.day;
-    } catch (e) { /* fall through */ }
-    var t = new Date();
-    return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+      var g = typeof window !== 'undefined' ? window : null;
+      var v = g && g.SYHT && g.SYHT.vancouver ? g.SYHT.vancouver(new Date()) : null;
+      if (v && v.y) return v.y + '-' + two(v.m) + '-' + two(v.d);
+    } catch (e) { /* fall back below */ }
+    var t = new Date(Date.now() - 7 * 3600000);   // UTC-7
+    return t.getUTCFullYear() + '-' + two(t.getUTCMonth() + 1) + '-' + two(t.getUTCDate());
   }
 
   function run(win) {
