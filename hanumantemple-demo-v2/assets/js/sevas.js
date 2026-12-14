@@ -1,5 +1,5 @@
-/* Sevas page: turns the request form into a ready-written email.
-   There is no server; the visitor's own email app sends it. */
+/* Sevas page: every seva is one tap from the request form, and the form sends the request to the temple
+   (through a small Google Apps Script, see the end of this file), then says it has been received. */
 (function () {
   var form = document.getElementById('seva-form');
   if (!form) return;
@@ -289,17 +289,42 @@
     else window.addEventListener('load', function () { setTimeout(land, 0); });
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var first = null;
+  /* ---------- sending: the request goes to the temple by itself ---------- */
+  // The form posts to a small Google Apps Script (tools/seva-requests.gs, address in build.py as seva_endpoint)
+  // that saves the request in a sheet and emails it to the temple. The page then says it has been received and
+  // that the temple will reach out. If the address is empty the form opens the visitor's own email app instead
+  // (the way it worked before), and if sending fails the visitor is offered that way, the copy, and the phone.
+  var phone = form.elements.phone;
+  var email = form.elements.email;
+  var extra = form.elements.extra;   // a field people never see; a form-filling robot fills it in
+  var send = form.querySelector('[data-seva-send]');
+  var status = document.querySelector('[data-seva-status]');
+  var note = form.querySelector('[data-seva-note]');
+  var sent = document.querySelector('[data-seva-sent]');
+  var sending = false;
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    if (!name.value.trim()) { showError(name, 'Please tell us your name.'); first = first || name; }
-    else clearError(name);
-    if (!seva.value) { showError(seva, 'Please choose a seva, or "Not sure, please advise".'); first = first || seva; }
-    else clearError(seva);
+  function endpoint() {
+    var url = (form.getAttribute('data-endpoint') || '').trim();
+    return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) ? url : '';
+  }
+  // Without an address to send to, the button and the note say what happens instead
+  if (!endpoint()) {
+    send.textContent = 'Open my email with this request';
+    if (note) note.firstChild.nodeValue = 'Your email app opens with the request written out. Nothing is sent until you press send there. To talk it through instead, call ';
+  }
 
-    if (first) { first.focus(); return; }
+  function phoneProblem() {
+    var digits = phone.value.replace(/\D/g, '');
+    if (!digits) return 'Please give a phone number, so the temple can reach you.';
+    if (digits.length < 7 || digits.length > 15) return 'Please check the phone number.';
+    return '';
+  }
+  phone.addEventListener('input', function () { if (!phoneProblem()) clearError(phone); });
+  email.addEventListener('input', function () { if (!email.value.trim() || EMAIL.test(email.value.trim())) clearError(email); });
 
+  // The request, written out: the email the temple receives (and what "Copy the request" copies)
+  function request() {
     var f = form.elements;
     var notes = f.notes.value.trim();
     var opt = seva.options[seva.selectedIndex];
@@ -313,44 +338,162 @@
         : 'I would like to request a seva.',
       '',
       'Name: ' + f.name.value.trim(),
-      'Phone: ' + (f.phone.value.trim() || 'not given'),
+      'Phone: ' + f.phone.value.trim(),
+      'Email: ' + (f.email.value.trim() || 'not given'),
       'Seva: ' + sevaName + (any ? (notes ? ' (which pooja is in my note below)' : ' (please advise which pooja)') : ''),
       'Where: ' + f.where.value,
       'Preferred date: ' + (f.date.value ? readableDate(f.date.value) : 'no preference'),
     ];
     if (notes) lines.push('', any ? 'Which pooja, and anything else:' : 'Anything else:', notes);
     lines.push('', 'Thank you.', f.name.value.trim());
+    return {
+      sevaName: sevaName, notes: notes,
+      date: f.date.value ? readableDate(f.date.value) : '',
+      subject: 'Seva request: ' + sevaName,
+      body: lines.join('\r\n')
+    };
+  }
 
-    var subject = 'Seva request: ' + sevaName;
-    var body = lines.join('\r\n');
-    window.location.href = 'mailto:' + TO +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
+  function openMail(req) {
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(req.subject) + '&body=' + encodeURIComponent(req.body);
+  }
+  function copyButton(req) {
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'textbtn';
+    copy.textContent = 'Copy the request';
+    copy.addEventListener('click', function () {
+      var done = function (ok) { copy.textContent = ok ? 'Copied' : 'Copying did not work'; };
+      var text = req.subject + '\r\n\r\n' + req.body;
+      var oldWay = function () {   // in-app browsers (WhatsApp, Instagram) often have no clipboard API
+        var ta = document.createElement('textarea'), ok = false;
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta); done(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, oldWay);
+      else oldWay();
+    });
+    return copy;
+  }
+  // the line under the button (not say(), above, which speaks the chosen seva to screen readers)
+  function tell(parts) {
+    if (!status) return;
+    status.textContent = '';
+    parts.forEach(function (p) { status.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
+    status.hidden = false;
+  }
+  function telLink() {
+    var a = document.createElement('a');
+    var tel = document.querySelector('.reach a[href^="tel:"]');
+    a.className = 'link';
+    a.href = tel ? tel.getAttribute('href') : 'tel:+17787801914';
+    a.textContent = tel ? tel.textContent : '+1 778-780-1914';
+    return a;
+  }
 
-    // Not everyone has an email app set up: say what should have happened and offer the text.
-    var status = document.querySelector('[data-seva-status]');
-    if (status) {
-      status.textContent = '';
-      status.appendChild(document.createTextNode('Your email app should now open with the request written out. If nothing opens, copy the request and send it to ' + TO + '. '));
-      var copy = document.createElement('button');
-      copy.type = 'button';
-      copy.className = 'textbtn';
-      copy.textContent = 'Copy the request';
-      copy.addEventListener('click', function () {
-        var done = function (ok) { copy.textContent = ok ? 'Copied' : 'Copying did not work'; };
-        var text = subject + '\r\n\r\n' + body;
-        var oldWay = function () {   // in-app browsers (WhatsApp, Instagram) often have no clipboard API
-          var ta = document.createElement('textarea'), ok = false;
-          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-          document.body.removeChild(ta); done(ok);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, oldWay);
-        else oldWay();
-      });
-      status.appendChild(copy);
-      status.hidden = false;
+  function busy(on) {
+    sending = on;
+    send.setAttribute('aria-disabled', on ? 'true' : 'false');
+    send.classList.toggle('is-busy', on);
+    send.textContent = on ? 'Sending…' : 'Send request';
+  }
+
+  // Received: the form gives way to the answer, which lights up once and takes the focus
+  var chosenWas = true;
+  function showSent(req) {
+    sent.querySelector('[data-sent="name"]').textContent = form.elements.name.value.trim();
+    sent.querySelector('[data-sent="seva"]').textContent = req.sevaName;
+    sent.querySelector('[data-sent="phone"]').textContent = phone.value.trim();
+    if (status) { status.hidden = true; status.textContent = ''; }
+    chosenWas = chosen ? chosen.hidden : true;
+    if (chosen) chosen.hidden = true;
+    form.hidden = true;
+    sent.hidden = false;
+    sent.classList.remove('is-lit');
+    void sent.offsetWidth;
+    sent.classList.add('is-lit');
+    var top = card.getBoundingClientRect().top;
+    var head = document.querySelector('[data-top]');
+    var below = head ? head.getBoundingClientRect().bottom : 0;
+    if (top < below || top > window.innerHeight * .6) {
+      var y = window.scrollY + top - below - 16;
+      try { window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
     }
+    var title = sent.querySelector('[data-seva-sent-title]');
+    try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+    if (window.SYHT && window.SYHT.haptic) window.SYHT.haptic('bell');
+  }
+  sent.querySelector('[data-seva-again]').addEventListener('click', function () {
+    sent.hidden = true;
+    sent.classList.remove('is-lit');
+    form.hidden = false;
+    if (chosen) chosen.hidden = chosenWas;
+    try { seva.focus({ preventScroll: true }); } catch (e) { seva.focus(); }
+  });
+
+  function failed(req) {
+    tell(['Your request could not be sent just now. Please call the temple on ', telLink(), ', or send it from your own email. ',
+      (function () {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'textbtn';
+        b.textContent = 'Open my email with this request';
+        b.addEventListener('click', function () { openMail(req); });
+        return b;
+      })(), ' ', copyButton(req)]);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var first = null;
+
+    if (!name.value.trim()) { showError(name, 'Please tell us your name.'); first = first || name; }
+    else clearError(name);
+    var pp = phoneProblem();
+    if (pp) { showError(phone, pp); first = first || phone; }
+    else clearError(phone);
+    var em = email.value.trim();
+    if (em && !EMAIL.test(em)) { showError(email, 'Please check the email address, or leave it empty.'); first = first || email; }
+    else clearError(email);
+    if (!seva.value) { showError(seva, 'Please choose a seva, or "Not sure, please advise".'); first = first || seva; }
+    else clearError(seva);
+
+    if (first) { first.focus(); return; }
+
+    var req = request();
+    var url = endpoint();
+
+    if (!url) {
+      // No address to send to: the visitor's own email app, as before
+      openMail(req);
+      tell(['Your email app should now open with the request written out. If nothing opens, copy the request and send it to ' + TO + '. ', copyButton(req)]);
+      return;
+    }
+
+    busy(true);
+    if (status) status.hidden = true;
+    var data = new URLSearchParams();
+    data.set('name', name.value.trim());
+    data.set('phone', phone.value.trim());
+    data.set('email', em);
+    data.set('seva', req.sevaName);
+    data.set('where', where.value);
+    data.set('date', req.date);
+    data.set('notes', req.notes);
+    data.set('subject', req.subject);
+    data.set('message', req.body);
+    data.set('page', location.href.split('#')[0]);
+    data.set('extra', extra ? extra.value : '');
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    // A URLSearchParams body is a plain form post: no preflight, and Google's answer can be read
+    fetch(url, { method: 'POST', body: data, credentials: 'omit', redirect: 'follow', signal: stop ? stop.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('seva: ' + r.status); return r.json(); })
+      .then(function (j) { if (!j || j.ok !== true) throw new Error('seva: not sent'); return j; })
+      .then(function () { clearTimeout(timer); busy(false); showSent(req); },
+        function () { clearTimeout(timer); busy(false); failed(req); });
   });
 })();

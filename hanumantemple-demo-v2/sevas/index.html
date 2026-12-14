@@ -193,7 +193,7 @@
         <li><span class="reach__k">Call the temple</span><a class="reach__v" href="tel:+17787801914">+1 778-780-1914</a></li>
         <li><span class="reach__k">Write to the temple</span><a class="reach__v" href="mailto:info@yogahanuman.org">info@yogahanuman.org</a></li>
       </ul>
-      <p class="request__hint">Or fill in the form. It writes the email for you, and you send it from your own email app.</p>
+      <p class="request__hint">Or fill in the form and press Send. It goes straight to the temple, and the temple will reach out to you.</p>
     </div>
 
     <div class="givecard request__card" data-reveal>
@@ -217,15 +217,26 @@
         </div>
       </div>
       <p class="sr-only" aria-live="polite" data-seva-announce></p>
-      <form class="form" id="seva-form" novalidate>
+      <form class="form" id="seva-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbzt4YsJ6J3l2xoUlaOqlof0KFckPgXJ38pmNGIJgYkb2Nz156cdyFDP3FjJxcuRX8Lu/exec">
         <div class="field-row">
           <label for="sv-name">Your name</label>
           <input id="sv-name" name="name" type="text" autocomplete="name" aria-describedby="sv-name-err" required>
           <span class="form__err" id="sv-name-err" aria-live="polite"></span>
         </div>
         <div class="field-row">
-          <label for="sv-phone">Phone <span class="opt">optional</span></label>
-          <input id="sv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          <label for="sv-phone">Phone</label>
+          <p class="form__hint" id="sv-phone-hint">The temple will call or text you on this number.</p>
+          <input id="sv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="sv-phone-hint sv-phone-err" required>
+          <span class="form__err" id="sv-phone-err" aria-live="polite"></span>
+        </div>
+        <div class="field-row">
+          <label for="sv-email">Email <span class="opt">optional</span></label>
+          <input id="sv-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="sv-email-err">
+          <span class="form__err" id="sv-email-err" aria-live="polite"></span>
+        </div>
+        <div class="form__hp" aria-hidden="true">
+          <label for="sv-extra">Leave this empty</label>
+          <input id="sv-extra" name="extra" type="text" tabindex="-1" autocomplete="off">
         </div>
         <div class="field-row">
           <label for="sv-seva">Which seva</label>
@@ -286,10 +297,17 @@
           <p class="form__hint" id="sv-notes-hint" hidden>Which pooja would you like? Write it here, with anything else the temple should know.</p>
           <textarea id="sv-notes" name="notes" rows="3"></textarea>
         </div>
-        <button class="btn btn--maroon btn--lg" type="submit">Open my email with this request</button>
+        <button class="btn btn--maroon btn--lg" type="submit" data-seva-send>Send request</button>
         <p class="form__status" data-seva-status role="status" hidden></p>
-        <p class="form__note">Your email app opens with the request written out. Nothing is sent until you press send there. To talk it through instead, call <a class="link" href="tel:+17787801914">+1 778-780-1914</a>.</p>
+        <p class="form__note" data-seva-note>Your request goes to the temple by email, and the temple will reach out to you on the number you give. To talk it through instead, call <a class="link" href="tel:+17787801914">+1 778-780-1914</a>.</p>
       </form>
+      <div class="sent" data-seva-sent hidden>
+        <span class="sent__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg></span>
+        <h4 class="sent__title" tabindex="-1" data-seva-sent-title>Request received</h4>
+        <p class="sent__text">Thank you, <b data-sent="name"></b>. Your request for <b data-sent="seva"></b> has reached the temple.</p>
+        <p class="sent__text">The temple will reach out to you on <b data-sent="phone"></b> to confirm.</p>
+        <button class="textbtn sent__again" type="button" data-seva-again>Send another request</button>
+      </div>
     </div>
   </div>
 </section>
