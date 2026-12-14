@@ -257,9 +257,14 @@
       var ctas = el('div', 'ev-card__ctas');
       var linkText = linkLabel(ev.link);
       if (ev.type === 'cohort') {
-        ctas.appendChild(btn('btn', mail('Temple of Speak cohort'), 'Join the cohort for ' + field(ev, 'monthday')));
-        if (ev.link) ctas.appendChild(btn('btn btn--ghost', ev.link, linkText, true));
-        else ctas.appendChild(btn('btn btn--ghost', 'https://calendly.com/vahanbedros/30min', 'Book a discovery call', true));
+        // with a sign-up link: the main button goes there and the second one is an email; without one: email, then a call
+        if (ev.link) {
+          ctas.appendChild(btn('btn', ev.link, 'Join the next Cohort', true));
+          ctas.appendChild(btn('btn btn--ghost', mail('Temple of Speak cohort'), 'Ask me about it'));
+        } else {
+          ctas.appendChild(btn('btn', mail('Temple of Speak cohort'), 'Join the next Cohort'));
+          ctas.appendChild(btn('btn btn--ghost', 'https://calendly.com/vahanbedros/30min', 'Book a discovery call', true));
+        }
       } else {
         if (ev.link) ctas.appendChild(btn('btn', ev.link, linkText, true));
         ctas.appendChild(btn(ev.link ? 'btn btn--ghost' : 'btn', mail(ev.title + ' ' + field(ev, 'monthday')), 'Ask me about it'));
