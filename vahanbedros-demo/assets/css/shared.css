@@ -758,17 +758,22 @@ html.js .bottom-bar:not(.is-shown) {
   .marquee::-webkit-scrollbar { display: none; }
 }
 
-/* Message shown after a click on an email link (core.js): the address is copied, in case no mail app opens */
-.mail-toast {
-  position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 90;
-  transform: translate(-50%, 12px); max-width: calc(100vw - 32px); margin: 0;
-  padding: .7rem 1.1rem; border-radius: 999px; border: 1px solid var(--stage-gold);
-  background: var(--house-dark); color: var(--paper); font: 500 .95rem/1.3 var(--font-body); text-align: center;
-  opacity: 0; visibility: hidden; pointer-events: none;
-  transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
+/* Menu shown on a computer after a click on an email link (core.js): Gmail draft, mail app, or copy the address */
+.mail-menu {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 90;
+  transform: translateX(-50%); width: min(360px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: .6rem; padding: 1.1rem;
+  border-radius: 18px; border: 1px solid var(--stage-gold);
+  background: var(--house-dark); color: var(--paper); box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
 }
-.mail-toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
-@media (prefers-reduced-motion: reduce) { .mail-toast { transition: none; } }
+.mail-menu[hidden] { display: none; }
+.mail-menu__title { margin: 0 0 .2rem; font: 500 1rem/1.3 var(--font-body); text-align: center; overflow-wrap: anywhere; }
+.mail-menu .btn { width: 100%; justify-content: center; text-align: center; }
+.mail-menu .btn--ghost { color: var(--paper); }
+.mail-menu__close {
+  align-self: center; min-height: 44px; padding: 0 1rem; border: 0; background: none; cursor: pointer;
+  color: var(--paper); font: 500 .95rem/1 var(--font-body); text-decoration: underline; text-underline-offset: .2em;
+}
 /* Navigation: the desktop links, the Menu button and the full-screen menu overlay.
 
    Header markup lives in header.html; core.js drives the overlay (VB.menu):
