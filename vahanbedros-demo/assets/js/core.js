@@ -782,6 +782,34 @@
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(function () { VB.refresh(); }, function () { /* ignore */ });
   }
 
+  // Email links: on a computer with no mail app set up, a mailto link does nothing at all. So every click on one
+  // also copies the address and says so in a small message; the link itself still opens the mail app where there is one.
+  doc.addEventListener('click', function (e) {
+    safe('mailto', function () {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+      if (!a) return;
+      var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+      if (!addr) return;
+      var say = function (copied) {
+        var t = doc.getElementById('mail-toast');
+        if (!t) {
+          t = doc.createElement('p');
+          t.id = 'mail-toast';
+          t.className = 'mail-toast';
+          t.setAttribute('role', 'status');
+          doc.body.appendChild(t);
+        }
+        t.textContent = (copied ? 'Email address copied: ' : 'Write to ') + addr;
+        t.classList.add('is-on');
+        win.clearTimeout(say.timer);
+        say.timer = win.setTimeout(function () { t.classList.remove('is-on'); }, 6000);
+      };
+      if (win.navigator.clipboard && win.navigator.clipboard.writeText) {
+        win.navigator.clipboard.writeText(addr).then(function () { say(true); }, function () { say(false); });
+      } else say(false);
+    });
+  });
+
   if (doc.readyState === 'complete') init();
   else {
     doc.addEventListener('DOMContentLoaded', init);
