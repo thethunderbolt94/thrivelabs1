@@ -109,19 +109,61 @@
     else if (opt.text === ANY) say('Chosen: ' + (atHome ? 'a pooja at your home' : 'a pooja') + '. Choose which pooja at the top of the form, or write it under "Anything else".');
     else say('Chosen: ' + opt.text + ', ' + (atHome ? 'at your home' : 'at the temple') + '.');
   }
+  /* ---------- the choice lands ---------- */
+  // Whatever sets the form (a tap on a seva, a quick pick, Back or Forward, the address) lights "Which seva" once in
+  // gold, and "Where" too when it changed (sevas.css, "the choice lands"); the chosen name in the panel lights with
+  // "Which seva", since on a small phone, or with the keyboard up, the menus can be below the screen. The light waits
+  // until the page has come to rest, so it is seen on arrival rather than scrolled past, and two settings close
+  // together light once. It moves no focus and says nothing: the panel and the live region already do that.
+  var toLight = [], lighting = false, landing = false;
+  function light(fields) {
+    var rows = fields.map(function (f) { return f.closest('.field-row'); });
+    if (chosen && fields.indexOf(seva) > -1) rows.push(chosen);
+    rows.forEach(function (row) { if (row && toLight.indexOf(row) < 0) toLight.push(row); });
+    if (lighting || !toLight.length || !window.requestAnimationFrame) return;
+    lighting = true;
+    var y = null, since = 0, ready = 0;
+    var watch = function (t) {
+      // at rest: the page has loaded (and, from an address, moved down to the form), then has not moved for a moment;
+      // if it never stops moving, the light comes anyway after three seconds
+      if (landing || document.readyState !== 'complete') ready = 0; else if (!ready) ready = t;
+      if (!ready || window.scrollY !== y) { y = window.scrollY; since = t; }
+      if (!ready || (t - since < 140 && t - ready < 3000)) { requestAnimationFrame(watch); return; }
+      lighting = false;
+      toLight.splice(0).forEach(function (row) {
+        row.classList.remove('is-lit'); void row.offsetWidth;   // a second arrival starts the light again
+        row.classList.add('is-lit');
+        clearTimeout(row.litTimer);
+        row.litTimer = setTimeout(function () { row.classList.remove('is-lit'); }, 2400);
+      });
+    };
+    requestAnimationFrame(watch);
+  }
+
   // Sets the form to a seva and a place. Returns false for a name that is not in the list.
   function choose(text, atHome, motion) {
     var opt = findOption(text);
     if (!opt) return false;
+    var was = where.selectedIndex;
     seva.value = opt.value;
     where.selectedIndex = atHome ? HOME : TEMPLE;
     clearError(seva);
     used = true;
     showChoice(motion);
     sayChosen();
+    light(where.selectedIndex === was ? [seva] : [seva, where]);
     return true;
   }
+  // The form may still be waiting for its entrance down the page (site.js, data-reveal) when a tap sends the visitor
+  // to it: it is put in place at once, so the page lands exactly on it and the light on the menus is the arrival.
+  function showForm() {
+    var waiting = [].slice.call(document.querySelectorAll('#request [data-reveal]'));
+    waiting.forEach(function (el) { el.style.transition = 'none'; el.classList.add('is-in'); });
+    if (waiting.length) void card.offsetWidth;
+    waiting.forEach(function (el) { el.style.transition = ''; });
+  }
   function goToForm(smooth) {
+    showForm();
     // scroll-margin on the card and the page's scroll-padding keep it clear of the sticky header
     card.scrollIntoView({ block: 'start', behavior: smooth && !reduced ? 'smooth' : 'auto' });
   }
@@ -177,8 +219,9 @@
   seva.addEventListener('change', function () {
     var opt = seva.options[seva.selectedIndex];
     var any = opt.text === ANY;
-    var place = placeOf(opt);
+    var place = placeOf(opt), was = where.selectedIndex;
     if (place > -1 && (any || !whereSet)) where.selectedIndex = place;
+    if (where.selectedIndex !== was) light([where]);   // "Where" moved by itself: show it
     var opening = any && (!chosen || chosen.hidden);
     if (any) used = true;   // "Pooja at home" brings the panel with its quick picks
     showChoice(opening ? 'arrive' : '');
@@ -224,7 +267,9 @@
   var params = null;
   try { params = new URLSearchParams(location.search); } catch (err) {}
   if (params && (params.get('seva') || params.get('where'))) {
+    landing = true;   // the light waits for the move down to the form, below
     apply(wanted(), 'arrive');
+    showForm();
     var moved = false;   // once the visitor moves the page themself, leave it alone (as site.js does)
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
       window.addEventListener(t, function () { moved = true; }, { passive: true, once: true });
@@ -232,6 +277,7 @@
     // site.js re-jumps to the #request section when the page has loaded; this runs after it and moves
     // the last few lines down to the form card itself, so on a phone the form is what shows first.
     var land = function () {
+      landing = false;
       if (moved) return;
       goToForm(false);
       // "Pooja at home": the next step is which pooja, so start on the panel (Tab goes to the picks, then the name)
