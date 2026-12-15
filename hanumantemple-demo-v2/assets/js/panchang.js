@@ -141,6 +141,8 @@
         gulika: span(p.gulikaKalam, day, off),
         abhijit: p.abhijit.observedToday ? span(p.abhijit, day, off) : 'None on Wednesdays',
         masa: p.masa + ' (amanta)',   // months run new moon to new moon, as South Indian panchangams count them
+        // the sun's sidereal rashi; on a Sankranti day, the next one and when the sun enters it
+        solar: p.solarNext ? p.solar + ', then ' + p.solarNext + ' from ' + clock(p.solarChange, day, off) : p.solar,
         samvatsara: p.samvatsara + ' (Shaka ' + p.shakaYear + ')'
       }
     };

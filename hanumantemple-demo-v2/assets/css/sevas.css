@@ -301,3 +301,8 @@ html.reveal-ready .rite--pick[data-reveal].is-in {
   .sent.is-lit .sent__mark, .sent.is-lit > :not(.sent__mark) { animation: none; }
   .sent.is-lit .sent__mark::after { animation: none; opacity: .7; }
 }
+
+/* "Or message the same number on WhatsApp" under the form (15 Dec 2026) */
+.form__wa { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .9rem; }
+.form__wa .btn { min-height: 2.75rem; gap: .5rem; }
+.wa-ico { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }

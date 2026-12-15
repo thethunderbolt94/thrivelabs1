@@ -780,6 +780,15 @@ html:not(.js) .amts { display: none; }
 
 /* ---------- donate page ---------- */
 .coinhead { margin-top: clamp(3rem, 6vw, 5rem); max-width: 44rem; }
+/* the Zeffy mortgage form (#mortgage): words beside the form on wide screens, above it on phones.
+   Zeffy's script styles its own box (white, rounded, up to 600px) and sets its height as the form grows. */
+.mortgage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; margin-top: clamp(3rem, 6vw, 5rem); }
+.mortgage__text > * + * { margin-top: .9rem; }
+.mortgage__form { min-width: 0; }
+.mortgage__fallback { position: relative; height: 620px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(60, 7, 16, .12); }
+.mortgage__fallback iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mortgage__alt { margin-top: .9rem; font-size: .92rem; text-align: center; }
+@media (max-width: 54rem) { .mortgage { grid-template-columns: 1fr; } }
 .coinhead > * + * { margin-top: .8rem; }
 .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 2px solid var(--zari); }
 .way { padding: 1.6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--zari) 55%, transparent); }
@@ -803,6 +812,10 @@ html:not(.js) .amts { display: none; }
 .foot__scripts { display: grid; gap: .1rem; margin-top: .8rem; color: var(--manjal); line-height: 1.5; }
 .foot__scripts [lang="hi"] { font-family: var(--display); }
 .foot__small { margin-top: 1rem; font-size: .92rem; opacity: .85; max-width: 26em; }
+/* the society's round logo, on a cream disc, beside the line that names the society */
+.foot__society { display: flex; align-items: center; gap: 1rem; margin-top: 1.1rem; }
+.foot__society .foot__small { margin-top: 0; }
+.foot__logo { flex: none; width: 96px; height: 96px; border-radius: 50%; background: var(--malli); box-shadow: 0 0 0 2px var(--manjal); }
 .foot__h { font-family: var(--text); font-size: 1rem; font-weight: 650; font-stretch: 90%; color: var(--manjal); margin-bottom: .8rem; }
 .foot__col p + p, .foot__addr + p { margin-top: .8rem; }
 .foot a { text-decoration-color: rgba(199, 154, 58, .7); }
