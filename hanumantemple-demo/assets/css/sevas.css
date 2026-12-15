@@ -264,3 +264,40 @@ html.reveal-ready .rite--pick[data-reveal].is-in {
   .rite--pick:has(.rite__ask:hover) .rite__ask::after { bottom: 0; }
   .request__card .field-row.is-lit::after, .chosen.is-lit .chosen__v::before { animation: none; opacity: 1; }
 }
+
+/* ---------- the form sends itself (14 Dec 2026) ---------- */
+/* a field people never see; a form-filling robot fills it in, and its request is quietly dropped */
+.form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.request__card .form { position: relative; }
+.request__card .form[hidden] { display: none; }
+.btn.is-busy { opacity: .78; cursor: progress; }
+
+/* "Request received": the form gives way to this. A maroon seal with a gold tick comes up on a pool of lamplight,
+   then the words rise in after it. With less motion asked for, it simply shows. */
+.sent { display: grid; justify-items: center; gap: .75rem; padding: 1.4rem .25rem .6rem; text-align: center; }
+.sent[hidden] { display: none; }
+.sent__mark { position: relative; isolation: isolate; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%;
+  background: var(--arakku); color: var(--manjal); box-shadow: 0 0 0 4px rgba(243, 182, 31, .38), 0 10px 26px -12px rgba(90, 13, 26, .55); }
+.sent__mark svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sent__mark::after { content: ""; position: absolute; inset: -1.9rem; z-index: -1; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(243, 182, 31, .55), rgba(243, 182, 31, .16) 62%, transparent); }
+.sent__title { margin-top: .35rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.55rem, 1.2rem + 1.1vw, 1.95rem); line-height: 1.15; color: var(--arakku); }
+.sent__title:focus { outline: none; }
+.sent__title:focus-visible { outline: 3px solid var(--arakku); outline-offset: 4px; border-radius: 4px; }
+.sent__text { max-width: 27em; text-wrap: pretty; }
+.sent__text b { font-weight: 700; color: var(--arakku); overflow-wrap: anywhere; }
+.sent__text b[data-sent="phone"] { white-space: nowrap; }   /* a phone number reads as one piece */
+.sent__again { margin-top: .2rem; }
+.sent.is-lit .sent__mark { animation: sent-seal .75s var(--ease-spring) both; }
+.sent.is-lit .sent__mark::after { animation: lit 2.4s var(--ease-out) .12s both; }
+.sent.is-lit > :not(.sent__mark) { animation: sent-rise .7s var(--ease-out) both; }
+.sent.is-lit > :nth-child(2) { animation-delay: .16s; }
+.sent.is-lit > :nth-child(3) { animation-delay: .26s; }
+.sent.is-lit > :nth-child(4) { animation-delay: .36s; }
+.sent.is-lit > :nth-child(5) { animation-delay: .46s; }
+@keyframes sent-seal { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
+@keyframes sent-rise { 0% { opacity: 0; transform: translateY(.7rem); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sent.is-lit .sent__mark, .sent.is-lit > :not(.sent__mark) { animation: none; }
+  .sent.is-lit .sent__mark::after { animation: none; opacity: .7; }
+}
