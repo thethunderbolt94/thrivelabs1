@@ -196,6 +196,13 @@
     }));
     const month = amantaMonth(sunrise);
     const samv = samvatsara(month);
+    // Solar month: the sidereal rashi the sun is in at sunrise. If it enters the next one before the next
+    // sunrise (a Sankranti), that one and the moment, on the same shifted clock as specialDays' Sankranti.
+    const sh = config.endTimeShiftSec / 86400;
+    const solarAt = (t) => Math.floor(sunSid(t.AddDays(-sh)) / 30);
+    const solarIdx = solarAt(sunrise), solarNextIdx = solarAt(nextSunrise);
+    const solarChange = solarNextIdx === solarIdx ? null
+      : findCrossing(sunSid, solarNextIdx * 30, sunrise.AddDays(-sh), 0.99).AddDays(sh).date;
 
     return {
       date: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
@@ -207,6 +214,7 @@
       abhijit: Object.assign(slot(8, 15), { observedToday: weekday !== 3 }), // Drik shows none on Wednesdays
       masa: (month.adhika ? 'Adhika ' : '') + month.name, masaIsAdhika: month.adhika,
       shakaYear: samv.shaka, samvatsara: samv.name,
+      solar: RASHI[solarIdx], solarNext: solarChange ? RASHI[solarNextIdx] : null, solarChange,
       ayanamsaAtSunrise: sidereal(sunrise).ayanamsa,
     };
   }

@@ -57,6 +57,7 @@
   var HOURS = [SPLIT, SPLIT, FULL, [], SPLIT, SPLIT, FULL];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var CHANT_DAYS = [2, 6], CHANT_AT = 1080;
+  var CHANT_NAME = { 2: 'Hanuman Chalisa Paarayanam', 6: 'Vishnu Sahasranamam' };   // Tuesday, Saturday
 
   /* ---------- Vancouver time, shared with events.js and panchang.js as SYHT.vancouver(date) ---------- */
   // B.C. has stayed on UTC-7 all year since 8 March 2026 (no fall-back on 1 Nov 2026). Phones and browsers with
@@ -122,15 +123,14 @@
     if (!today.length) return 'Closed on Wednesdays.';
     return DAYS[now.day] + ' hours: ' + today.map(function (s) { return clock(s[0]) + ' to ' + clock(s[1]); }).join(' and ') + '.';
   }
-  function nextChant(now) {
+  function nextChant(now) {   // { when: 'Tomorrow at 6 pm', what: 'Vishnu Sahasranamam' }
     for (var i = 0; i <= 7; i++) {
       var d = (now.day + i) % 7;
       if (CHANT_DAYS.indexOf(d) === -1) continue;
       if (i === 0 && now.mins >= CHANT_AT) continue;
-      if (i === 0) return 'Today at 6 pm';
-      return (i === 1 ? 'Tomorrow' : DAYS[d]) + ' at 6 pm';
+      return { when: (i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[d]) + ' at 6 pm', what: CHANT_NAME[d] };
     }
-    return 'Tuesday and Saturday at 6 pm';
+    return { when: 'Tuesday and Saturday at 6 pm', what: '' };
   }
   function paintHours() {
     var now = vancouverNow(), d = describe(now);
@@ -147,7 +147,9 @@
       el.textContent = todayHours(now) + ' ';
       if (link) el.appendChild(link);
     });
-    $$('[data-next-chant]').forEach(function (el) { el.textContent = nextChant(now); });
+    var chant = nextChant(now);
+    $$('[data-next-chant]').forEach(function (el) { el.textContent = chant.when; });
+    if (chant.what) $$('[data-next-chant-name]').forEach(function (el) { el.textContent = chant.what; });
     $$('[data-hours] [data-days]').forEach(function (row) {
       row.classList.toggle('is-today', row.getAttribute('data-days').split(' ').indexOf(String(now.day)) > -1);
     });
@@ -218,7 +220,7 @@
       var picked = amounts.filter(function (r) { return r.checked; })[0];
       var v = picked ? picked.value : '';
       if (go) {
-        go.textContent = v ? 'Give $' + v + ' every month' : 'Give monthly on Zeffy';
+        go.textContent = v ? 'Give $' + v + ' every month' : 'Give Monthly on Zeffy';
         var btn = go.parentNode;
         btn.classList.remove('is-swap');
         if (animate) { void btn.offsetWidth; btn.classList.add('is-swap'); }

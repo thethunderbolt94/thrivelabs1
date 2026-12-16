@@ -311,7 +311,7 @@
   // Without an address to send to, the button and the note say what happens instead
   if (!endpoint()) {
     send.textContent = 'Open my email with this request';
-    if (note) note.firstChild.nodeValue = 'Your email app opens with the request written out. Nothing is sent until you press send there. To talk it through instead, call ';
+    if (note) note.textContent = 'Your email app opens with the request written out. Nothing is sent until you press send there.';
   }
 
   function phoneProblem() {
