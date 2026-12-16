@@ -1,0 +1,385 @@
+/* Home page only. Loads after site.css.
+   The order (Dec 2026): hero, Rama's name, welcome, the today band, coming up, ask for a seva,
+   giving, the land, the twelve names, the garland, come for darshan.
+   Three light sections open the page, so they alternate: cream, then the today band on sandal
+   (its own field, with the temple border above and below it), then cream again. */
+
+/* ---------- welcome: the first section after the scroll of Rama's name ---------- */
+.welcome { padding-top: clamp(3.4rem, 7vw, 6.2rem); padding-bottom: clamp(3.2rem, 6vw, 5.4rem); }
+
+/* ---------- today at the temple: a band of its own on sandal ---------- */
+/* Three cells: the temple's hours, the next chanting, and today's panchangam (assets/js/panchang.js).
+   "See the whole day" opens the full panchangam under the strip, across all three columns and divided by the
+   same gold thread, so it reads as the strip woven longer. On a phone it opens in place under its cell.
+   Between phone and desktop (48 to 72rem) a third of the width is too narrow for the panchangam, so the
+   hours and the chanting share the top row, and the panchangam takes the row below: its name under the
+   hours, its sentences under the chanting, with the gold divider running down through both rows. */
+.today-band { padding-block: clamp(2.2rem, 4.5vw, 3.4rem) clamp(2.6rem, 5vw, 3.8rem); }
+/* the field's own border frames the band, so the strip drops its top and bottom rules */
+.today-band .today { border-block: 0; }
+.today-band .today__cell + .today__cell { border-color: rgba(199, 154, 58, .75); }
+/* kumkum alone is 4.2:1 on sandal; a touch of arakku brings the small labels to 4.9:1 */
+.today-band .today__label, .pan-day__head { color: color-mix(in srgb, var(--kumkum) 85%, var(--arakku)); }
+/* "See all hours" never breaks in two */
+.today-band .today__cell a { white-space: nowrap; }
+@media (min-width: 48rem) { .today-band .today__cell:first-child { padding-left: 0; } .today-band .today__cell:nth-child(3) { padding-right: 0; } }
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .today-band .today { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-band .today__cell:nth-child(2) { padding-right: 0; }
+  .today-band .today__cell.pan {
+    grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 0;
+    padding: 0; border-left: 0; border-top: 1px solid rgba(199, 154, 58, .75);
+  }
+  .pan > .pan__head, .pan > .pan__big { grid-column: 1; padding-right: clamp(1rem, 2.5vw, 2rem); }
+  .pan > .pan__head { padding-top: clamp(1.3rem, 3vw, 2.2rem); }
+  /* the first sentence starts level with the tithi's name */
+  .pan > .pan__body {
+    grid-column: 2; grid-row: 1 / -1; --pan-top: calc(clamp(1.3rem, 3vw, 2.2rem) + 1.62em + .35rem);
+    padding-left: clamp(1rem, 2.5vw, 2rem); border-left: 1px solid rgba(199, 154, 58, .75);
+  }
+}
+@media (max-width: 47.99rem) {
+  .today-band { padding-block: 1.6rem 2.2rem; }
+  .today-band .today__cell { padding: 1rem 0; }
+  .today-band .today__cell:first-child { padding-top: .4rem; }
+  .today-band .today__cell:nth-child(3) { padding-bottom: 0; }
+}
+/* Without JavaScript nothing can work out the panchangam, so its cell and the whole day stay out of the way
+   and the strip is the other two cells: side by side on a wide screen, one above the other on a phone. */
+html:not(.js) .today-band .pan, html:not(.js) .pan-day { display: none; }
+@media (min-width: 48rem) {
+  html:not(.js) .today-band .today { grid-template-columns: repeat(2, 1fr); }
+  html:not(.js) .today-band .today__cell:nth-child(2) { padding-right: 0; }
+}
+@media (max-width: 47.99rem) { html:not(.js) .today-band .today__cell:nth-child(2) { padding-bottom: 0; } }
+
+/* today's panchangam. The cell holds its full height from the start: one line for the tithi, then room for
+   the three sentences (one to a line, --pan-lines lines in all) and the button. Any room the day's words do
+   not need stays below the button, so nothing below the strip moves when the values arrive or if they cannot. */
+.pan { --pan-lines: 4; }
+.pan__big { min-height: 1.12em; }
+/* On Ekadashi, Purnima, Amavasya and Sankranti a small gold label sits beside "Today's panchangam". It is
+   shorter than the label's line and never wraps, so the cell keeps its height with or without it. Everything
+   on the row is sized in em, so the room it needs is known in em: the words take 7.75em, a label about 5.4em,
+   "Vrishchika Sankranti" (the longest) 9em. */
+.pan__head { display: flex; align-items: center; gap: .6em; min-width: 0; container: pan-head / inline-size; }
+.pan__head .today__label { flex: none; white-space: nowrap; }
+.pan__marks:not([hidden]) { display: flex; flex: none; gap: .35em; }
+.pan-mark {
+  display: inline-flex; align-items: center; gap: .32em; padding: .12em .72em .15em .55em; border-radius: 99px;
+  background: var(--manjal); color: var(--arakku-deep); box-shadow: inset 0 0 0 1px rgba(90, 13, 26, .16);
+  font-size: .77em; font-weight: 700; line-height: 1.3; white-space: nowrap;
+}
+.pan-mark svg { flex: none; width: .9em; height: .9em; fill: currentColor; }
+/* "Makara Sankranti" where the row has room for it, otherwise "Sankranti", and always beside a second label */
+@container pan-head (max-width: 17.8em) { .pan-mark__more { display: none; } }
+.pan__marks:has(.pan-mark + .pan-mark) .pan-mark__more { display: none; }
+/* two labels on one day (about three times a year, a Sankranti with an Ekadashi or Amavasya) in a narrow
+   cell (phones under 360 px, the desktop's narrowest third): a little narrower, without the star */
+@container pan-head (max-width: 19.8em) {
+  .pan__marks:has(.pan-mark + .pan-mark) { gap: .25em; }
+  .pan__marks:has(.pan-mark + .pan-mark) .pan-mark { padding-inline: .5em; font-stretch: 80%; }
+  .pan__marks:has(.pan-mark + .pan-mark) svg { display: none; }
+}
+/* the moon that day: a maroon disc with a maroon rim, lit in turmeric */
+.pan__moon { display: inline-block; width: .82em; height: .82em; margin-left: .3em; vertical-align: -.07em; overflow: visible; }
+.pan__moon circle { fill: var(--arakku); stroke: var(--arakku); stroke-width: 1.6; }
+.pan__moon path { fill: var(--manjal); }
+.pan__body {
+  --pan-top: 0px; display: grid; align-content: start; padding-top: var(--pan-top);
+  min-height: calc(var(--pan-top) + var(--pan-lines) * 1.62em + .8em + 2.9rem);
+}
+/* one sentence to a line, with air between them, and a wrapped line set in a little, so each reads as one */
+.pan__lines span { display: block; text-wrap: pretty; }
+.pan__lines span + span { margin-top: .4em; }
+.pan[data-pan="wait"] .pan__lines, .pan[data-pan="off"] .pan__lines { color: var(--ink-soft); }
+/* once the whole day is open the held room has done its job, so the button sits right above the day */
+.pan:has([aria-expanded="true"]) .pan__body { min-height: 0; }
+/* lines held, from the longest day's words in two years (measured Dec 2026; docs/panchangam.md): 6 on a
+   320 px phone, 5 up to 384 px, 4 on wider phones, 5 then 4 beside the chanting, 5 in a desktop third */
+@media (max-width: 24rem) { .pan { --pan-lines: 5; } }
+@media (max-width: 21.5rem) { .pan { --pan-lines: 6; } }
+@media (min-width: 48rem) and (max-width: 55.99rem) { .pan { --pan-lines: 5; } }
+@media (min-width: 72rem) { .pan { --pan-lines: 5; } }
+.pan[data-pan="wait"] .pan__moon, .pan[data-pan="off"] .pan__moon,
+.pan[data-pan="wait"] .pan__more, .pan[data-pan="off"] .pan__more { visibility: hidden; }
+.pan__more {
+  justify-self: start; display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; margin-top: .15rem; padding: 0;
+  border: 0; background: none; color: var(--arakku); font-weight: 650; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.pan__more span { text-decoration: underline; text-decoration-color: var(--zari); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.pan__more:hover span { text-decoration-color: currentColor; }
+.pan__chev { width: .78em; height: .52em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease-out); }
+.pan__more[aria-expanded="true"] .pan__chev { transform: rotate(180deg); }
+
+/* the whole day: three columns under the strip's three, the gold thread between */
+.pan-day { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 7px; }
+.pan-day::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 7px; pointer-events: none; opacity: .85;
+  background: linear-gradient(var(--zari), var(--zari)) top / 100% 2px no-repeat, linear-gradient(var(--zari), var(--zari)) bottom / 100% 1px no-repeat;
+}
+.pan-day__col { padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1rem, 2.5vw, 2rem) 0; }
+.pan-day__col + .pan-day__col { border-left: 1px solid rgba(199, 154, 58, .75); }
+/* (of-type: the special day's list, a ul, can come before the three columns) */
+.pan-day__col:first-of-type { padding-left: 0; }
+.pan-day__col:last-of-type { padding-right: 0; }
+/* a special day, across the top of the whole day: its gold label, then what it is and when */
+.pan-day__special { grid-column: 1 / -1; display: grid; gap: .55rem; padding-top: clamp(1.1rem, 2.5vw, 1.6rem); }
+.pan-day__special li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; font-weight: 550; line-height: 1.4; text-wrap: pretty; }
+.pan-day__special .pan-mark { align-self: center; }
+/* share today's panchangam: the WhatsApp glyph, as in the footer, on a betel-leaf green button */
+.pan-day__share { margin-top: 1.1rem; }
+.pan-day__wa { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
+.pan-day__head { font-stretch: 88%; font-weight: 600; margin-bottom: .45rem; }
+.pan-day__list { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.pan-day__list > div { display: contents; }
+.pan-day__list dt, .pan-day__list dd { padding-block: .5rem .55rem; border-top: 1px solid rgba(199, 154, 58, .4); line-height: 1.4; }
+.pan-day__list dt { padding-right: 1.1rem; color: var(--ink-soft); font-stretch: 88%; }
+.pan-day__list dd { font-weight: 550; font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.pan-day__note { margin-top: .9rem; color: var(--ink-soft); font-size: .92em; }
+@media (prefers-reduced-motion: no-preference) {
+  .pan-day:not([hidden]) { animation: pan-open .5s var(--ease-out) both; }
+  @keyframes pan-open { from { opacity: 0; transform: translateY(-.5rem); } }
+}
+/* between phone and desktop: two columns under the strip's two, the five angas on the left */
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .pan-day { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.3rem; }
+  .pan-day__col:first-of-type { grid-row: span 2; }
+  .pan-day__col:nth-of-type(2) { padding-right: 0; }
+  .pan-day__col:last-of-type { padding: 1.4rem 0 0 clamp(1rem, 2.5vw, 2rem); }
+}
+/* below desktop, one label width for every group (the longest, Abhijit muhurtam, is 6.3em), so values line up */
+@media (max-width: 71.99rem) {
+  .pan-day__list { grid-template-columns: 7.2em minmax(0, 1fr); }
+  .pan-day__list dt { padding-right: .8rem; }
+}
+@media (max-width: 47.99rem) {
+  .pan-day { grid-template-columns: minmax(0, 1fr); margin-top: .7rem; }
+  .pan-day__col, .pan-day__col:first-of-type, .pan-day__col:last-of-type { padding: 1.2rem 0 0; }
+  .pan-day__col + .pan-day__col { border-left: 0; }
+}
+/* the narrowest phones: each label sits over its value, so the values keep the full width */
+@media (max-width: 24rem) {
+  .pan-day__list { grid-template-columns: minmax(0, 1fr); }
+  .pan-day__list dt { padding-block: .55rem 0; }
+  .pan-day__list dd { padding-top: .05rem; border-top: 0; }
+}
+
+/* ---------- coming up: one event at a time ---------- */
+/* slides waiting off to the side must not widen the page */
+.coming { overflow-x: clip; }
+.coming__in { display: grid; gap: 1.5rem; }
+.coming__head > * + * { margin-top: .8rem; }
+.coming__spot .ev-sample { margin-bottom: .9rem; }
+.coming__btns { margin-top: .2rem; }
+/* the weekly chanting stays, quieter than the spotlight beside it: a ruled line, not a second maroon block */
+.coming .weekly { margin: 0; padding: .85rem 1.1rem; background: transparent; color: var(--ink); border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .85); }
+.coming .weekly span { color: var(--ink-soft); }
+.coming .weekly .weekly__day { width: 2.9rem; height: 2.9rem; background: var(--arakku); color: var(--manjal); font-size: 1rem; }
+.coming .weekly b { font-size: clamp(1.08rem, 1rem + .4vw, 1.3rem); }
+.coming .weeklies { margin: 0; }
+.weeklies__note { margin: .7rem 0 0; color: var(--ink-soft); }
+@media (max-width: 40rem) {
+  .coming .weekly .weekly__day { width: 2.6rem; height: 2.6rem; font-size: .95rem; }
+}
+@media (min-width: 62rem) {
+  .coming__in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "head spot" "weekly spot" "btns spot"; grid-template-rows: auto auto 1fr; column-gap: clamp(2.5rem, 5vw, 5rem); row-gap: 1.6rem; align-items: start; }
+  .coming__head { grid-area: head; }
+  .coming__spot { grid-area: spot; }
+  .coming__weekly { grid-area: weekly; }
+  .coming__btns { grid-area: btns; }
+}
+
+/* the spotlight: one maroon card framed by a line of gold thread. The card stays still; only what is on it changes.
+   Every slide shares one grid cell on it, so the tallest sets the height and nothing jumps. */
+.spot__stage { position: relative; isolation: isolate; display: grid; border-radius: 18px; background: var(--arakku); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2); transition: background-color .25s var(--ease-quart), transform .5s var(--ease-out); }
+.spot__stage::after { content: ""; position: absolute; inset: 7px; z-index: 3; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .55); pointer-events: none; }
+.spot__stage:has(.spot__link:hover) { background-color: var(--arakku-lift); }
+.spot__stage:has(.spot__link:active) { transform: scale(.99); transition-duration: .09s; }
+.spot__slide { grid-area: 1 / 1; min-width: 0; display: grid; visibility: hidden; }
+.spot__slide.is-on { z-index: 2; visibility: visible; }
+.spot__slide.is-leaving { z-index: 1; visibility: visible; }
+/* a waiting slide sits unseen, its words a little to the side they will come in from */
+.spot__date { opacity: 0; }
+.spot__body, .spot__poster { opacity: 0; transform: translateX(calc(var(--dir, 1) * .75rem)); }
+/* the new date arch fades in over the old one, so the arch never dims and only its numbers change;
+   the new words follow a moment after the old ones have gone, with a short shift */
+.spot__slide.is-on .spot__date { opacity: 1; transition: opacity .4s var(--ease-out); }
+.spot__slide.is-on .spot__body, .spot__slide.is-on .spot__poster { opacity: 1; transform: none; transition: opacity .4s var(--ease-out) .12s, transform .6s var(--ease-out) .12s; }
+/* the old date stays whole underneath (even when a quick second tap cuts a change short) until it is covered */
+.spot__slide.is-leaving .spot__date { animation: spot-date-out .45s linear forwards; }
+@keyframes spot-date-out { 0%, 67% { opacity: 1; } to { opacity: 0; } }
+.spot__slide.is-leaving .spot__body, .spot__slide.is-leaving .spot__poster { transform: translateX(calc(var(--dir, 1) * -.75rem)); transition: opacity .14s linear, transform .22s var(--ease-in); }
+
+/* a slide is one link over the whole card: the date in a turmeric arch, then the words */
+.spot__link { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.15rem; align-items: start; height: 100%; padding: 1.35rem 1.2rem 1.4rem; border-radius: 18px; color: var(--malli); text-decoration: none; }
+.spot__link:focus-visible { outline-color: var(--arakku); outline-offset: 4px; }
+
+.spot__date { display: block; padding: 3px; background: var(--zari-bright); -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.spot__face { display: grid; justify-items: center; align-content: end; width: 4.9rem; aspect-ratio: 100 / 136; padding: 0 .2rem .75rem; background: var(--manjal); color: var(--arakku-deep); line-height: 1; text-align: center; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.spot__mon { font-weight: 650; font-size: .95rem; font-stretch: 90%; }
+.spot__day { font-family: var(--display); font-weight: 700; font-size: 2.35rem; padding-block: .12rem .1rem; }
+.spot__wd { font-size: .8rem; font-weight: 600; font-stretch: 88%; }
+
+.spot__body { display: grid; gap: .45rem; align-content: start; min-width: 0; }
+.spot__tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.spot__where, .spot__eg { padding: .14rem .65rem .18rem; border-radius: 99px; font-size: .88rem; font-weight: 600; line-height: 1.3; }
+.spot__where { background: rgba(243, 182, 31, .14); color: var(--manjal-soft); box-shadow: inset 0 0 0 1px rgba(243, 182, 31, .6); }
+.spot__slide--community .spot__where { background: var(--manjal); color: var(--arakku-deep); box-shadow: none; }
+.spot__eg { color: var(--malli); box-shadow: inset 0 0 0 1px rgba(251, 244, 228, .45); font-weight: 500; }
+.spot__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.spot__meta { font-weight: 600; color: var(--manjal-soft); }
+.spot__note { color: rgba(251, 244, 228, .9); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.spot__go { display: block; margin-top: .3rem; font-weight: 650; color: var(--manjal); text-decoration: underline; text-decoration-color: rgba(243, 182, 31, .45); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.spot__go svg { display: inline-block; vertical-align: -.2em; margin-left: .25rem; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--ease-out); }
+.spot__link:hover .spot__go svg { transform: translateX(3px); }
+.spot__poster { grid-column: 1 / -1; grid-row: 1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; border-radius: 10px; background: var(--arakku-deep); }
+
+/* position marks: each is a button; the current one fills over the 6 seconds it is shown */
+.spot__marks { display: flex; margin-top: .55rem; }
+.spot__mark { flex: 1 1 0; min-width: 2.75rem; height: 2.75rem; padding: 0 3px; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.spot__mark::before, .spot__fill { grid-area: 1 / 1; height: 4px; border-radius: 2px; }
+.spot__mark::before { content: ""; background: rgba(90, 13, 26, .17); transition: background-color .2s; }
+.spot__mark:hover::before { background: rgba(90, 13, 26, .32); }
+.spot__mark[aria-current]::before { background: rgba(90, 13, 26, .3); }
+.spot__fill { display: block; background: var(--arakku); transform: scaleX(0); transform-origin: left center; }
+.spot__mark.is-done .spot__fill, .spot.is-still .spot__mark[aria-current] .spot__fill { transform: none; }
+.spot__fill.is-run { animation: spot-fill 6s linear forwards; }
+@keyframes spot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* it rests while paused, held, off the screen, in a background tab, pointed at, or holding keyboard focus */
+.spot.is-paused .spot__fill, .spot.is-held .spot__fill, .spot.is-off .spot__fill, .spot.is-away .spot__fill,
+.spot:has(.spot__stage :focus-visible, .spot__mark:focus-visible, .spot__arrow:focus-visible) .spot__fill { animation-play-state: paused; }
+@media (hover: hover) { .spot:hover .spot__fill { animation-play-state: paused; } }
+
+.spot__ctrls { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; }
+.spot__pause { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .3rem 1rem .3rem .8rem; border: 0; border-radius: 99px; background: transparent; color: var(--arakku); box-shadow: inset 0 0 0 1.5px rgba(90, 13, 26, .5); font-weight: 650; font-size: .98rem; line-height: 1; cursor: pointer; transition: background-color .2s, transform .5s var(--ease-out); }
+.spot__pause:hover { background: rgba(90, 13, 26, .07); }
+.spot__pause:active { transform: scale(.96); transition-duration: .09s; }
+.spot__ico { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.spot__ico--play { display: none; fill: currentColor; stroke-width: 1.6; }
+.spot.is-paused .spot__ico--play { display: block; }
+.spot.is-paused .spot__ico--pause { display: none; }
+.spot.is-still .spot__pause { display: none; }
+.spot__count { margin-left: auto; padding-inline: .3rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.spot__arrow { display: grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; background: var(--arakku); color: var(--manjal); cursor: pointer; transition: background-color .2s, transform .5s var(--ease-out); }
+.spot__arrow:hover { background: var(--arakku-lift); }
+.spot__arrow:active { transform: scale(.92); transition-duration: .09s; }
+.spot__arrow svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.spot__arrow--prev svg { transform: scaleX(-1); }
+
+@media (min-width: 40rem) {
+  .spot__link { gap: 1.2rem 1.8rem; padding: 1.9rem 2rem 2rem; }
+  .spot__face { width: 6.6rem; padding-bottom: 1rem; }
+  .spot__mon { font-size: 1.1rem; }
+  .spot__day { font-size: 3.3rem; }
+  .spot__wd { font-size: .92rem; }
+  .spot__body { gap: .6rem; padding-top: .2rem; }
+  .spot__link--poster { grid-template-columns: auto minmax(0, 1fr) minmax(0, 13rem); }
+  .spot__poster { grid-column: 3; grid-row: 1; aspect-ratio: 4 / 5; }
+}
+
+/* ---------- ask for a seva: three small shrines, each one tap into the request form ---------- */
+/* Each tile is a shrine: a maroon doorway with a gold line inside it and a lamp lit at its foot, the name beneath,
+   the way in at the foot. Depth is lamplight, never a grey shadow: a warm pool under each tile, a glow from the
+   doorway. A touch lifts the tile into a gold light and a press sinks it, as a button gives under the thumb.
+   On a phone the shrine lies on its side so the three stay short: the same doorway on the left, the words beside it. */
+.sevaq { padding-block: clamp(3.2rem, 7vw, 6rem); }
+.sevaq__head { max-width: 40rem; margin: 0 auto clamp(1.4rem, 3.2vw, 2.6rem); text-align: center; }
+.sevaq__head > * + * { margin-top: .5rem; }
+.sevaq__head p { font-size: 1.08em; color: var(--ink-soft); text-wrap: balance; }
+/* on a phone the three are one height, and the left padding matches the space above and below the arch */
+.sevaq__list { display: grid; grid-auto-rows: 1fr; gap: .8rem; }
+.sevaq__list > li { display: grid; }
+.sevaq__item { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon text" "icon go"; gap: .3rem 1rem; align-items: center; height: 100%; padding: .95rem 1rem .95rem 1.1rem; border-radius: 14px; background: radial-gradient(9rem 7rem at 3.3rem 50%, rgba(248, 213, 113, .26), transparent 70%), var(--malli); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .7), 0 12px 22px -16px rgba(122, 52, 8, .5); --lift: 0px; translate: 0 var(--lift); transition: translate .6s var(--ease-out), scale .5s var(--ease-spring, var(--ease-out)); -webkit-tap-highlight-color: transparent; }
+/* the light that comes up when the tile is touched: a brighter gold edge, a warm glow round it, the lamp turned up */
+.sevaq__item::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(14rem 10rem at 3.3rem 50%, rgba(248, 213, 113, .34), transparent 72%); box-shadow: inset 0 0 0 1.5px var(--zari), 0 0 0 4px rgba(243, 182, 31, .14), 0 0 34px 2px rgba(243, 182, 31, .32), 0 22px 34px -18px rgba(122, 52, 8, .55); opacity: 0; transition: opacity .45s var(--ease-out); }
+.sevaq__item:focus-visible { --lift: -5px; }
+@media (hover: hover) {
+  .sevaq__item:hover { --lift: -5px; }
+  .sevaq__item:hover::before, .sevaq__item:hover .sevaq__lamp { opacity: 1; }
+  .sevaq__item:hover .sevaq__go svg { transform: translateX(3px); }
+}
+.sevaq__item:focus-visible::before, .sevaq__item:focus-visible .sevaq__lamp { opacity: 1; }
+/* a press sinks the tile 2px and draws it in, as every button on the site gives (site.css, press-in), then it
+   springs back; a wide tile gives a little less than a button. The light is up at once under the thumb. */
+.sevaq__item:active { translate: 0 calc(var(--lift) + 2px); scale: .98; transition-duration: .08s; transition-timing-function: var(--ease-out); }
+.sevaq__item:active::before, .sevaq__item:active .sevaq__lamp { opacity: 1; transition-duration: .12s; }
+@media (prefers-reduced-motion: reduce) {
+  .sevaq__item, .sevaq__item:hover, .sevaq__item:focus-visible, .sevaq__item:active { translate: none; scale: none; }
+  .sevaq__item:active .sevaq__go { opacity: .72; }
+}
+/* the arch is a doorway: a quiet gold line runs inside it down to the threshold, as the gold edges the date in
+   Coming up, and a lamp glows at its foot. Every icon is drawn to the same size on (24, 24) and set a little below
+   the middle of the arch, where the eye finds its centre: the dome carries less weight than the body under it. */
+.sevaq__icon { grid-area: icon; position: relative; width: 4.4rem; aspect-ratio: 100 / 128; background: var(--arakku); color: var(--manjal); -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.sevaq__icon::before, .sevaq__icon::after, .sevaq__lamp { content: ""; position: absolute; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.sevaq__icon::before { inset: 4px 4px -4px; background: rgba(199, 154, 58, .75); }
+.sevaq__icon::after, .sevaq__lamp { inset: 5px 5px -5px; }
+.sevaq__icon::after { background: var(--arakku); }
+.sevaq__lamp { z-index: 1; background: radial-gradient(64% 30% at 50% 100%, rgba(243, 182, 31, .6), rgba(243, 182, 31, .16) 58%, transparent); opacity: .6; transition: opacity .5s var(--ease-out); }
+.sevaq__icon svg { position: absolute; z-index: 2; left: 50%; top: 56%; width: 3rem; height: 3rem; translate: -50% -50%; }
+.sevaq__text { grid-area: text; display: grid; gap: .1rem; align-self: end; }
+.sevaq__name { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.15; }
+.sevaq__line { color: var(--ink-soft); font-size: .98rem; line-height: 1.4; }
+/* on a narrow phone the words may wrap: the chevron stays with the last word, as in Coming up */
+.sevaq__go { grid-area: go; align-self: start; display: block; width: fit-content; color: var(--arakku); font-weight: 650; font-size: .98rem; line-height: 1.3; text-wrap: balance; }
+.sevaq__go svg { display: inline-block; vertical-align: -.2em; margin-left: .25rem; flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--ease-out); }
+/* on a computer the light follows the pointer across the tile, slowly, like a lamp carried in the hand (home.js) */
+.sevaq__aarti { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease-out); }
+.sevaq__aarti::before { content: ""; position: absolute; left: 0; top: 0; width: 22rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(248, 213, 113, .42), rgba(248, 213, 113, .12) 55%, transparent); translate: calc(var(--mx, 10rem) - 50%) calc(var(--my, 6rem) - 50%); }
+.sevaq__aarti.is-on::before { transition: translate .8s var(--ease-out); }
+@media (hover: hover) { .sevaq__item:hover .sevaq__aarti { opacity: 1; } }
+.sevaq__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.8rem; margin-top: 1rem; }
+.sevaq__more a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.sevaq__wa .wa-ico { margin-right: .45rem; color: var(--vetrilai-lift); }
+@media (min-width: 48rem) {
+  /* standing up: three shrines in a row, centred, each a little taller than it is wide */
+  .sevaq__list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: clamp(1rem, 2.2vw, 1.75rem); max-width: 46rem; margin-inline: auto; }
+  .sevaq__item { grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon" "text" "go"; grid-template-rows: auto 1fr auto; justify-items: center; align-items: start; gap: 0; padding: clamp(1.4rem, 2.6vw, 2.1rem) clamp(.9rem, 2vw, 1.6rem) clamp(1.3rem, 2.2vw, 1.8rem); border-radius: 18px; text-align: center; background: radial-gradient(18rem 13rem at 50% 4.5rem, rgba(248, 213, 113, .3), transparent 70%), var(--malli); box-shadow: inset 0 0 0 1px rgba(199, 154, 58, .7), 0 18px 30px -22px rgba(122, 52, 8, .55); }
+  .sevaq__item::before { background: radial-gradient(22rem 16rem at 50% 4.5rem, rgba(248, 213, 113, .36), transparent 72%); box-shadow: inset 0 0 0 1.5px var(--zari), 0 0 0 5px rgba(243, 182, 31, .14), 0 0 46px 4px rgba(243, 182, 31, .34), 0 30px 44px -24px rgba(122, 52, 8, .6); }
+  .sevaq__item:focus-visible { --lift: -8px; }
+  .sevaq__icon { width: clamp(5.6rem, 8.4vw, 7.5rem); }
+  .sevaq__icon svg { width: 63%; height: auto; aspect-ratio: 1; }
+  /* the doorway stands on a gold step */
+  .sevaq__text { align-self: start; gap: .35rem; }
+  .sevaq__text::before { content: ""; justify-self: center; width: clamp(7.6rem, 11.5vw, 10rem); height: 2px; margin-bottom: .75rem; border-radius: 2px; background: var(--zari); }
+  .sevaq__name { font-size: clamp(1.3rem, 1rem + .7vw, 1.55rem); }
+  .sevaq__line { max-width: 17rem; text-wrap: balance; }
+  /* the action reads as a button at the foot of each, and the three sit on one line */
+  .sevaq__go { display: inline-flex; align-items: center; justify-self: center; margin-top: 1.3rem; min-height: 2.75rem; padding: .5rem 1rem .5rem 1.1rem; border-radius: var(--radius); background: var(--arakku); color: var(--malli); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); white-space: nowrap; transition: background-color .25s var(--ease-quart); }
+}
+@media (min-width: 48rem) and (hover: hover) { .sevaq__item:hover { --lift: -8px; } .sevaq__item:hover .sevaq__go { background: var(--arakku-lift); } }
+/* on a tablet the tiles are narrow: the button's words are set a little narrower so each stays on one line */
+@media (min-width: 48rem) and (max-width: 63.99rem) { .sevaq__go { font-stretch: 84%; padding-inline: .8rem .7rem; } }
+
+/* ---------- the garland and come for darshan: both maroon, so the second sits on the deeper red ---------- */
+/* with the temple border stepping down between them, as between any two fields */
+.page-home #visit { background-color: var(--arakku-deep); }
+#japa + #visit { --edge: var(--arakku); }
+
+/* Four seva tiles (15 Dec 2026): two by two on tablets and small laptops, one row of four on wide screens */
+@media (min-width: 72rem) { .sevaq__list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 76rem; } }
+/* What may be offered, under today's hours */
+.today-band .today__note { margin-top: .55rem; font-size: .93rem; line-height: 1.45; color: var(--ink-soft); }
+
+/* Guruji and the spirit of seva (round 13) */
+/* A maroon band between Coming up (cream) and Ask for a seva (sandal). One small shrine in lamplight, the festival
+   murti in its flowers, in the same arch as the seva doorways below, and Guruji's way of seva beside it.
+   Phones: the arch stands at the right and the words wrap round its dome, so the band stays short.
+   Wider: the words and the arch side by side, centred, as the seva heading below is centred, and the arch
+   stands on a gold step as each seva doorway does. */
+.guruji { isolation: isolate; overflow-x: clip; padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 7.5vw, 5.75rem); }
+.guruji__in { display: flow-root; }
+.guruji__arch { float: right; width: 6.4rem; margin: .35rem 0 .5rem 1rem; shape-outside: inset(0 round 50% 50% 0 0 / 33% 33% 0 0) border-box; shape-margin: .9rem; }
+/* the lamplight behind it: warm, never a grey shadow */
+.guruji__arch::before { content: ""; position: absolute; inset: -30% -60% -10%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(243, 182, 31, .36), rgba(243, 182, 31, 0) 72%); }
+.guruji__words > * + * { margin-top: 1rem; }
+.guruji__words > .guruji__more { margin-top: .45rem; }
+.guruji__more .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (min-width: 48rem) {
+  .guruji__in { display: grid; grid-template-columns: minmax(0, 34rem) auto; justify-content: center; align-items: center; column-gap: clamp(2.5rem, 6vw, 5.5rem); }
+  .guruji__arch { float: none; grid-column: 2; grid-row: 1; width: clamp(9.5rem, 14vw, 12.5rem); margin: 0 1.25rem 2px; shape-outside: none; }
+  .guruji__arch::after { content: ""; position: absolute; left: -1.25rem; right: -1.25rem; bottom: -2px; height: 2px; border-radius: 2px; background: var(--zari); }
+  .guruji__words { grid-column: 1; grid-row: 1; }
+}
+/* end Guruji (round 13) */

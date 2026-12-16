@@ -1,0 +1,308 @@
+/* Sevas page only. */
+.gloss { display: block; margin-top: .2rem; font-family: var(--text); font-weight: 400; font-size: .92rem; line-height: 1.35; color: var(--ink-soft); }
+.sevalist li { align-items: flex-start; }
+.sevalist li::before { margin-top: .5em; translate: none; }
+
+.media-note { margin-top: 1.4rem; color: var(--ink-soft); }
+
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.8rem, 3vw, 2.6rem); border-top: 2px solid var(--zari); }
+.twin__item > * + * { margin-top: .8rem; }
+.twin__item p { max-width: 36em; text-wrap: pretty; }
+@media (max-width: 47.99rem) { .twin { grid-template-columns: 1fr; } }
+
+
+.rite--more { grid-column: 1 / -1; }
+.rite--more h3 { margin-bottom: .8rem; }
+.rite--more p { margin-top: .8rem; }
+
+.request { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
+.request__how > * + * { margin-top: 1.3rem; }
+.request__hint { opacity: .85; max-width: 30em; }
+.reach { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.reach li { display: grid; gap: .1rem; padding-left: 1.1rem; border-left: 3px solid var(--manjal); }
+.reach__k { font-weight: 600; font-size: .98rem; color: var(--manjal-soft); }
+.reach__v { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.3rem); line-height: 1.15; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--zari); text-decoration-thickness: 2px; text-underline-offset: .2em; display: inline-block; padding-block: .45rem; }
+.reach__v:hover { color: var(--manjal-soft); }
+.reach a:focus-visible, .request a:focus-visible { outline: 3px solid var(--manjal); outline-offset: 3px; border-radius: 4px; }
+.request__card a:focus-visible { outline-color: var(--arakku); }
+.request__card .givecard__title { margin-bottom: 1.1rem; }
+.request__card > * + * { margin-top: 0; }
+
+.request__card .field-row { display: grid; gap: .35rem; }
+.request__card .field-row > label { font-weight: 600; font-size: .98rem; }
+.opt { font-weight: 400; color: var(--ink-soft); font-size: .88rem; }
+.form__err { min-height: 0; font-size: .92rem; font-weight: 600; color: #a1260f; }
+.form__err:empty { display: none; }
+.form [aria-invalid="true"] { border-color: #a1260f; border-width: 2px; }
+.request__card .form__note { margin-top: -.2rem; }
+.request__card .btn { width: 100%; }
+
+@media (max-width: 53.99rem) { .request { grid-template-columns: 1fr; } }
+
+/* round 1 fixes */
+.form .field-row > label { display: block; }
+.opt { margin-left: .35rem; }
+.request__how { position: sticky; top: 6rem; }
+@media (max-width: 53.99rem) { .request__how { position: static; } }
+.twin { margin-top: clamp(1.8rem, 3.5vw, 2.8rem); }
+.rite--more p, .request__hint, .media-note { text-wrap: pretty; }
+.request__card .form input, .request__card .form select { min-height: 3.3rem; }
+
+/* ---------- every seva is one tap from the form ---------- */
+.chev { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .28s var(--ease-out); }
+
+/* the list "At the temple": each row is the link */
+.sevalist--pick li { display: block; padding: 0; }
+.sevalist--pick li::before { content: none; }
+.pick {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: .85rem;
+  min-height: 3.4rem; padding: .8rem .7rem; margin-inline: -.7rem; border-radius: 10px;
+  color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+.pick::before { content: ""; flex: none; align-self: flex-start; width: .5rem; height: .5rem; margin-top: .5em; rotate: 45deg; background: var(--kumkum); transition: transform .28s var(--ease-out); }
+.pick__name { flex: 1; min-width: 0; }
+.pick__go {
+  flex: none; display: inline-flex; align-items: center; gap: .25rem;
+  padding: .35rem .55rem .35rem .8rem; border-radius: 999px;
+  font-family: var(--text); font-size: .9rem; font-weight: 650; line-height: 1.1; color: var(--arakku);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 85%, transparent);
+  transition: background-color .25s var(--ease-quart), color .25s var(--ease-quart), box-shadow .25s var(--ease-quart);
+}
+.pick:focus-visible { outline-offset: 0; }
+
+/* ---------- lamplight: a seva touched warms as the home page's shrine tiles do (home.css, .sevaq) ---------- */
+/* The light is one layer under the words that only fades in and out: a pool of gold spreading from the lamp at the
+   start of the row (or from the Request at the foot of a priest service), a gold edge, and a soft halo. The kumkum
+   diamond grows a little, as it always has, and Request turns maroon with a warm ring. Up at once under the thumb,
+   slower to fade. */
+:root {
+  --lit-ring: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 80%, transparent);
+  --lit-halo: 0 0 0 4px rgba(243, 182, 31, .12), 0 0 30px 2px rgba(243, 182, 31, .3);
+  --lit-go: 0 0 0 3px rgba(243, 182, 31, .3), 0 8px 16px -8px rgba(122, 52, 8, .6);
+}
+.pick::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(20rem 7rem at 1rem calc(.8rem + .6em), rgba(248, 213, 113, .5), rgba(248, 213, 113, .14) 55%, transparent 80%), color-mix(in srgb, var(--malli) 70%, transparent);
+  box-shadow: var(--lit-ring), var(--lit-halo);
+  opacity: 0; transition: opacity .5s var(--ease-out);
+}
+.pick:is(:focus-visible, :active)::after { opacity: 1; }
+.pick:is(:focus-visible, :active)::before { transform: scale(1.3); }
+.pick:is(:focus-visible, :active) .pick__go { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+.pick:active::after { transition-duration: .12s; }
+@media (hover: hover) {
+  .pick:hover::after { opacity: 1; }
+  .pick:hover::before { transform: scale(1.3); }
+  .pick:hover .pick__go { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+  .pick:hover .chev { transform: translateX(3px); }
+}
+
+/* the abhishekams and "Also offered": chips that are links */
+.chips--pick li { padding: 0; background: none; box-shadow: none; }
+.field--sandal .chips--pick li { background: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  min-height: 2.75rem; padding: .45rem .7rem .45rem 1rem; border-radius: 999px;
+  background: var(--sandal); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zari) 80%, transparent);
+  font-weight: 550; font-size: .98rem; line-height: 1.25;
+  transition: background-color .2s, color .2s, transform .18s var(--ease-out);
+}
+.field--sandal .chip { background: var(--malli); }
+.chip .chev { color: var(--kumkum); }
+.chip:active { transform: translateY(1px); }
+/* lit: maroon in a warm gold ring, as Request is */
+.chip:active, .field--sandal .chip:active { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+.chip:active .chev { color: var(--manjal); }
+@media (hover: hover) {
+  .chip:hover, .field--sandal .chip:hover { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+  .chip:hover .chev { color: var(--manjal); transform: translateX(2px); }
+}
+
+/* a quiet "Request ..." line: Mahalakshmi Pooja and each priest service */
+/* the same gold-edged "Request" as the list, for Mahalakshmi Pooja and each priest service */
+.ask {
+  display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem;
+  padding: .4rem .7rem .4rem 1rem; border-radius: 999px;
+  font-size: .95rem; font-weight: 650; line-height: 1.15; color: var(--arakku); text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zari) 85%, transparent);
+  -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
+}
+.ask:not(.rite__ask):active { transform: translateY(1px); }   /* not on the stretched link: a transform would shrink its ::after mid-tap and lose the click */
+.ask:active { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+@media (hover: hover) { .ask:hover { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); } .ask:hover .chev { transform: translateX(3px); } }
+.twin__item p:has(> .ask) { margin-top: 1.1rem; }
+
+/* priest services: the whole entry is the tap target (the link's ::after covers it) */
+.rite--pick { position: relative; isolation: isolate; display: flex; flex-direction: column; padding-inline: .9rem; margin-inline: -.9rem; border-bottom: 0; border-radius: 12px; }
+.rite--pick::before { content: ""; position: absolute; inset: auto .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--zari) 55%, transparent); }
+.rite--pick > p { margin-bottom: .9rem; }
+.rite__ask { align-self: flex-start; margin-top: auto; }   /* side by side, the two buttons of a row line up */
+/* the long "At my home (the temple will confirm)" was cut off in a half-width select: give "Where" the full width */
+.request__card .form__row { grid-template-columns: 1fr; }
+.rite__ask::after { content: ""; position: absolute; inset: 0; }
+.rite__ask:focus-visible { outline: none; }
+.rite--pick:has(.rite__ask:focus-visible) { outline: 3px solid var(--arakku); outline-offset: -3px; }
+/* lit, the entry becomes a lamplit card: the light rises from its Request and comes up a hair, the edge turns gold,
+   and under a mouse or the keyboard the card lifts a little like the home page's seva tiles (home.css, .sevaq), then
+   springs back. The lift is the card's own `translate`, which adds to its entrance's `transform`; the link inside
+   never moves, so its ::after keeps covering the whole card. No lift under a thumb (a tap would leave it stuck up). */
+.rite--pick { transition: translate .55s var(--ease-spring); }
+/* the entrance sets the card's transition (site.css, "entrances"); keep its timings and stagger and add the lift */
+html.reveal-ready .rite--pick[data-reveal].is-in {
+  transition: opacity .8s var(--ease-out) calc(var(--i, 0) * 120ms), transform 1s var(--ease-out) calc(var(--i, 0) * 120ms), translate .55s var(--ease-spring);
+}
+.rite--pick:has(.rite__ask:focus-visible) { translate: 0 -5px; }
+@media (hover: hover) and (pointer: fine) {
+  .rite--pick:has(.rite__ask:hover) { translate: 0 -5px; }
+  /* lifted, the link reaches down to where the card was, so a pointer at its foot does not set it bobbing */
+  .rite--pick:has(.rite__ask:hover) .rite__ask::after { bottom: -5px; }
+}
+.rite--pick::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(34rem 15rem at 5rem 100%, rgba(248, 213, 113, .42), rgba(248, 213, 113, .1) 60%, transparent 82%), var(--malli);
+  box-shadow: var(--lit-ring), var(--lit-halo), 0 26px 36px -20px rgba(122, 52, 8, .56);
+  opacity: 0; transform: scale(.985); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+}
+.rite--pick:has(.rite__ask:is(:focus-visible, :active))::after { opacity: 1; transform: none; }
+.rite--pick:has(.rite__ask:active)::after { transition-duration: .12s; }
+.rite--pick:has(.rite__ask:is(:focus-visible, :active)) .rite__ask { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+@media (hover: hover) {
+  .rite--pick:has(.rite__ask:hover)::after { opacity: 1; transform: none; }
+  .rite--pick:has(.rite__ask:hover) .rite__ask { background: var(--arakku); color: var(--malli); box-shadow: var(--lit-go); }
+  .rite--pick:has(.rite__ask:hover) .chev { transform: translateX(3px); }
+}
+
+/* the choice, shown at the top of the form */
+.request__card { scroll-margin-top: 1rem; }
+/* a small band of the same silk: sandal ground, a double gold thread above and below, like a sari border */
+.chosen {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
+  margin: 0 0 1.4rem; padding: .7rem 1.1rem 1rem; border-radius: 4px; background: var(--sandal);
+}
+.chosen::before, .chosen::after {
+  content: ""; position: absolute; inset-inline: 0; height: 6px; pointer-events: none; opacity: .9;
+  background: linear-gradient(var(--zari), var(--zari)) top / 100% 2px no-repeat, linear-gradient(var(--zari), var(--zari)) bottom / 100% 1px no-repeat;
+}
+.chosen::before { top: 5px; }
+.chosen::after { bottom: 5px; scale: 1 -1; }
+.chosen[hidden] { display: none; }
+.chosen:focus { outline: none; }   /* focused only as the starting place on arrival; its buttons show their own focus */
+.chosen > * { grid-column: 1 / -1; }
+.chosen__k { grid-column: 1; margin-top: .35rem; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.chosen__change { grid-column: 2; grid-row: 1; margin-top: .35rem; padding-block: .3rem; font-size: .95rem; color: var(--ink); }
+.chosen__v { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 1.2rem + .8vw, 1.65rem); line-height: 1.15; color: var(--arakku); text-wrap: balance; }
+.chosen__where { margin-top: .2rem; padding-bottom: .4rem; font-weight: 550; text-wrap: balance; }
+.chosen.is-new { animation: chosen-in .6s var(--ease-out); }
+.chosen.is-new .chosen__v { animation: chosen-name .7s var(--ease-out); }
+.chosen.is-swap .chosen__v { animation: chosen-name .45s var(--ease-out); }
+@keyframes chosen-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes chosen-name { from { opacity: 0; transform: translateX(-10px); } }
+
+/* "Pooja at home": quick picks for the poojas families most often ask for at home, inside the panel */
+.chosen__quick { margin-top: .5rem; padding-bottom: .5rem; }
+.chosen__quick[hidden] { display: none; }
+.chosen__ask { font-size: .95rem; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.quick li { min-width: 0; max-width: 100%; }
+.quick__pick {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; max-width: 100%;
+  padding: .45rem 1rem .45rem .9rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--malli); color: var(--ink); font: inherit; font-weight: 550; font-size: .98rem; line-height: 1.25; text-align: left;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zari) 80%, transparent);
+  -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, box-shadow .2s, transform .18s var(--ease-out);
+}
+/* the same small kumkum diamond as the list of sevas; gold once chosen */
+.quick__pick::before { content: ""; flex: none; width: .45rem; height: .45rem; rotate: 45deg; background: var(--kumkum); transition: background-color .2s; }
+.quick__pick[aria-pressed="true"] { background: var(--arakku); color: var(--malli); box-shadow: none; }
+.quick__pick[aria-pressed="true"]::before { background: var(--manjal); }
+.quick__pick:active { transform: translateY(1px); }
+@media (hover: hover) {
+  .quick__pick[aria-pressed="false"]:hover { background: #fffdf7; box-shadow: inset 0 0 0 1.5px var(--zari); }
+}
+
+/* the message asks which pooja while the choice is "Pooja at home" */
+.form__hint { font-size: .92rem; line-height: 1.4; color: var(--ink-soft); text-wrap: pretty; }
+.form__hint[hidden] { display: none; }
+
+/* ---------- the choice lands: "Which seva", and "Where" when it changed, glow gold once and settle ---------- */
+/* sevas.js adds .is-lit when a tap, a quick pick, Back or Forward, or the address sets the form, once the page has
+   come to rest there. The light is a layer laid exactly over the menu (it shares the menu's grid cell) that never
+   takes a tap: a gold edge, a warm wash inside it and a halo round it. It comes down onto the menu from a little
+   wider, holds, and fades; "Where" follows a beat later. With less motion asked for, the gold edge simply shows for
+   a moment. */
+.request__card .field-row:has(> select) > label { grid-row: 1; }
+.request__card .field-row:has(> select) > select, .request__card .field-row:has(> select)::after { grid-row: 2; grid-column: 1; }
+.request__card .field-row:has(> select) > .form__err { grid-row: 3; }
+.request__card .field-row:has(> select)::after {
+  content: ""; z-index: 1; border-radius: 8px; pointer-events: none; opacity: 0;
+  box-shadow: inset 0 0 0 2px var(--zari), inset 0 0 18px rgba(243, 182, 31, .4), 0 0 0 5px rgba(243, 182, 31, .2), 0 0 32px 6px rgba(243, 182, 31, .48);
+}
+.request__card .field-row.is-lit::after { animation: lit 1.9s var(--ease-out) both; }
+.request__card .form__row .field-row.is-lit::after { animation-delay: .18s; }
+/* the chosen name in the panel lights with "Which seva" (on a small phone, or with the keyboard up, the menus may be
+   out of sight): a warm pool of lamplight comes up behind the words and fades */
+.chosen__v { position: relative; isolation: isolate; justify-self: start; }
+.chosen__v::before {
+  content: ""; position: absolute; inset: -.55rem -1.4rem; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(243, 182, 31, .5), rgba(243, 182, 31, .16) 62%, transparent);
+}
+.chosen.is-lit .chosen__v::before { animation: lit 1.9s var(--ease-out) both; }
+@keyframes lit {
+  0% { opacity: 0; transform: scale(1.05, 1.18); }
+  20% { opacity: 1; transform: none; }
+  55% { opacity: .9; }
+  100% { opacity: 0; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chosen.is-new, .chosen.is-new .chosen__v, .chosen.is-swap .chosen__v { animation: none; }
+  .pick, .chip, .ask, .rite--pick, .chev, .quick__pick, .quick__pick::before { transition: none; }
+  /* the light still comes up under a touch, but nothing grows */
+  .pick::before, .rite--pick::after, .pick:is(:hover, :focus-visible, :active)::before { transform: none; }
+  .rite--pick, .rite--pick:has(.rite__ask:is(:hover, :focus-visible)) { translate: none; }
+  .rite--pick:has(.rite__ask:hover) .rite__ask::after { bottom: 0; }
+  .request__card .field-row.is-lit::after, .chosen.is-lit .chosen__v::before { animation: none; opacity: 1; }
+}
+
+/* ---------- the form sends itself (14 Dec 2026) ---------- */
+/* a field people never see; a form-filling robot fills it in, and its request is quietly dropped */
+.form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.request__card .form { position: relative; }
+.request__card .form[hidden] { display: none; }
+.btn.is-busy { opacity: .78; cursor: progress; }
+
+/* "Request received": the form gives way to this. A maroon seal with a gold tick comes up on a pool of lamplight,
+   then the words rise in after it. With less motion asked for, it simply shows. */
+.sent { display: grid; justify-items: center; gap: .75rem; padding: 1.4rem .25rem .6rem; text-align: center; }
+.sent[hidden] { display: none; }
+.sent__mark { position: relative; isolation: isolate; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%;
+  background: var(--arakku); color: var(--manjal); box-shadow: 0 0 0 4px rgba(243, 182, 31, .38), 0 10px 26px -12px rgba(90, 13, 26, .55); }
+.sent__mark svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sent__mark::after { content: ""; position: absolute; inset: -1.9rem; z-index: -1; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(243, 182, 31, .55), rgba(243, 182, 31, .16) 62%, transparent); }
+.sent__title { margin-top: .35rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.55rem, 1.2rem + 1.1vw, 1.95rem); line-height: 1.15; color: var(--arakku); }
+.sent__title:focus { outline: none; }
+.sent__title:focus-visible { outline: 3px solid var(--arakku); outline-offset: 4px; border-radius: 4px; }
+.sent__text { max-width: 27em; text-wrap: pretty; }
+.sent__text b { font-weight: 700; color: var(--arakku); overflow-wrap: anywhere; }
+.sent__text b[data-sent="phone"] { white-space: nowrap; }   /* a phone number reads as one piece */
+.sent__again { margin-top: .2rem; }
+.sent.is-lit .sent__mark { animation: sent-seal .75s var(--ease-spring) both; }
+.sent.is-lit .sent__mark::after { animation: lit 2.4s var(--ease-out) .12s both; }
+.sent.is-lit > :not(.sent__mark) { animation: sent-rise .7s var(--ease-out) both; }
+.sent.is-lit > :nth-child(2) { animation-delay: .16s; }
+.sent.is-lit > :nth-child(3) { animation-delay: .26s; }
+.sent.is-lit > :nth-child(4) { animation-delay: .36s; }
+.sent.is-lit > :nth-child(5) { animation-delay: .46s; }
+@keyframes sent-seal { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
+@keyframes sent-rise { 0% { opacity: 0; transform: translateY(.7rem); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sent.is-lit .sent__mark, .sent.is-lit > :not(.sent__mark) { animation: none; }
+  .sent.is-lit .sent__mark::after { animation: none; opacity: .7; }
+}
+
+/* "Or message the same number on WhatsApp" under the form (15 Dec 2026) */
+.form__wa { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .9rem; }
+.form__wa .btn { min-height: 2.75rem; gap: .5rem; }
+.form__wa .btn .wa-ico { margin-right: 0; }

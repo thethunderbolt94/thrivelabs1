@@ -242,6 +242,7 @@ button { font: inherit; color: inherit; }
 .hero__lede { color: color-mix(in srgb, var(--malli) 92%, transparent); max-width: 30em; }
 .hero__cta { margin-top: 2rem; }
 .hero__status { margin-top: 1.5rem; display: flex; align-items: center; gap: .6rem; font-weight: 500; min-height: 1.7em; }
+.hero .hero__note { margin-top: .35rem; max-width: 46ch; font-size: .9rem; color: var(--malli); opacity: .86; }
 .dot { flex: none; width: .7rem; height: .7rem; border-radius: 50%; background: var(--zari); box-shadow: 0 0 0 4px rgba(199, 154, 58, .22); }
 [data-open-state="open"] .dot { background: #58d38c; box-shadow: 0 0 0 4px rgba(88, 211, 140, .22); }
 [data-open-state="closed"] .dot { background: #f08a6b; box-shadow: 0 0 0 4px rgba(240, 138, 107, .22); }
@@ -312,6 +313,7 @@ button { font: inherit; color: inherit; }
   .hero__title { margin-bottom: 0; font-size: min(clamp(2.2rem, 1rem + 6.6vw, 3.4rem), 12.4cqi); text-shadow: 0 2px 18px rgba(43, 10, 16, .85); }
   .hero__rest { width: 100%; align-items: center; text-align: center; }
   .hero__status { order: 1; margin-top: 0; justify-content: center; }
+  .hero .hero__note { order: 1; margin: .15rem auto 0; max-width: none; font-size: .86rem; line-height: 1.4; }
   .hero__cta { order: 2; margin-top: .8rem; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
   .hero__cta .btn { padding-inline: .5rem; min-height: 3.5rem; }
   .hero__lede { order: 4; margin: 1.1rem auto 0; }
@@ -700,6 +702,18 @@ html:not(.js) .amts { display: none; }
 .weekly span { color: var(--manjal-soft); }
 .weekly .weekly__day { color: var(--arakku-deep); }
 @media (max-width: 40rem) { .weekly { grid-template-columns: 1fr; } }
+/* one bar for each weekly chant, Tuesday and Saturday (round 13) */
+.weeklies { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .6rem; }
+.weeklies .weekly { margin: 0; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; padding: .85rem 1.2rem; }
+.weeklies .weekly p { margin: 0; }
+.weeklies .weekly p span { display: block; margin-top: .1rem; }
+.weeklies__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; margin: 0 0 1.2rem; }
+/* what may be offered at the temple (home first screen, Sevas page) */
+.offer-rule { max-width: 62ch; font-size: .95rem; line-height: 1.45; color: var(--ink-soft); }
+.wa-ico { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
+.btn .wa-ico { margin-right: .5rem; }
+.pagehead__call { font-weight: 550; color: var(--manjal-soft); }
+.pagehead__call a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--malli); text-decoration-color: var(--zari); text-underline-offset: .2em; }
 
 /* ---------- gallery strip and grid ---------- */
 .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.3rem); align-items: end; }
@@ -909,9 +923,9 @@ html:not(.js) .amts { display: none; }
 .hero__title span + span { animation-delay: .37s; }
 .hero__lede { animation: rise 1s var(--ease-out) .5s both; }
 .hero__cta { animation: rise 1s var(--ease-out) .6s both; }
-.hero__status { animation: rise 1s var(--ease-out) .7s both; }
+.hero__status, .hero__note { animation: rise 1s var(--ease-out) .7s both; }
 @media (max-width: 54rem) {
-  .hero__status { animation-delay: .5s; }
+  .hero__status, .hero__note { animation-delay: .5s; }
   .hero__lede { animation-delay: .7s; }
 }
 /* a bell dips as if a finger had pressed it, then settles: no words, the picture says it can be rung */
@@ -1190,4 +1204,29 @@ html :is(.pick, .chip, .quick__pick, .spot__arrow, .spot__pause):active, html .a
   .btn:active, .copybtn:active, .seg__btn:active, .amt:active > span, .burger:active, :not(p) > .textbtn:active, .wall__btn:active, .lightbox__nav button:active, .foot__links a:active, .mala__core:active,
   html :is(.pick, .chip, .quick__pick, .spot__arrow, .spot__pause, .pan__more):active, html .ask:not(.rite__ask):active { translate: none; scale: none; opacity: .72; }
   .seg:has(> .seg__btn[aria-selected="true"]:active)::before { translate: none; scale: none; }
+}
+
+/* v3 giving card: Zeffy's monthly form inside the card (round 13) */
+/* src/partials/give-zeffy.html, built with GIVE_VARIANT=zeffy: Zeffy's monthly form, then a one-time gift by
+   Interac e-Transfer, then the same foot as the v2 card. Nothing here touches the v2 card. */
+.givecard__part { position: relative; }
+.givecard__part > * + * { margin-top: 1.05rem; }
+.givecard__part > .givecard__next { margin-top: .6rem; font-size: .93rem; color: var(--ink-soft); }
+.givecard__once { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid rgba(90, 13, 26, .16); }
+/* Zeffy's script draws the form into its box as an iframe and gives the box its own white, rounded frame and
+   height: 244px at first, then the form's own height. Measured on 15 Dec 2026: about 462px in the desktop card
+   (522px wide), 500px in a 390px phone's card (316px wide), 520px at 296px wide. The area keeps that height from
+   the start, so nothing below it moves while the form arrives. */
+.givecard__form { position: relative; min-height: 460px; }
+.givecard__form:has(> [data-zeffy-embed]:empty:not([hidden]))::before { content: "Loading the form from Zeffy"; position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; border-radius: 16px; background: var(--sandal); text-align: center; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+.givecard__fallback { position: relative; height: 620px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(60, 7, 16, .12); }
+.givecard__fallback iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.givecard__part > .givecard__alt { margin-top: .8rem; font-size: .92rem; text-align: center; color: var(--ink-soft); }
+/* without JavaScript the form cannot be drawn: the link to it on Zeffy stays */
+html:not(.js) .givecard__form { display: none; }
+@media (max-width: 30rem) { .givecard__form { min-height: 500px; } }
+/* home page, wide screens: the card is now much taller than the words beside it, so the words stay at its top
+   and stay in view while the card goes by, instead of floating halfway down it */
+@media (min-width: 54.01rem) {
+  .give:not(.give--quick):not(:has(.give__why)):has(> .givecard--zeffy) > .give__head { align-self: start; position: sticky; top: 7rem; }
 }
