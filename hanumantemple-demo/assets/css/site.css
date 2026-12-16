@@ -852,7 +852,7 @@ html:not(.js) .amts { display: none; }
 .foot__give { margin-top: 1.2rem; }
 .foot__base { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; padding-block: 1.3rem calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(199, 154, 58, .4); font-size: .9rem; }
 .foot__credit { line-height: 2; }
-.foot__credit a { font-weight: 600; }
+.foot__credit a { font-weight: 600; white-space: nowrap; }
 /* each sentence keeps to itself: side by side where there is room, one under the other on a phone;
    on a wide screen the credit sits on the same line of type as the copyright */
 .foot__credit > span { display: inline-block; }
