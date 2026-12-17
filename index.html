@@ -69,6 +69,7 @@
     ]
   }
   </script>
+  <link rel="preload" as="image" href="assets/hero-still-m.jpg" media="(max-width: 768px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   
   <link
@@ -2557,12 +2558,29 @@
       }
     }
 
-    /* ─── Mobile: keep the cinematic scroll-scrub but tighten the chrome ─── */
+    /* ─── Phones: a still hero, one screen tall ─── */
     @media(max-width:768px) {
-      /* Hero stays 300vh on mobile so touch-scroll drives the same scrub.
-         The canvas + sticky pin work fine on touch. */
+      /* No frame scrub on phones: the 192-frame sequence plus the full-size
+         still was a ~16 MB download on cellular. Phones get one small JPEG
+         (assets/hero-still-m.jpg) and the hero is a single screen, so there is
+         no empty scroll where the scrub used to play. The JS skips the frame
+         preload under the same breakpoint (IS_MOBILE). */
+      .hero {
+        height: auto;
+        padding: 0;
+      }
       .hero-sticky {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
         padding: 88px 20px 60px;
+      }
+      .hero-still {
+        background-image: url('assets/hero-still-m.jpg');
+      }
+      .hero-frames {
+        display: none;
       }
     }
 
@@ -2629,7 +2647,7 @@
   <!-- NAV -->
   <nav id="nav">
     <a href="#" class="nav-logo">
-      <img src="assets/logo-mark-amber.png" alt="Thrive Labs">
+      <img src="assets/logo-mark-amber-144.png" alt="Thrive Labs" width="36" height="36">
       <span class="nav-logo-text">THRIVE LABS</span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -3132,7 +3150,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-brand">
-      <img src="assets/logo-mark-amber.png" alt="Thrive Labs">
+      <img src="assets/logo-mark-amber-144.png" alt="Thrive Labs" width="28" height="28">
       <span class="footer-brand-text">THRIVE LABS</span>
     </div>
     <ul class="footer-links">
@@ -3427,10 +3445,11 @@
     // sticky 100vh inner. As the user scrolls through the outer 300vh, GSAP
     // ScrollTrigger snaps a frame index 0 → 191 and we draw the matching
     // JPEG on a canvas. No <video>, no .currentTime — JPEGs scrub smoothly.
-    // Mobile is included — touch-scroll drives the scrub the same way.
+    // Phones (IS_MOBILE) skip all of this: no frames are requested and the
+    // CSS gives them a one-screen still hero instead (see the 768px block).
     (function () {
       var canvas = document.getElementById('heroFrames');
-      if (!canvas || PREFERS_REDUCED) return;
+      if (!canvas || PREFERS_REDUCED || IS_MOBILE) return;
       var ctx = canvas.getContext('2d');
       var TOTAL_FRAMES = 192;          // hero-A.mp4 is 8s @ 24fps
       var frames = [];
