@@ -180,11 +180,25 @@
       z-index: -1;
     }
 
-    nav.scrolled {
+    /* Scrolled bar. The blur sits on a pseudo-element, never on <nav> itself:
+       backdrop-filter on <nav> turns it into the containing block for the fixed
+       mobile drawer, which then collapses into the 72px bar. */
+    nav::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
       background: rgba(10, 5, 0, 0.75);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--border)
+      border-bottom: 1px solid var(--border);
+      transition: opacity .4s var(--ease)
+    }
+
+    nav.scrolled::after {
+      opacity: 1
     }
 
     .nav-logo {
@@ -2316,13 +2330,15 @@
         justify-content: center;
       }
 
-      /* Backdrop dim when drawer open */
+      /* Backdrop dim when drawer open. Must stay BELOW <nav> (z-index 200): the
+         drawer and toggle live inside nav's stacking context, so anything above
+         200 covers them and swallows every tap. */
       body.nav-open::after {
         content: '';
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.55);
-        z-index: 205;
+        z-index: 199;
         animation: fadeIn .3s ease both;
       }
 
@@ -3257,6 +3273,10 @@
       // Close drawer on link click
       links.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', close);
+      });
+      // Close drawer on a tap outside it (the dimmed page)
+      document.addEventListener('click', function (e) {
+        if (btn.classList.contains('open') && !e.target.closest('#nav')) close();
       });
       // Close drawer on Escape
       document.addEventListener('keydown', function (e) {
