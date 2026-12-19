@@ -203,6 +203,9 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
 .tier .aim { color: var(--body); font-weight: 600; font-size: 16px; }
 .price { font-size: clamp(52px, 5.4vw, 68px); font-weight: 900; line-height: 1; letter-spacing: -0.03em; margin-top: 18px; font-variant-numeric: tabular-nums; }
 .once { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--body); font-weight: 700; }
+.specs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.specs li { font-size: 14px; font-weight: 600; color: var(--text); padding: 6px 12px; border-radius: 100px; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px var(--m2); }
+.specs b { color: var(--m1); font-weight: 800; }
 .checks { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
 .checks li { position: relative; padding-left: 30px; font-size: 16px; color: #e4dfda; line-height: 1.35; }
 .checks li::before {
@@ -224,6 +227,10 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
 .pay { margin-top: 24px; display: flex; flex-direction: column; gap: 9px; }
 .pay a { justify-content: center; width: 100%; padding: 15px 18px; text-align: center; }
 .pay small { text-align: center; font-size: 13.5px; color: var(--body); }
+.pay .btn-ghost { border-color: var(--m2); color: var(--m1); }
+.pay .btn-ghost:hover { border-color: var(--m1); }
+.pay .btn-bright { background: linear-gradient(110deg, #ffffff, #c9d6e4); color: #14110f; box-shadow: 0 8px 30px rgba(201, 214, 228, 0.28); }
+.pay .btn-bright:hover { background: #ffffff; box-shadow: 0 10px 40px rgba(201, 214, 228, 0.45); }
 .tier.pick { border-color: rgba(217,31,39,0.7); box-shadow: 0 34px 100px -40px rgba(217,31,39,0.85); background: linear-gradient(180deg, #201715, var(--card) 45%); }
 .badge {
   position: absolute; top: 24px; right: 20px; background: var(--accent); color: #fff;
@@ -439,11 +446,16 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
         <p class="aim">Get online</p>
         <p class="price">$920</p>
         <p class="once">One time</p>
+        <ul class="specs">
+          <li><b>3</b> pages</li>
+          <li><b>2</b> rounds of changes</li>
+        </ul>
         <ul class="checks">
           <li>The demo you liked, live on haydenpainting.ca</li>
+          <li>An About page with your family photos and your story</li>
           <li>Langley wording replaced with the South Okanagan</li>
           <li>Quote form fixed and tested</li>
-          <li>Google Maps listing filled in: hours, photos, services</li>
+          <li>Google Maps optimization</li>
           <li>Added to Bing and Apple Maps</li>
           <li>Lifetime hosting included</li>
         </ul>
@@ -458,8 +470,12 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
         <p class="aim">Get found</p>
         <p class="price">$1,480</p>
         <p class="once">One time</p>
+        <ul class="specs">
+          <li><b>8</b> pages</li>
+          <li><b>3</b> rounds of changes</li>
+        </ul>
         <ul class="checks">
-          <li class="carry">All 6 from Silver, plus these 8</li>
+          <li class="carry">All 7 from Silver, plus these 9</li>
           <li class="grp"><b>SEO</b>Google search and Maps</li>
           <li>A page for each town: Naramata, Penticton, Summerland, Peachland</li>
           <li>Your duplicate Google listing cleaned up</li>
@@ -471,6 +487,8 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
           <li class="grp"><b>GEO</b>AI tools</li>
           <li>Site written so ChatGPT, Gemini, Claude and Perplexity can quote you</li>
           <li>A check of what AI tools say about Okanagan painters today</li>
+          <li class="grp"><b>BRAND</b>Your look</li>
+          <li>Brand sheet: your logo, colours and fonts on one page, for trucks, signs and print</li>
         </ul>
         <div class="pay">
           <a class="btn-primary" href="https://buy.stripe.com/bJe6oHaBZ4oH3Haeoa57W01">Pay $740 to get started</a>
@@ -482,8 +500,12 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
         <p class="aim">Get chosen</p>
         <p class="price">$1,980</p>
         <p class="once">One time</p>
+        <ul class="specs">
+          <li><b>20</b> pages</li>
+          <li><b>3</b> rounds of changes</li>
+        </ul>
         <ul class="checks">
-          <li class="carry">All 14 from Gold, plus these 5</li>
+          <li class="carry">All 16 from Gold, plus these 5</li>
           <li>A page for each service: interior, exterior, cabinets, commercial</li>
           <li>Six write-ups of your best Okanagan jobs, with photos</li>
           <li>Two more town pages of your choice</li>
@@ -491,7 +513,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
           <li>Tracking, so you can see what brings in inquiries</li>
         </ul>
         <div class="pay">
-          <a class="btn-ghost" href="https://buy.stripe.com/6oUeVdaBZdZh5Picg257W02">Pay $990 to get started</a>
+          <a class="btn-primary btn-bright" href="https://buy.stripe.com/6oUeVdaBZdZh5Picg257W02">Pay $990 to get started</a>
           <small>The other $990 when it&rsquo;s done.</small>
         </div>
       </article>
