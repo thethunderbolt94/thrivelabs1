@@ -7,7 +7,7 @@ window.REELS = [
   {"group": "evergreen", "title": "The Crucible", "file": "tos-crucible.mp4", "line": "You can't build confidence without failure", "source": "briefs/r2-crucible.md", "poster_t": 1.2, "seconds": 14.8, "available": true},
   {"group": "evergreen", "title": "Frequency", "file": "tos-frequency.mp4", "line": "Your voice is a frequency.", "source": "briefs/r3-frequency.md", "poster_t": 1.2, "seconds": 13.6, "available": true},
   {"group": "evergreen", "title": "The Descent", "file": "tos-descent.mp4", "line": "Beneath the surface of your speech", "source": "briefs/r4-descent.md", "poster_t": 0.8, "seconds": 13.7, "available": true},
-  {"group": "evergreen", "title": "Bad Advice", "file": "tos-bad-advice.mp4", "line": "“Just be confident.”", "source": "briefs/e1-bad-advice.md", "poster_t": 0.05, "seconds": 9.9, "available": true},
+  {"group": "evergreen", "title": "Bad Advice", "file": "tos-bad-advice.mp4", "line": "“Just be confident.”", "source": "briefs/e1-bad-advice.md", "poster_t": 0.05, "seconds": 10.4, "available": true},
   {"group": "evergreen", "title": "Not a Script", "file": "tos-not-a-script.mp4", "line": "Every word, memorized.", "source": "briefs/e2-not-a-script.md", "poster_t": 0.3, "seconds": 12.2, "available": true},
   {"group": "evergreen", "title": "Heard", "file": "tos-heard.mp4", "line": "Lost in the noise?", "source": "briefs/e3-heard.md", "poster_t": 1.2, "seconds": 9.7, "available": true},
   {"group": "evergreen", "title": "Embody It", "file": "tos-embody-it.mp4", "line": "Don't just find your voice", "source": "briefs/e4-embody-it.md", "poster_t": 1.3, "seconds": 10.7, "available": true},
