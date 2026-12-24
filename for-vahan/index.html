@@ -52,7 +52,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--gold-hot);outline-offset:3px;border-radius:4px}
 
 /* ---------- opening: the logo hung as an ornament on a gold thread ---------- */
-.hero{text-align:center;padding:0 22px 8px;position:relative}
+.hero{text-align:center;padding:0 22px 8px;position:relative;overflow-x:clip} /* the wide disc must not widen the page */
 .hero::after{ /* the far disc edge, a whisper of the reels' end card */
   content:"";position:absolute;left:50%;top:-180px;width:min(760px,170vw);aspect-ratio:1;
   transform:translateX(-50%);border:1px solid var(--hair-faint);border-radius:50%;pointer-events:none;z-index:-1;
@@ -152,6 +152,20 @@ footer a:hover{border-bottom-color:var(--gold-hot)}
 .card.rise{animation-name:rise-card}
 @keyframes rise-card{from{opacity:0;transform:translateY(22px) rotate(-2deg)}to{opacity:1;transform:rotate(-.8deg)}}
 
+/* ---------- holiday dressing: snow, a string of lights, a snowy card, fir trees ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0} /* behind the note and the reels */
+.lights{position:absolute;left:0;top:0;width:100%;height:92px;pointer-events:none;overflow:visible}
+.lights path{fill:none;stroke:rgba(212,168,75,.42);stroke-width:1}
+.lights .halo{fill:url(#bulb)}
+.lights .bulb{fill:#ffe3a0}
+.lights g{animation:twinkle 4.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.42}}
+.card .snowcap{position:absolute;left:-5px;top:-13px;width:calc(100% + 10px);height:34px;display:block;filter:drop-shadow(0 3px 3px rgba(40,50,70,.22))}
+.card .sprig{position:absolute;right:20px;bottom:20px;width:104px;height:auto;color:#a77b26}
+.wood{position:relative;z-index:1;margin-top:40px;line-height:0;pointer-events:none}
+.wood svg{display:block;width:100%;height:clamp(150px,20vw,250px)}
+.wood+footer{background:#17334e;padding-top:26px}
+
 /* ---------- larger screens ---------- */
 @media (min-width:700px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}
@@ -181,8 +195,10 @@ footer a:hover{border-bottom-color:var(--gold-hot)}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <main>
   <header class="hero">
+    <svg class="lights" id="lights" aria-hidden="true"></svg>
     <div class="ornament rise" aria-hidden="false">
       <svg class="star" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1.5 C17 11 21 15 30.5 16 C21 17 17 21 16 30.5 C15 21 11 17 1.5 16 C11 15 15 11 16 1.5Z" fill="currentColor"/></svg>
       <div class="ring"><img src="./logo.png" width="112" height="112" alt="Temple of Speak"></div>
@@ -195,12 +211,21 @@ footer a:hover{border-bottom-color:var(--gold-hot)}
 
   <div class="card-wrap">
     <article class="card rise d4" aria-label="A note from Suhaas">
+      <svg class="snowcap" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 17C10 6 40 9 70 7C120 3 150 9 205 6C260 2 300 8 350 5C410 1 450 9 505 6C545 4 588 6 598 17C600 25 588 27 578 22C566 17 556 21 546 27C534 33 520 25 506 20C480 14 462 21 442 20C420 19 410 28 396 27C380 26 372 18 350 18C318 18 300 23 276 21C250 19 238 29 222 28C206 27 198 18 176 18C150 18 138 23 118 21C98 19 88 31 72 29C56 27 52 19 38 20C24 21 0 29 2 17Z" fill="#f7fafd"/>
+      </svg>
+      <svg class="sprig" viewBox="0 0 104 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M100 54C76 50 40 38 6 12M88 51l-7-15M88 51l-17 6M76 47.500l-6-17M76 47.500l-19 5M64 43l-4-18M64 43l-20 3M52 37.500l-3-18M52 37.500l-20 1M40 31l-1-17M40 31l-19-1M28 24l1-14M28 24l-16-3M17 17l2-10"/>
+        <circle cx="92" cy="45" r="4" fill="currentColor"/><circle cx="84" cy="56" r="3.400" fill="currentColor"/>
+      </svg>
       <svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1.5 C17 11 21 15 30.5 16 C21 17 17 21 16 30.5 C15 21 11 17 1.5 16 C11 15 15 11 16 1.5Z" fill="currentColor"/></svg>
       <div class="note">
         <p class="salute">Vahan,</p>
-        <p>Merry Christmas, and Happy New Year in advance.</p>
-        <p>This is my gift to you: ten reels to help Temple of Speak grow in the year ahead. It's my thank-you for being there when I needed you.</p>
-        <p>I believe in what you're building. Keep going, brother.</p>
+        <p>I wanted to say thank you properly, and this is the best way I know how.</p>
+        <p>You were there when I needed you. And over the years I&rsquo;ve watched you build something real: Temple of Speak, the men&rsquo;s squad you lead in the ARKA Brotherhood, and rooms full of people who listen when you speak.</p>
+        <p>The way you hold a room and get a message across clearly is something I&rsquo;m still learning, and I&rsquo;m learning it from you. You have a real gift for teaching, for helping people understand and embody the truth from the core.</p>
+        <p>So here are ten reels for Temple of Speak. This is what I can do, so I did it. I hope it helps more people find you.</p>
+        <p>Merry Christmas, and a Happy New Year in advance, to you, your family and your loved ones. Here&rsquo;s to 2027 and beyond. Keep going, brother.</p>
         <p class="closing">With gratitude,</p>
         <p class="sign">Suhaas</p>
       </div>
@@ -222,8 +247,105 @@ footer a:hover{border-bottom-color:var(--gold-hot)}
 
   <p class="changes">Want a word, a date or a sound changed in any of these? Tell me and I'll redo it.</p>
 </main>
+<div class="wood" aria-hidden="true">
+  <svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4c6b"/><stop offset="1" stop-color="#17334e"/></linearGradient>
+      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3c59"/><stop offset="1" stop-color="#17334e"/></linearGradient>
+      <g id="fir">
+        <path d="M0-120L17-84H9L27-52H14L35-14H4V0H-4V-14H-35L-14-52H-27L-9-84H-17Z" fill="#0c2036" stroke="rgba(212,168,75,.5)" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M0-120L9-101C4-104 2-98-2-101C-5-104-7-101-9-101ZM-18-68L-27-52C-20-56-16-50-11-54M18-68L27-52C21-56 17-51 12-54M-25-32L-35-14C-26-19-20-12-13-17M25-32L35-14C27-19 21-13 14-17" fill="#dfe9f3" opacity=".85"/>
+      </g>
+    </defs>
+    <path d="M0 160C180 110 330 150 520 138C720 124 900 100 1200 150V250H0Z" fill="url(#hillB)"/>
+    <use href="#fir" transform="translate(405 160) scale(.62)"/><use href="#fir" transform="translate(452 158) scale(.8)"/>
+    <use href="#fir" transform="translate(765 146) scale(.7)"/><use href="#fir" transform="translate(806 148) scale(.52)"/>
+    <use href="#fir" transform="translate(120 160) scale(.8)"/><use href="#fir" transform="translate(178 156) scale(.58)"/>
+    <use href="#fir" transform="translate(1050 150) scale(.85)"/><use href="#fir" transform="translate(1108 152) scale(.6)"/>
+    <path d="M0 200C220 160 420 200 610 186C820 170 1010 176 1200 200V250H0Z" fill="url(#hillA)"/>
+    <path d="M0 200C220 160 420 200 610 186C820 170 1010 176 1200 200" fill="none" stroke="#dfe9f3" stroke-opacity=".5" stroke-width="1.500"/>
+    <use href="#fir" transform="translate(600 196) scale(1.150)"/>
+    <path transform="translate(588 34) scale(.75)" d="M16 1.500 C17 11 21 15 30.500 16 C21 17 17 21 16 30.500 C15 21 11 17 1.500 16 C11 15 15 11 16 1.500Z" fill="#f3d48a"/>
+  </svg>
+</div>
 <footer>Made for Temple of Speak by <a href="https://thrivelabs.ca/">Thrive Labs</a></footer>
 
+<script>
+/* Holiday dressing. Decoration only: if any of it fails, the page works as before. */
+(function () {
+  "use strict";
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // A string of lights: swags meet in the middle, where the ornament hangs.
+  var svg = document.getElementById("lights"), hero = svg.parentNode, drawnW = 0;
+  function lights() {
+    var w = hero.clientWidth;
+    if (w === drawnW) return;
+    drawnW = w;
+    var n = 2 * Math.max(1, Math.round(w / 420)), step = w / n, sag = Math.min(46, step * 0.24), y0 = 10;
+    var d = "M0 " + y0, bulbs = "", k = 0;
+    for (var i = 0; i < n; i++) {
+      var x = i * step;
+      d += " Q" + (x + step / 2) + " " + (y0 + sag * 2) + " " + (x + step) + " " + y0;
+      var per = Math.max(4, Math.round(step / 38));
+      for (var j = 0; j < per; j++) {
+        var t = (j + 0.5) / per, bx = x + step * t, by = y0 + 4 * sag * t * (1 - t) + 5;
+        bulbs += '<g style="animation-delay:-' + ((k++ * 1.7) % 4.8).toFixed(1) + 's"><circle class="halo" cx="' + bx + '" cy="' + by + '" r="13"/><circle class="bulb" cx="' + bx + '" cy="' + by + '" r="2.4"/></g>';
+      }
+    }
+    svg.innerHTML = '<defs><radialGradient id="bulb"><stop offset="0" stop-color="#f3d48a" stop-opacity=".6"/><stop offset="1" stop-color="#f3d48a" stop-opacity="0"/></radialGradient></defs><path d="' + d + '"/>' + bulbs;
+  }
+  lights();
+
+  // Snow: drawn behind the note and the reels, never over them.
+  var c = document.getElementById("snow"), g = c.getContext("2d"), W = 0, H = 0, flakes = [], raf = 0, last = 0;
+  if (!g) return;
+  function dot(rgb) {
+    var s = document.createElement("canvas"), q = s.getContext("2d"), r = q.createRadialGradient(16, 16, 0, 16, 16, 16);
+    s.width = s.height = 32;
+    r.addColorStop(0, "rgba(" + rgb + ",1)"); r.addColorStop(0.35, "rgba(" + rgb + ",.75)"); r.addColorStop(1, "rgba(" + rgb + ",0)");
+    q.fillStyle = r; q.fillRect(0, 0, 32, 32);
+    return s;
+  }
+  var WHITE = dot("236,243,250"), GOLD = dot("243,212,138");
+  function flake() {
+    var z = Math.random();
+    return { x: Math.random() * W, y: Math.random() * H, r: 1.5 + z * z * 3.8, v: 14 + z * 30, a: 0.28 + z * 0.5,
+      s: 6 + Math.random() * 16, f: 0.2 + Math.random() * 0.45, p: Math.random() * 6.3, i: Math.random() < 0.1 ? GOLD : WHITE };
+  }
+  function size() {
+    var w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio || 1, 2);
+    // Phones change height as the address bar hides: keep the taller canvas, so the snow never jumps.
+    if (w === W && h <= H) return;
+    var fresh = w !== W;
+    W = w; H = h; c.width = W * k; c.height = H * k; c.style.height = H + "px"; g.setTransform(k, 0, 0, k, 0, 0);
+    if (fresh) { flakes = []; for (var n = Math.min(110, Math.round(W * H / 7500)); n--;) flakes.push(flake()); }
+    paint(performance.now() / 1000, 0);
+  }
+  function paint(t, dt) {
+    g.clearRect(0, 0, W, H);
+    flakes.forEach(function (o) {
+      o.y += o.v * dt;
+      if (o.y > H + 8) { o.y = -8; o.x = Math.random() * W; }
+      g.globalAlpha = o.a;
+      g.drawImage(o.i, o.x + Math.sin(t * o.f + o.p) * o.s - o.r, o.y - o.r, o.r * 2, o.r * 2);
+    });
+  }
+  function tick(ms) { raf = requestAnimationFrame(tick); paint(ms / 1000, Math.min(0.05, (ms - last) / 1000)); last = ms; }
+  function playing() { return Array.prototype.some.call(document.querySelectorAll("video"), function (v) { return !v.paused && !v.ended; }); }
+  // The snow rests while a reel plays, so the phone's power goes to the video.
+  function update() {
+    var go = !still.matches && !document.hidden && !playing();
+    if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  size(); update();
+  addEventListener("resize", function () { lights(); size(); });
+  document.addEventListener("visibilitychange", update);
+  ["play", "pause", "ended", "error"].forEach(function (e) { document.addEventListener(e, update, true); });
+  if (still.addEventListener) still.addEventListener("change", update);
+})();
+</script>
 <script src="./reels.js"></script>
 <script>
 (function () {
