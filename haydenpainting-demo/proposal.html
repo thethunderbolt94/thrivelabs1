@@ -6,7 +6,18 @@
 <meta name="robots" content="noindex">
 <title>Proposal for Hayden Painting | Thrive Labs</title>
 <meta name="description" content="A proposal for Hayden Painting: get found in Naramata, Penticton, Summerland and Peachland.">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/hayden-icon-192.png">
+<link rel="apple-touch-icon" href="assets/hayden-icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proposal for Hayden Painting">
+<meta property="og:description" content="Get found in Naramata, Penticton, Summerland and Peachland. Three options, each a one-time price.">
+<meta property="og:url" content="https://thrivelabs.ca/haydenpainting-demo/proposal.html">
+<meta property="og:image" content="https://thrivelabs.ca/haydenpainting-demo/assets/proposal-hero.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="893">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -51,22 +62,85 @@ h2 { font-size: clamp(36px, 5.4vw, 68px); font-weight: 900; line-height: 1.02; l
 .lead strong { color: var(--text); font-weight: 700; }
 .head { margin-bottom: clamp(28px, 4.4vw, 52px); }
 
-/* ---------- nav ---------- */
+/* ---------- nav: one floating bar of dark smoked glass (the home page's bar after scrolling) ----------
+   The logo is the white-lettered copy of Ryan's own artwork (assets/hayden-logo-light.png, made from his file
+   assets/hayden-logo.png: same shapes, same two reds, only the black lettering turned white), with nothing behind it. */
 nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  position: fixed; top: 14px; left: 3vw; right: 3vw; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 4vw; transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  padding: 8px 8px 8px 22px; border-radius: 999px;
+  background-color: rgba(10, 9, 8, 0.30);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.05) 100%),
+    linear-gradient(90deg, rgba(10, 9, 8, 0.62) 0%, rgba(10, 9, 8, 0.5) 19%, rgba(10, 9, 8, 0.12) 46%, rgba(10, 9, 8, 0) 70%);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(0.42);
+  backdrop-filter: blur(24px) saturate(1.8) brightness(0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 14px 36px -8px rgba(0, 0, 0, 0.45);
+  transition: top 0.45s var(--ease), padding 0.45s var(--ease), background-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
-nav.solid { background: rgba(13, 12, 11, 0.9); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--border); }
-.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-logo span { font-weight: 800; font-size: 17px; letter-spacing: 1px; color: var(--text); }
-.nav-logo em { font-style: normal; color: var(--accent); }
+/* a hairline of light around the rim, brightest at two opposite corners, like light catching a glass edge */
+nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; padding: 1.2px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.16) 22%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.14) 78%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* a thin streak along the top lip */
+nav::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 1px; left: 4%; right: 40%; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55) 30%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(0.6px);
+}
+/* after scrolling: a touch higher and more smoke, so page content never fights the words */
+nav.solid {
+  top: 10px; padding: 7px 7px 7px 20px;
+  background-color: rgba(10, 9, 8, 0.80);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 16px 40px -10px rgba(0, 0, 0, 0.6);
+}
+.nav-logo { display: block; flex: none; line-height: 0; text-decoration: none; }
+.nav-logo img { display: block; height: 44px; width: auto; }
 .nav-back {
   text-decoration: none; font-size: 14px; font-weight: 600; color: #fff;
-  padding: 9px 18px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.28);
-  background: rgba(12, 10, 8, 0.55); backdrop-filter: blur(4px);
+  padding: 9px 18px; border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.10); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: border-color 0.3s;
 }
 .nav-back:hover { border-color: #fff; }
+@media (max-width: 720px) {
+  nav, nav.solid { top: 10px; left: 8px; right: 8px; padding: 6px 6px 6px 14px; }
+  nav.solid { top: 8px; }
+  nav::after { left: 34px; } /* on a short bar 4% would start the streak inside the rounded corner */
+  /* on a phone the bar is short, so the darker left side reaches further across */
+  nav {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.05) 100%),
+      linear-gradient(90deg, rgba(10, 9, 8, 0.62) 0%, rgba(10, 9, 8, 0.55) 36%, rgba(10, 9, 8, 0.2) 62%, rgba(10, 9, 8, 0.08) 100%);
+  }
+}
+@media (max-width: 640px) { .nav-logo img { height: 38px; } }
+@media (max-width: 359px) { nav, nav.solid { left: 5px; right: 5px; padding: 5px 5px 5px 10px; } }
+/* browsers without glass support, and people who ask for less transparency, get a plain solid bar */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  nav { background-color: rgba(20, 18, 16, 0.86); }
+  nav.solid { background-color: rgba(14, 12, 10, 0.94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  nav, nav.solid { background-color: #161413; background-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  nav::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { nav { transition: none; } }
 
 /* ---------- buttons ---------- */
 .btn-primary, .btn-ghost {
@@ -95,11 +169,12 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
   max-width: 11em;
 }
 .hero h1 .dim { color: #cfc9c3; }
-.strike { position: relative; white-space: nowrap; }
-.strike svg { position: absolute; left: -5%; top: 54%; width: 110%; height: 0.42em; transform: translateY(-50%); overflow: visible; }
-.strike path { stroke: var(--accent-hot); stroke-width: 12; stroke-linecap: round; fill: none; stroke-dasharray: 340; stroke-dashoffset: 340; animation: paint 0.9s 0.5s var(--ease) forwards; }
+.hero .eyebrow { text-shadow: 0 1px 12px rgba(13,12,11,0.95), 0 0 3px rgba(13,12,11,0.9); }
+.brush { position: relative; white-space: nowrap; }
+.brush svg { position: absolute; left: -5%; top: 98%; width: 110%; height: 0.3em; transform: translateY(-50%); overflow: visible; } /* a painted underline */
+.brush path { stroke: var(--accent-hot); stroke-width: 12; stroke-linecap: round; fill: none; stroke-dasharray: 340; stroke-dashoffset: 340; animation: paint 0.9s 0.5s var(--ease) forwards; }
 @keyframes paint { to { stroke-dashoffset: 0; } }
-.hero-sub { color: #e7e2dd; font-size: clamp(17px, 1.9vw, 22px); max-width: 30em; margin-top: 22px; }
+.hero-sub { color: #e7e2dd; font-size: clamp(17px, 1.9vw, 22px); max-width: 30em; margin-top: 30px; }
 .cta-row { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- pains ---------- */
@@ -126,6 +201,7 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
 .townx s { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .townx li.ok { color: #fff; border: 1px solid rgba(255,255,255,0.55); }
 .townx li.ok::before { content: "\2713"; margin-right: 6px; font-weight: 800; }
+.townx.col { grid-template-columns: minmax(0, auto); }
 
 .tabmock { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f0e0d; }
 .tabmock .dots { display: flex; gap: 6px; padding: 10px 12px; }
@@ -182,8 +258,13 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
 }
 .ai b { font-weight: 800; color: #fff; }
 .serp .note { font-size: 13px; color: var(--muted); }
-.straight { margin-top: 18px; color: var(--body); font-size: 16px; }
-.straight strong { color: var(--text); }
+.promise { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; }
+.promise > div { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 26px; min-width: 0; }
+.promise .yes { border-color: rgba(217,31,39,0.55); background: linear-gradient(180deg, #201715, var(--card) 70%); }
+.promise h3 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; }
+.promise .checks { margin-top: 16px; padding-top: 0; border-top: 0; }
+.promise .checks b { color: #fff; font-weight: 800; }
+.promise p { color: var(--body); font-size: 16px; margin-top: 12px; }
 
 /* ---------- setups ---------- */
 .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -239,6 +320,9 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
 .facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
 .facts li { border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; font-size: 15px; color: var(--body); }
 .facts strong { display: block; color: var(--text); font-size: 18px; font-weight: 800; }
+.facts li.wide { grid-column: 1 / -1; }
+.etr { color: var(--text); font-weight: 700; white-space: nowrap; -webkit-user-select: all; user-select: all; }
+.nb { white-space: nowrap; }
 
 /* ---------- monthly ---------- */
 .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
@@ -274,7 +358,7 @@ a:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
 .words small { font-size: 13px; font-weight: 700; letter-spacing: 0.4px; margin-top: 5px; color: var(--body); font-variant-numeric: tabular-nums; }
 .words .gold { background: linear-gradient(135deg, #ffe9a8, #c58d22); color: #1b1407; border-color: transparent; }
 .words .gold small { color: #40300a; }
-.close p { color: #e7e2dd; font-size: clamp(17px, 1.8vw, 20px); max-width: 30em; margin: 0 auto; }
+.close p:not(.eyebrow) { color: #e7e2dd; font-size: clamp(17px, 1.8vw, 20px); max-width: 30em; margin: 0 auto; }
 .sign { margin-top: 28px !important; font-weight: 800; color: var(--text) !important; }
 footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-size: 13px; }
 
@@ -283,13 +367,13 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .strike path { animation: none; stroke-dashoffset: 0; }
+  .brush path { animation: none; stroke-dashoffset: 0; }
   html { scroll-behavior: auto; }
 }
 
 @media (max-width: 900px) {
   .tiers, .plans, .facts { grid-template-columns: minmax(0, 1fr); }
-  .serps, .pains { grid-template-columns: minmax(0, 1fr); }
+  .serps, .pains, .promise { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .hero {
@@ -306,6 +390,9 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
   .pain p { font-size: 15px; }
   .bignum { font-size: 68px; }
   .townx li { font-size: 13px; padding: 5px 10px; }
+  .promise { gap: 12px; }
+  .promise > div { padding: 18px 16px; border-radius: 18px; }
+  .promise p { font-size: 15px; }
   .tabmock .title { font-size: 14px; }
   .tier, .plan { padding: 24px 20px 22px; }
   .price { margin-top: 10px; }
@@ -317,6 +404,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
   .words a { padding: 11px 13px; font-size: 18px; border-radius: 16px; }
   .words small { font-size: 12px; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
@@ -324,21 +412,17 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
 
 <nav id="nav">
   <a class="nav-logo" href="index.html" aria-label="Hayden Painting, back to the site">
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="7" y="4" width="5" height="24" fill="#f5f2ef"/>
-      <rect x="20" y="4" width="5" height="24" fill="#f5f2ef"/>
-      <path d="M2 17 C 8 12, 14 19, 20 14 S 28 12, 30 14 L 30 18 C 24 22, 17 15, 11 20 S 4 21, 2 20 Z" fill="#d91f27"/>
-    </svg>
-    <span>HAYDEN<em>.</em></span>
+    <img src="assets/hayden-logo-light.png" width="979" height="336" alt="Hayden Painting Solutions Ltd.">
   </a>
   <a class="nav-back" href="index.html">Back to the site</a>
 </nav>
 
+<main>
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Proposal for Ryan</p>
-    <h1><span class="dim">3,000 projects. 21 years.</span><br>Your website still says <span class="strike">Langley<svg viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 6, 110 26, 170 13 S 270 8, 316 16"/></svg></span>.</h1>
-    <p class="hero-sub">Your work is all over the South Okanagan. Search for a painter in Penticton and you&rsquo;re not there. Here is the fix, and what it costs.</p>
+    <h1><span class="dim">3,000 projects. 21 years.</span><br>Your website never names <span class="brush">Penticton<svg viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 6, 110 26, 170 13 S 270 8, 316 16"/></svg></span>.</h1>
+    <p class="hero-sub">Its title says Langley, Vancouver, Lower Mainland. You still paint there, so that stays. But search for a painter in Penticton and you&rsquo;re not there. Here is the fix, and what it costs.</p>
     <div class="cta-row">
       <a class="btn-primary" href="#options">See the three options</a>
       <a class="btn-ghost" href="#why">What we found</a>
@@ -351,18 +435,18 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
     <div class="head reveal">
       <p class="eyebrow">The problem</p>
       <h2>What Google<br>shows today.</h2>
-      <p class="lead">Four things we checked on 18 December.</p>
+      <p class="lead">Six things we checked on 24 December.</p>
     </div>
     <div class="pains">
       <article class="pain reveal">
         <div class="pain-vis">
           <span class="bignum">1<small>/4</small></span>
-          <ul class="townx" aria-label="Where a search for a painter finds Hayden Painting">
-            <li class="ok">Naramata</li><li><s>Penticton</s></li><li><s>Summerland</s></li><li><s>Peachland</s></li>
+          <ul class="townx" aria-label="Fourth on the map in Naramata. Not on page one in Penticton, Summerland or Peachland">
+            <li class="ok">Naramata &middot; 4th</li><li><s>Penticton</s><span class="sr-only"> (not on page one)</span></li><li><s>Summerland</s><span class="sr-only"> (not on page one)</span></li><li><s>Peachland</s><span class="sr-only"> (not on page one)</span></li>
           </ul>
         </div>
-        <h3>Found in one town out of four.</h3>
-        <p>Search &ldquo;painter in Naramata&rdquo; and you&rsquo;re second on the map. In the other three you&rsquo;re not on page one.</p>
+        <h3>Close in one town. Missing in three.</h3>
+        <p>Search &ldquo;painter in Naramata&rdquo; and you&rsquo;re fourth on the map, and Google only shows three. In the other three towns you&rsquo;re not on page one.</p>
       </article>
       <article class="pain reveal">
         <div class="pain-vis">
@@ -372,7 +456,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
             <div class="url">haydenpainting.ca</div>
           </div>
         </div>
-        <h3>Your website still says Langley.</h3>
+        <h3>Your site title names only the Lower Mainland.</h3>
         <p>No page in your menu names Penticton, Summerland, Peachland or Naramata.</p>
       </article>
       <article class="pain reveal">
@@ -385,7 +469,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
           </div>
         </div>
         <h3>One review on Google.</h3>
-        <p>The three painters Google shows first in Penticton have 50 to 73 each. You also have a second listing with none.</p>
+        <p>The top three painters in Penticton have 50 to 73 each. Your other 27 reviews are on Facebook, HomeStars and Yellow Pages, all tagged Langley. A second Google listing has none.</p>
       </article>
       <article class="pain reveal">
         <div class="pain-vis">
@@ -397,7 +481,27 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
           </div>
         </div>
         <h3>Quote requests may be landing in spam.</h3>
-        <p>Your domain is missing two email records. Testing the form is the first thing we do.</p>
+        <p>Your domain is missing a setting that tells inboxes your email is genuine. Testing the form is the first thing we do.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-vis">
+          <span class="bignum">54<small>/100</small></span>
+          <ul class="townx col" aria-label="What Google's check flagged: hidden from Google, no description, links Google can't read">
+            <li>Hidden from Google</li><li>No description</li><li>Unreadable links</li>
+          </ul>
+        </div>
+        <h3>Google scores your site 54 out of 100.</h3>
+        <p>That is Google&rsquo;s own SEO check. Your home page carries a setting that tells Google not to list it. Your map listing is separate.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-vis">
+          <span class="bignum">1<small>/3</small></span>
+          <ul class="townx col" aria-label="Named by ChatGPT. Not named by Gemini or by Google's AI answers">
+            <li class="ok">ChatGPT</li><li><s>Gemini</s><span class="sr-only"> (did not name you)</span></li><li><s>Google AI</s><span class="sr-only"> (did not name you)</span></li>
+          </ul>
+        </div>
+        <h3>One AI tool in three names you.</h3>
+        <p>We asked ChatGPT, Gemini and Google&rsquo;s AI for a painter in your towns. Only ChatGPT named you, last of six. Ask it about Penticton alone and you&rsquo;re gone.</p>
       </article>
     </div>
     <p class="rivals reveal"><strong>Meanwhile:</strong> CertaPro has a page for each of your four towns.</p>
@@ -429,7 +533,19 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
         <p class="note">ChatGPT, Gemini, Claude and Google&rsquo;s AI answers</p>
       </div>
     </div>
-    <p class="straight reveal"><strong>Straight talk:</strong> this is the goal, and nobody can promise an exact spot. We promise the work, and real numbers at day 90.</p>
+    <div class="promise reveal">
+      <div class="yes">
+        <h3>What we promise.</h3>
+        <ul class="checks">
+          <li><b>90 or higher out of 100</b> on Google&rsquo;s own SEO check, on every page. Today you score 54.</li>
+          <li><b>A before and after report.</b> Today&rsquo;s numbers are above. Day 90 goes right beside them.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>What nobody can promise.</h3>
+        <p>An exact spot on Google or in an AI answer. Anyone who guarantees one is guessing.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -438,7 +554,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
     <div class="head reveal">
       <p class="eyebrow">Step 1 &middot; One-time setup</p>
       <h2>Pick a setup.</h2>
-      <p class="lead">One price, paid once. <strong>50% to begin, 50% when it&rsquo;s done.</strong></p>
+      <p class="lead">One price, paid once. All three cost less than last year&rsquo;s newspaper ads. Gold is about a third. <strong>50% to begin, 50% when it&rsquo;s done.</strong> Pay by card or <span class="nb">e-transfer</span>.</p>
     </div>
     <div class="tiers">
       <article class="tier silver reveal">
@@ -453,7 +569,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
         <ul class="checks">
           <li>The demo you liked, live on haydenpainting.ca</li>
           <li>An About page with your family photos and your story</li>
-          <li>Langley wording replaced with the South Okanagan</li>
+          <li>Both regions named on the site, South Okanagan first</li>
           <li>Quote form fixed and tested</li>
           <li>Google Maps optimization</li>
           <li>Added to Bing and Apple Maps</li>
@@ -468,7 +584,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
         <span class="badge">Recommended</span>
         <h3>Gold</h3>
         <p class="aim">Get found</p>
-        <p class="price">$1,480</p>
+        <p class="price">$1,470</p>
         <p class="once">One time</p>
         <ul class="specs">
           <li><b>8</b> pages</li>
@@ -491,8 +607,8 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
           <li>Brand sheet: your logo, colours and fonts on one page, for trucks, signs and print</li>
         </ul>
         <div class="pay">
-          <a class="btn-primary" href="https://buy.stripe.com/bJe6oHaBZ4oH3Haeoa57W01">Pay $740 to get started</a>
-          <small>The other $740 when it&rsquo;s done.</small>
+          <a class="btn-primary" href="https://buy.stripe.com/3cI8wPbG308r7Xq0xk57W04">Pay $735 to get started</a>
+          <small>The other $735 when it&rsquo;s done.</small>
         </div>
       </article>
       <article class="tier platinum reveal">
@@ -508,7 +624,7 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
           <li class="carry">All 16 from Gold, plus these 5</li>
           <li>A page for each service: interior, exterior, cabinets, commercial</li>
           <li>Six write-ups of your best Okanagan jobs, with photos</li>
-          <li>Two more town pages of your choice</li>
+          <li>Two more town pages of your choice, such as Langley and Abbotsford</li>
           <li>Google ads built and ready to start. Ad spend is separate.</li>
           <li>Tracking, so you can see what brings in inquiries</li>
         </ul>
@@ -519,9 +635,10 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
       </article>
     </div>
     <ul class="facts reveal">
-      <li><strong>Paid through Stripe</strong>Your receipt will say SV Research Group. That is part of Thrive Labs.</li>
+      <li class="wide"><strong>The site is yours</strong>You own it. Your domain just points at our hosting. We run the hosting for life and never charge for it.</li>
+      <li><strong>Card or e-transfer</strong>A card receipt will say SV Research Group. That is part of Thrive Labs. Or <span class="nb">e-transfer</span> the first half to <span class="etr">mv.suhaas94@gmail.com</span>.</li>
       <li><strong>Live in about three weeks</strong>Week one, you send logins. Then we build and launch.</li>
-      <li><strong>Day 90 check</strong>Inquiries, reviews and search position, side by side with week one.</li>
+      <li><strong>Day 90 check</strong>Search position, reviews, AI answers and Google&rsquo;s score, side by side with 24 December.</li>
     </ul>
   </div>
 </section>
@@ -570,19 +687,21 @@ footer { padding: 26px 4vw 40px; text-align: center; color: var(--muted); font-s
     <p class="eyebrow">To start</p>
     <h2>Pick one.<br>Pay half.</h2>
     <div class="words">
-      <a class="silver" href="https://buy.stripe.com/fZucN56lJbR92D6a7U57W00">Silver<small>Pay $460</small></a><a class="gold" href="https://buy.stripe.com/bJe6oHaBZ4oH3Haeoa57W01">Gold<small>Pay $740</small></a><a class="platinum" href="https://buy.stripe.com/6oUeVdaBZdZh5Picg257W02">Platinum<small>Pay $990</small></a>
+      <a class="silver" href="https://buy.stripe.com/fZucN56lJbR92D6a7U57W00">Silver<small>Pay $460</small></a><a class="gold" href="https://buy.stripe.com/3cI8wPbG308r7Xq0xk57W04">Gold<small>Pay $735</small></a><a class="platinum" href="https://buy.stripe.com/6oUeVdaBZdZh5Picg257W02">Platinum<small>Pay $990</small></a>
     </div>
-    <p>Tap one to pay the first half through Stripe. Or reply to my email with the one you want. Add Upkeep or Growth any time.</p>
+    <p>Tap one to pay the first half by card, or <span class="nb">e-transfer</span> it to <span class="etr">mv.suhaas94@gmail.com</span>. You can also reply to my email with the one you want. Add Upkeep or Growth any time.</p>
     <p class="sign">Suhaas, Thrive Labs</p>
   </div>
 </section>
+</main>
 
-<footer>Prepared by Thrive Labs for Hayden Painting, December 2026. Prices in Canadian dollars, before tax. Search results as seen on Google, 18 December 2026.</footer>
+<footer>Prepared by Thrive Labs for Hayden Painting, December 2026. Prices in Canadian dollars, no tax added. Search results as seen on Google, 24 December 2026.</footer>
 
 <script>
 document.documentElement.classList.add('js');
 var nav = document.getElementById('nav');
 addEventListener('scroll', function () { nav.classList.toggle('solid', scrollY > 40); }, { passive: true });
+nav.classList.toggle('solid', scrollY > 40); /* also right after a reload part-way down the page */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

@@ -6,11 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Painters in Penticton, Naramata &amp; Summerland | Hayden Painting</title>
 <meta name="description" content="Family-run painters serving Naramata, Penticton, Summerland and Peachland since 2005. Interior, exterior, commercial and cabinet painting. Free estimates.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0c0b'/%3E%3Crect x='7' y='6' width='5' height='20' fill='%23f5f2ef'/%3E%3Crect x='20' y='6' width='5' height='20' fill='%23f5f2ef'/%3E%3Cpath d='M3 18 C 9 13, 15 20, 21 15 S 28 13, 30 15 L 30 19 C 24 23, 17 16, 11 21 S 4 22, 3 21 Z' fill='%23d91f27'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/hayden-icon-192.png">
+<link rel="apple-touch-icon" href="assets/hayden-icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hayden Painting | Painters in Naramata, Penticton and the South Okanagan">
+<meta property="og:description" content="Family run since 2005. Interior, exterior, commercial and cabinet painting. Free estimates.">
+<meta property="og:url" content="https://thrivelabs.ca/haydenpainting-demo/">
+<meta property="og:image" content="https://thrivelabs.ca/haydenpainting-demo/assets/frames/frame-0193.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
 <style>
 :root {
   --bg: #0d0c0b;
@@ -60,37 +68,129 @@ body {
 @keyframes paintstroke { 0% { stroke-dashoffset: 300; } 70%, 100% { stroke-dashoffset: 0; } }
 #loader p { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--body); font-weight: 600; }
 
-/* ---------- nav ---------- */
+/* ---------- nav: one floating glass bar ----------
+   Top of the page: clear glass over the pale sky of the hero photo, carrying Ryan's own black and red logo
+   with nothing behind it (assets/hayden-logo-clear.png: his file assets/hayden-logo.png with only the white
+   backing removed). After scrolling (nav.solid) the same bar turns to dark smoked glass and the white-lettered
+   copy fades in (assets/hayden-logo-light.png: same shapes, same two reds, only the black turned white). */
 nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  position: fixed; top: 14px; left: 3vw; right: 3vw; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 4vw; transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease), padding 0.4s var(--ease);
+  padding: 9px 9px 9px 22px; border-radius: 999px;
+  transition: top 0.45s var(--ease), padding 0.45s var(--ease), background-color 0.45s var(--ease), box-shadow 0.45s var(--ease), -webkit-backdrop-filter 0.45s var(--ease), backdrop-filter 0.45s var(--ease);
 }
-nav.solid { background: rgba(13, 12, 11, 0.9); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--border); padding: 12px 4vw; }
-.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-logo svg { display: block; }
-.nav-logo span { font-weight: 800; font-size: 17px; letter-spacing: 1px; color: var(--text); }
-.nav-logo span em { font-style: normal; color: var(--accent); }
+/* a hairline of light around the rim, brightest at two opposite corners, like light catching a glass edge */
+nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; padding: 1.2px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.16) 22%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.14) 78%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* a thin streak along the top lip */
+nav::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 1px; left: 4%; right: 40%; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55) 30%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(0.6px);
+}
+
+/* top of the page: clear glass. Saturation stays near neutral, a strong boost turns the grey sky lavender. */
+nav:not(.solid) {
+  background-color: rgba(255, 255, 255, 0);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 26%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.025) 80%, rgba(255, 255, 255, 0.22) 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1) brightness(0.99);
+  backdrop-filter: blur(10px) saturate(1.1) brightness(0.99);
+  box-shadow:
+    0 0 0 0.5px rgba(40, 36, 34, 0.30),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -9px 14px -9px rgba(60, 54, 50, 0.22),
+    inset 0 9px 12px -9px rgba(255, 255, 255, 0.9),
+    inset 14px 0 18px -14px rgba(60, 54, 50, 0.16),
+    inset -14px 0 18px -14px rgba(60, 54, 50, 0.16),
+    0 2px 4px rgba(30, 26, 24, 0.10),
+    0 16px 34px -12px rgba(30, 26, 24, 0.38);
+}
+nav:not(.solid)::before {
+  padding: 1.5px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.35) 18%, rgba(120, 112, 106, 0.30) 50%, rgba(255, 255, 255, 0.35) 82%, rgba(255, 255, 255, 1) 100%);
+}
+nav:not(.solid)::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1) 30%, rgba(255, 255, 255, 0) 100%); }
+
+/* after scrolling: the same bar in dark smoked glass, a touch higher, so page content never fights the words */
+nav.solid {
+  top: 10px; padding: 7px 7px 7px 20px;
+  background-color: rgba(10, 9, 8, 0.80);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.05) 100%),
+    linear-gradient(90deg, rgba(10, 9, 8, 0.62) 0%, rgba(10, 9, 8, 0.5) 19%, rgba(10, 9, 8, 0.12) 46%, rgba(10, 9, 8, 0) 70%);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(0.42);
+  backdrop-filter: blur(24px) saturate(1.8) brightness(0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 16px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* logo: no plate anywhere. The two copies of the artwork share one grid cell and cross-fade. */
+.nav-logo, .foot-logo { display: block; flex: none; line-height: 0; text-decoration: none; }
+.nav-logo { display: grid; }
+.nav-logo img { grid-area: 1 / 1; display: block; height: 50px; width: auto; transition: opacity 0.4s var(--ease), height 0.4s var(--ease); }
+nav.solid .nav-logo img { height: 42px; }
+.nav-logo .logo-ink { opacity: 0; }
+nav:not(.solid) .nav-logo .logo-ink { opacity: 1; }
+nav:not(.solid) .nav-logo .logo-light { opacity: 0; }
+.foot-logo img { display: block; height: 46px; width: auto; }
+
 .nav-links { display: flex; align-items: center; gap: 28px; }
-.nav-links a { color: var(--body); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; transition: color 0.3s; }
-.nav-links a:hover { color: var(--text); }
+.nav-links a { color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; transition: color 0.4s var(--ease), background-color 0.4s var(--ease), border-color 0.4s var(--ease); }
+.nav-links a:hover { color: #fff; }
 .nav-cta {
   background: var(--accent); color: #fff !important; font-weight: 600 !important;
   padding: 10px 20px; border-radius: 100px; font-size: 14px;
-  transition: transform 0.4s var(--ease), background 0.3s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px -4px rgba(217, 31, 39, 0.6);
 }
 .nav-cta:hover { background: var(--accent-hot); }
 .nav-links a.nav-proposal {
   color: #fff; font-weight: 600; padding: 9px 18px; border-radius: 100px;
-  border: 1px solid rgba(255,255,255,0.3); background: rgba(12, 10, 8, 0.55); backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .nav-links a.nav-proposal:hover { border-color: #fff; }
+/* on the clear glass the words turn to dark ink */
+nav:not(.solid) .nav-links a { color: #24201e; }
+nav:not(.solid) .nav-links a:hover { color: #000; }
+nav:not(.solid) .nav-links a.nav-phone { color: #141110; }
+nav:not(.solid) .nav-links a.nav-proposal {
+  color: #1a1715; background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(30, 26, 24, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+nav:not(.solid) .nav-links a.nav-proposal:hover { border-color: #1a1715; }
+nav:not(.solid) .nav-cta { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 3px 8px -3px rgba(120, 20, 24, 0.45); }
+
 @media (max-width: 720px) {
+  nav, nav.solid { top: 10px; left: 8px; right: 8px; padding: 6px 6px 6px 14px; }
+  nav.solid { top: 8px; }
+  nav::after { left: 34px; } /* on a short bar 4% would start the streak inside the rounded corner */
   .nav-links { gap: 8px; }
   .nav-links a:not(.nav-cta):not(.nav-proposal) { display: none; }
   .nav-links a.nav-proposal, .nav-cta { padding: 8px 11px; font-size: 12.5px; white-space: nowrap; }
-  .nav-logo span { font-size: 15px; }
+  .nav-logo img, nav.solid .nav-logo img { height: 38px; }
 }
+@media (max-width: 359px) { nav, nav.solid { left: 5px; right: 5px; padding: 5px 5px 5px 10px; } }
+/* browsers without glass support, and people who ask for less transparency, get plain solid bars */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  nav.solid { background-color: rgba(14, 12, 10, 0.94); }
+  nav:not(.solid) { background-color: rgba(238, 238, 236, 0.9); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  nav.solid { background-color: #161413; background-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  nav:not(.solid) { background-color: #ecebea; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  nav::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { nav, .nav-logo img, .nav-links a { transition: none; } }
 
 /* ---------- hero ---------- */
 .hero { height: 300vh; position: relative; }
@@ -226,7 +326,7 @@ h2 { font-size: clamp(32px, 4.5vw, 56px); font-weight: 800; line-height: 1.08; l
   background: var(--card);
 }
 .map-card .map-img-holder { position: relative; }
-.map-card img { display: block; width: 100%; filter: grayscale(1) brightness(0.5) contrast(1.05); }
+.map-card img { display: block; width: 100%; height: auto; filter: grayscale(1) brightness(0.5) contrast(1.05); }
 .map-card .dot {
   position: absolute; width: 9px; height: 9px; border-radius: 50%;
   background: var(--accent-hot); transform: translate(-50%, -50%) scale(0);
@@ -268,23 +368,64 @@ h2 { font-size: clamp(32px, 4.5vw, 56px); font-weight: 800; line-height: 1.08; l
 .svc-quote { border-left: 2px solid var(--accent); padding-left: 14px; font-size: 13.5px; color: #97918a; font-style: italic; line-height: 1.55; }
 .svc-quote cite { display: block; margin-top: 8px; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-hot); font-weight: 600; }
 
-/* ---------- marquee ---------- */
-.marquee-band { background: var(--accent); padding: 20px 0; overflow: hidden; transform: rotate(-1.2deg) scale(1.02); margin: 40px 0; }
-.marquee-track { display: flex; white-space: nowrap; will-change: transform; }
-.marquee-content { display: flex; align-items: center; gap: 0; padding-right: 0; }
-.marquee-content span {
-  font-weight: 900; font-size: 26px; letter-spacing: 2px; color: #fff; text-transform: uppercase;
-  display: inline-flex; align-items: center;
+/* ---------- paint band: the towns, rolled across the wall ----------
+   Row one is a fresh coat of red with the four Okanagan towns. Row two is the bare wall with the
+   Lower Mainland. The rough edge and the brush streaks are two small baked SVG tiles (--pb-edge is
+   used as a mask, --pb-streak as a background), so nothing is filtered or redrawn while it moves. */
+.paintband {
+  --fs: clamp(50px, 8.2vw, 108px);
+  --pb-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='18' viewBox='0 0 720 18'%3E%3Cpath d='M0,18 L0,11.0 L0.0,11.0 L6.0,5.9 L9.9,9.3 L15.9,9.0 L24.4,5.7 L29.4,9.0 L34.4,8.0 L42.7,8.8 L46.5,8.2 L51.7,15.6 L54.9,11.9 L59.9,6.4 L64.3,10.3 L72.2,11.9 L79.4,12.3 L87.8,13.1 L93.1,11.5 L99.9,11.7 L108.5,12.1 L113.0,12.6 L118.3,11.4 L126.2,6.5 L130.7,9.3 L139.0,7.3 L143.4,10.8 L148.2,11.3 L154.5,5.7 L158.8,9.7 L164.9,10.1 L172.6,9.0 L177.7,8.6 L182.3,9.7 L187.1,10.8 L193.8,11.5 L201.6,6.0 L206.2,11.4 L210.9,12.6 L219.5,16.1 L222.8,9.8 L227.0,8.3 L234.2,8.2 L240.1,15.2 L242.6,11.8 L248.5,12.1 L253.0,11.5 L259.6,10.5 L266.6,11.7 L274.0,10.9 L281.9,9.7 L286.7,10.6 L293.9,10.0 L300.4,8.8 L307.1,8.0 L315.4,8.0 L320.7,6.0 L324.7,11.7 L328.6,11.9 L333.8,5.9 L337.5,11.5 L342.8,10.7 L350.0,9.4 L356.8,10.2 L365.4,11.1 L374.3,9.9 L381.3,9.1 L384.9,8.6 L390.5,8.2 L397.0,9.4 L405.6,9.4 L412.5,9.7 L417.7,9.1 L421.8,8.9 L427.4,15.4 L429.7,11.3 L438.1,11.9 L443.4,13.1 L447.4,11.6 L454.9,12.3 L460.9,11.6 L465.0,11.3 L468.6,12.7 L472.4,13.5 L476.8,15.3 L478.4,11.9 L483.2,11.8 L488.8,10.4 L497.2,10.1 L506.0,11.1 L514.4,12.2 L519.5,16.2 L522.8,10.6 L530.7,9.6 L535.8,7.1 L539.2,9.1 L543.8,8.1 L548.7,9.4 L554.3,8.9 L558.6,8.0 L567.6,9.1 L573.9,8.0 L579.8,8.0 L586.0,8.0 L590.7,8.0 L595.9,7.2 L598.2,10.9 L602.4,12.2 L608.5,12.2 L617.2,11.7 L625.9,10.8 L632.3,10.8 L635.9,10.2 L640.1,10.3 L646.9,11.0 L653.4,11.1 L657.4,10.0 L662.7,8.4 L667.9,8.1 L673.0,9.0 L681.5,10.0 L686.9,11.0 L692.7,12.1 L699.2,11.9 L707.3,11.5 L714.5,5.8 L720,11.0 L720,18 Z'/%3E%3Crect x='324.8' y='6.2' width='44.3' height='1' rx='.6' fill-opacity='0.51'/%3E%3Crect x='381.3' y='3.4' width='39.0' height='1' rx='.6' fill-opacity='0.47'/%3E%3Crect x='598.2' y='3.8' width='56.9' height='1' rx='.6' fill-opacity='0.50'/%3E%3Crect x='67.2' y='2.1' width='47.9' height='1' rx='.6' fill-opacity='0.89'/%3E%3Crect x='270.1' y='1.2' width='36.0' height='1' rx='.6' fill-opacity='0.41'/%3E%3Crect x='315.3' y='1.5' width='46.2' height='1.8' rx='.6' fill-opacity='0.84'/%3E%3Crect x='167.3' y='3.4' width='51.8' height='1' rx='.6' fill-opacity='0.46'/%3E%3Crect x='73.7' y='6.8' width='59.6' height='1.4' rx='.6' fill-opacity='0.58'/%3E%3Crect x='226.7' y='7.1' width='23.4' height='1' rx='.6' fill-opacity='0.43'/%3E%3Crect x='615.6' y='1.5' width='38.9' height='1' rx='.6' fill-opacity='0.57'/%3E%3Crect x='466.2' y='3.3' width='14.4' height='1.4' rx='.6' fill-opacity='0.40'/%3E%3Crect x='147.3' y='2.8' width='52.3' height='1' rx='.6' fill-opacity='0.95'/%3E%3Crect x='409.5' y='4.4' width='22.6' height='1' rx='.6' fill-opacity='0.49'/%3E%3Crect x='523.8' y='2.8' width='61.2' height='1.8' rx='.6' fill-opacity='0.65'/%3E%3Crect x='442.4' y='2.4' width='26.5' height='1' rx='.6' fill-opacity='0.50'/%3E%3Crect x='52.9' y='7.1' width='27.1' height='1.4' rx='.6' fill-opacity='0.93'/%3E%3Crect x='99.5' y='1.3' width='59.1' height='1.4' rx='.6' fill-opacity='0.87'/%3E%3Crect x='92.1' y='2.3' width='39.6' height='1' rx='.6' fill-opacity='0.54'/%3E%3Crect x='123.6' y='2.0' width='59.9' height='1' rx='.6' fill-opacity='0.56'/%3E%3Crect x='618.3' y='7.2' width='44.5' height='1.8' rx='.6' fill-opacity='0.67'/%3E%3C/svg%3E");
+  --pb-streak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='120' viewBox='0 0 960 120' preserveAspectRatio='none'%3E%3Crect x='309' y='78.9' width='142' height='1' rx='1' fill='black' fill-opacity='0.055'/%3E%3Crect x='753' y='78.4' width='96' height='2' rx='1' fill='black' fill-opacity='0.036'/%3E%3Crect x='827' y='48.2' width='292' height='1' rx='1' fill='black' fill-opacity='0.056'/%3E%3Crect x='641' y='18.0' width='113' height='1' rx='1' fill='white' fill-opacity='0.049'/%3E%3Crect x='877' y='43.7' width='488' height='1' rx='1' fill='black' fill-opacity='0.036'/%3E%3Crect x='565' y='30.1' width='162' height='1' rx='1' fill='black' fill-opacity='0.099'/%3E%3Crect x='586' y='57.6' width='382' height='2' rx='1' fill='white' fill-opacity='0.082'/%3E%3Crect x='653' y='39.8' width='202' height='1.5' rx='1' fill='white' fill-opacity='0.048'/%3E%3Crect x='91' y='32.1' width='305' height='3' rx='1' fill='white' fill-opacity='0.074'/%3E%3Crect x='750' y='38.4' width='393' height='3' rx='1' fill='black' fill-opacity='0.052'/%3E%3Crect x='732' y='106.7' width='518' height='1.5' rx='1' fill='white' fill-opacity='0.037'/%3E%3Crect x='859' y='59.0' width='395' height='1' rx='1' fill='black' fill-opacity='0.079'/%3E%3Crect x='321' y='51.5' width='345' height='1' rx='1' fill='white' fill-opacity='0.076'/%3E%3Crect x='460' y='103.9' width='551' height='1' rx='1' fill='white' fill-opacity='0.071'/%3E%3Crect x='715' y='14.6' width='326' height='1' rx='1' fill='black' fill-opacity='0.099'/%3E%3Crect x='59' y='20.3' width='484' height='1' rx='1' fill='black' fill-opacity='0.059'/%3E%3Crect x='294' y='82.3' width='515' height='2' rx='1' fill='black' fill-opacity='0.050'/%3E%3Crect x='21' y='15.4' width='429' height='2' rx='1' fill='black' fill-opacity='0.059'/%3E%3Crect x='505' y='7.9' width='470' height='1.5' rx='1' fill='white' fill-opacity='0.053'/%3E%3Crect x='584' y='57.0' width='285' height='1' rx='1' fill='white' fill-opacity='0.033'/%3E%3Crect x='139' y='47.5' width='159' height='1' rx='1' fill='white' fill-opacity='0.084'/%3E%3Crect x='311' y='62.0' width='368' height='3' rx='1' fill='black' fill-opacity='0.046'/%3E%3Crect x='367' y='53.0' width='384' height='1' rx='1' fill='white' fill-opacity='0.051'/%3E%3Crect x='393' y='99.6' width='220' height='1' rx='1' fill='white' fill-opacity='0.073'/%3E%3Crect x='472' y='101.7' width='167' height='1.5' rx='1' fill='white' fill-opacity='0.072'/%3E%3Crect x='51' y='41.0' width='538' height='3' rx='1' fill='white' fill-opacity='0.036'/%3E%3Crect x='293' y='33.8' width='322' height='3' rx='1' fill='white' fill-opacity='0.084'/%3E%3Crect x='36' y='14.0' width='415' height='1' rx='1' fill='black' fill-opacity='0.092'/%3E%3Crect x='576' y='37.7' width='294' height='1' rx='1' fill='white' fill-opacity='0.064'/%3E%3Crect x='679' y='112.0' width='274' height='1.5' rx='1' fill='white' fill-opacity='0.032'/%3E%3Crect x='487' y='92.2' width='559' height='1' rx='1' fill='white' fill-opacity='0.045'/%3E%3Crect x='243' y='22.4' width='226' height='1' rx='1' fill='black' fill-opacity='0.080'/%3E%3Crect x='678' y='34.4' width='535' height='2' rx='1' fill='black' fill-opacity='0.086'/%3E%3Crect x='222' y='45.3' width='139' height='1' rx='1' fill='black' fill-opacity='0.072'/%3E%3C/svg%3E");
+  position: relative; margin: clamp(64px, 9vw, 120px) 0; transform: rotate(-1.6deg) scale(1.03);
 }
-.marquee-content svg { margin: 0 22px; flex: none; }
+.pb-coat {
+  position: relative; z-index: 1;
+  background: var(--pb-streak) 0 0 / 960px 100% repeat-x, linear-gradient(180deg, #e0242c 0%, var(--accent) 46%, #b9141b 100%);
+  /* The coat rolls on from the left the first time it comes into view (the script adds .pb-wait, then removes it). */
+  clip-path: inset(-48px 0 -48px 0); transition: clip-path 1.15s cubic-bezier(.6, 0, .15, 1);
+}
+.pb-wait .pb-coat { clip-path: inset(-48px 100% -48px 0); }
+.pb-wall { transition: opacity 0.7s ease 0.6s; }
+.pb-wait .pb-wall { opacity: 0; }
+.pb-coat::before, .pb-coat::after {
+  content: ""; position: absolute; left: 0; right: 0; height: calc(var(--fs) * 0.2); pointer-events: none;
+  -webkit-mask-image: var(--pb-edge); mask-image: var(--pb-edge);
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+  -webkit-mask-size: calc(var(--fs) * 8) 100%; mask-size: calc(var(--fs) * 8) 100%;
+}
+.pb-coat::before { bottom: calc(100% - 1px); background: #e0242c; }
+.pb-coat::after {
+  top: calc(100% - 1px); background: #b9141b; transform: scaleY(-1);
+  -webkit-mask-position: calc(var(--fs) * -3.1) 0; mask-position: calc(var(--fs) * -3.1) 0;
+}
+.pb-clip { overflow: hidden; }
+.pb-coat .pb-clip { padding: calc(var(--fs) * 0.17) 0 calc(var(--fs) * 0.15); }
+.pb-track { display: flex; width: max-content; will-change: transform; }
+.pb-group { display: flex; align-items: center; flex: none; }
+.pb-name { font-weight: 900; font-size: var(--fs); line-height: 1; letter-spacing: -0.015em; text-transform: uppercase; white-space: nowrap; color: #fff; }
+.pb-dab { flex: none; width: calc(var(--fs) * 0.2); height: calc(var(--fs) * 0.2); margin: 0 calc(var(--fs) * 0.3); background: var(--bg); border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%; }
+.pb-group .pb-dab:nth-of-type(even) { transform: rotate(70deg) scale(0.86); }
+.pb-tag {
+  flex: none; margin-right: calc(var(--fs) * 0.3); padding: 0.75em 1.15em 0.7em; border: 1.5px solid currentColor; border-radius: 100px;
+  font-family: 'JetBrains Mono', monospace; font-size: clamp(10px, 1vw, 13px); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: #fff;
+}
+.pb-coat .pb-name { text-shadow: 0 0.035em 0 rgba(110, 8, 14, 0.45); }
+.pb-wall { --fs: clamp(30px, 4.7vw, 62px); }
+.pb-wall .pb-clip { padding: calc(var(--fs) * 0.62) 0 calc(var(--fs) * 0.2); }
+.pb-wall .pb-name { color: var(--text); }
+.pb-wall .pb-dab { background: var(--accent); }
+.pb-wall .pb-tag { color: var(--accent-hot); }
+/* The second band: one slimmer coat laid across the bottom edge of the hero, leaning the other way,
+   with what Hayden paints. It sits above the sections either side of it (they are z-index 2). */
+.paintband-hero { --fs: clamp(26px, 3.9vw, 52px); z-index: 3; margin: calc(var(--fs) * -0.66) 0 0; transform: rotate(1.3deg) scale(1.03); }
 
 /* ---------- why ---------- */
 .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 52px; }
 @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
 .why-cell { background: var(--bg); padding: 30px 28px; transition: background 0.4s var(--ease); }
 .why-cell:hover { background: var(--card); }
-.why-cell h4 { display: flex; align-items: center; gap: 11px; font-size: 16.5px; font-weight: 700; margin-bottom: 9px; }
-.why-cell h4 svg { color: var(--accent-hot); flex: none; }
+.why-cell h3 { display: flex; align-items: center; gap: 11px; font-size: 16.5px; font-weight: 700; margin-bottom: 9px; }
+.why-cell h3 svg { color: var(--accent-hot); flex: none; }
 .why-cell p { font-size: 14px; color: var(--body); }
 
 /* ---------- contact ---------- */
@@ -306,7 +447,8 @@ h2 { font-size: clamp(32px, 4.5vw, 56px); font-weight: 800; line-height: 1.08; l
 
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--border); padding: 34px 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-footer p { font-size: 13px; color: var(--muted); }
+footer .foot-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; }
+footer p { font-size: 13px; color: #8f8880; }
 footer .foot-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 footer a { color: var(--body); text-decoration: none; font-size: 13px; transition: color 0.3s; }
 footer a:hover { color: var(--text); }
@@ -356,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
 .quote-form .opt { font-style: normal; font-weight: 400; color: #8f8880; }
 .quote-form input, .quote-form select, .quote-form textarea {
   font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; padding: 12px 14px; width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 10px; padding: 12px 14px; width: 100%;
   color-scheme: dark;
 }
 .quote-form textarea { resize: vertical; min-height: 84px; }
@@ -378,6 +520,46 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
 .job-tile figcaption { font-size: 14px; font-weight: 600; color: var(--text); padding: 12px 16px; }
 .ba-sub { font-size: 20px; font-weight: 700; margin-top: 56px; }
 .ba-sub + .ba-frame { margin-top: 20px; }
+
+/* ---------- screen-reader-only text ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- nav on portrait tablets and very small phones ---------- */
+@media (max-width: 860px) { .nav-links a:not(.nav-cta):not(.nav-proposal) { display: none; } }
+@media (max-width: 359px) {
+  .nav-logo img, nav.solid .nav-logo img { height: 32px; }
+  .nav-links a.nav-proposal, .nav-cta { padding: 7px 9px; font-size: 12px; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 1.5px; }
+}
+
+/* ---------- sliders: visible keyboard focus ---------- */
+.ba-frame:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
+
+/* ---------- small phones: keep long values inside their card ---------- */
+.contact-card > span { min-width: 0; }
+.contact-card .cc-value { overflow-wrap: anywhere; }
+
+/* ---------- iOS Safari: keep the scroll hint above the bottom toolbar ---------- */
+@supports (height: 100svh) { .scroll-hint { bottom: calc(30px + 100vh - 100svh); } }
+
+/* ---------- if the animation library fails to load: a plain, fully visible page ---------- */
+.no-gsap #loader { display: none; }
+.no-gsap .fade-up { opacity: 1; transform: none; }
+.no-gsap .hero { height: 100vh; }
+.no-gsap #heroCanvas { width: 100%; height: 100%; background: url("assets/frames/frame-0193.jpg") center top / cover no-repeat; }
+.no-gsap .map-legend .big-num { display: none; }
+.no-gsap .ba-clip { clip-path: inset(0 50% 0 0); }
+.no-gsap .ba-handle { left: 50%; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { opacity: 1 !important; transform: none !important; }
+  .loader-stroke path { animation: none; stroke-dashoffset: 0; }
+  .scroll-hint svg, .map-card .dot.pulse, .map-tag .live { animation: none; }
+  .odo .strip { transition: none; }
+  .pb-coat, .pb-wall { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -395,13 +577,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
 
 <!-- NAV -->
 <nav id="nav">
-  <a class="nav-logo" href="#top" aria-label="Hayden Painting Solutions">
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="7" y="4" width="5" height="24" fill="#f5f2ef"/>
-      <rect x="20" y="4" width="5" height="24" fill="#f5f2ef"/>
-      <path d="M2 17 C 8 12, 14 19, 20 14 S 28 12, 30 14 L 30 18 C 24 22, 17 15, 11 20 S 4 21, 2 20 Z" fill="#d91f27"/>
-    </svg>
-    <span>HAYDEN<em>.</em></span>
+  <a class="nav-logo" href="#top" aria-label="Hayden Painting Solutions, back to top">
+    <img class="logo-ink" src="assets/hayden-logo-clear.png" width="979" height="336" alt="Hayden Painting Solutions Ltd.">
+    <img class="logo-light" src="assets/hayden-logo-light.png" width="979" height="336" alt="" aria-hidden="true">
   </a>
   <div class="nav-links">
     <a href="#transform">Our work</a>
@@ -413,6 +591,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
   </div>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-sticky">
@@ -431,7 +610,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
           Call 250.460.1024
         </a>
       </div>
-      <span class="hero-note">Also in Summerland, Peachland and Kaleden</span>
+      <span class="hero-note">Also in Summerland and Peachland<span class="wide-only"> &middot; </span><br class="narrow-only">Plus a crew in Vancouver</span>
     </div>
     <span class="scroll-hint">
       Scroll to repaint
@@ -439,6 +618,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
     </span>
   </div>
 </section>
+
+<!-- PAINT BAND under the hero: what we paint. Screen readers get the sentence, the moving row is decoration. -->
+<div class="paintband paintband-hero">
+  <p class="sr-only">Hayden Painting paints interiors, exteriors, commercial spaces and cabinets. Family run since 2005. Estimates are free.</p>
+  <div class="pb-coat" aria-hidden="true">
+    <div class="pb-clip">
+      <div class="pb-track" data-dir="1">
+        <div class="pb-group">
+          <span class="pb-tag">What we paint</span>
+          <span class="pb-name">Interior</span><i class="pb-dab"></i>
+          <span class="pb-name">Exterior</span><i class="pb-dab"></i>
+          <span class="pb-name">Commercial</span><i class="pb-dab"></i>
+          <span class="pb-name">Cabinets</span><i class="pb-dab"></i>
+          <span class="pb-tag">Family run since 2005</span>
+          <span class="pb-name">Free estimates</span><i class="pb-dab"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- BEFORE / AFTER -->
 <section class="ba-section" id="transform">
@@ -453,9 +652,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
     </div>
     <h3 class="ba-sub fade-up">Drag to see a before and after</h3>
     <div class="ba-frame fade-up" id="baFrame">
-      <img src="assets/ba-after.jpg" alt="A two-storey home with fresh blue paint and white trim">
+      <img src="assets/ba-after.jpg" loading="lazy" decoding="async" alt="Illustration: a two-storey home with fresh blue paint and white trim">
       <div class="ba-clip" id="baClip">
-        <img src="assets/ba-before.jpg" alt="The same home with faded, weathered paint">
+        <img src="assets/ba-before.jpg" loading="lazy" decoding="async" alt="Illustration: the same home with faded, weathered paint">
       </div>
       <div class="ba-handle" id="baHandle">
         <div class="ba-knob">
@@ -473,19 +672,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
 <section class="stats">
   <div class="wrap">
     <div class="stat fade-up">
-      <div class="odo" data-value="3000"><span class="digits"></span><span class="suffix">+</span></div>
+      <div class="odo" data-value="3,000"><span class="sr-only">3,000+</span><span class="digits" aria-hidden="true"></span><span class="suffix" aria-hidden="true">+</span></div>
       <div class="stat-label">Projects completed</div>
     </div>
     <div class="stat fade-up">
-      <div class="odo" data-value="21"><span class="digits"></span><span class="suffix">yrs</span></div>
+      <div class="odo" data-value="21"><span class="sr-only">21 years</span><span class="digits" aria-hidden="true"></span><span class="suffix" aria-hidden="true">yrs</span></div>
       <div class="stat-label">Family run since 2005</div>
     </div>
     <div class="stat fade-up">
-      <div class="odo" data-value="5"><span class="digits"></span><span class="suffix">towns</span></div>
+      <div class="odo" data-value="4"><span class="sr-only">4 towns</span><span class="digits" aria-hidden="true"></span><span class="suffix" aria-hidden="true">towns</span></div>
       <div class="stat-label">Served in the Okanagan</div>
     </div>
     <div class="stat fade-up">
-      <div class="odo" data-value="2"><span class="digits"></span><span class="suffix">yr</span></div>
+      <div class="odo" data-value="2"><span class="sr-only">2-year</span><span class="digits" aria-hidden="true"></span><span class="suffix" aria-hidden="true">yr</span></div>
       <div class="stat-label">Craftsmanship warranty</div>
     </div>
   </div>
@@ -508,7 +707,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
         <div class="eyebrow fade-up">About us</div>
         <h2 class="fade-up">Family owned and operated since 2005.</h2>
         <p class="lede fade-up">Hayden Painting is a family business. Ryan and his wife run it together.</p>
-        <p class="lede fade-up">We spent years painting homes and businesses across the Lower Mainland. Today we&rsquo;re based in Naramata and paint in Penticton, Summerland, Peachland and Kaleden.</p>
+        <p class="lede fade-up">We&rsquo;re based in Naramata and paint in Penticton, Summerland and Peachland. We have a crew in the Lower Mainland too, painting from Vancouver to Abbotsford.</p>
         <p class="lede fade-up">We&rsquo;re busy all year, not only in summer, and we work around you: tight timelines, evenings and weekends. Most of our work comes from referrals and satisfied customers.</p>
         <div class="placeholder-note fade-up">
           <b>Placeholder</b>
@@ -524,12 +723,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
   <div class="wrap">
     <div class="eyebrow fade-up">Where we&rsquo;ve painted</div>
     <h2 class="fade-up">Every dot is a<br>finished project.</h2>
-    <p class="lede fade-up">Naramata, Penticton, Summerland and Kaleden, and before that, years of work from Vancouver to Chilliwack. Homes, offices, breweries and more.</p>
+    <p class="lede fade-up">Naramata, Penticton, Summerland and Peachland, plus the Lower Mainland from Vancouver to Abbotsford. Homes, offices, breweries and more.</p>
     <div class="map-grid">
       <div class="map-row2">
         <div class="map-card fade-up">
           <div class="map-img-holder" id="mapOK">
-            <img src="assets/map-okanagan.png" alt="Map of completed Hayden Painting projects across the South Okanagan">
+            <img src="assets/map-okanagan.png" width="1020" height="1536" loading="lazy" decoding="async" alt="Map of completed Hayden Painting projects across the South Okanagan">
           </div>
           <span class="map-tag"><span class="live"></span> South Okanagan</span>
         </div>
@@ -537,13 +736,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
           <div class="big-num"><b id="dotCount">0</b> <span style="font-size:0.45em;font-weight:800;color:var(--body);">mapped locations</span></div>
           <p class="legend-copy">&hellip;and plenty more that never made the map. Over <b style="color:var(--text);">3,000 projects</b> in all.</p>
           <div class="region-chips">
-            <span>Naramata</span><span>Penticton</span><span>Summerland</span><span>Peachland</span><span>Kaleden</span><span>Vancouver</span><span>Burnaby</span><span>Surrey</span><span>Langley</span><span>Abbotsford</span><span>Chilliwack</span><span>Richmond</span><span>Coquitlam</span>
+            <span>Naramata</span><span>Penticton</span><span>Summerland</span><span>Peachland</span><span>Vancouver</span><span>Burnaby</span><span>Surrey</span><span>Langley</span><span>Abbotsford</span><span>Chilliwack</span><span>Richmond</span><span>Coquitlam</span>
           </div>
         </div>
       </div>
       <div class="map-card fade-up">
         <div class="map-img-holder" id="mapLM">
-          <img src="assets/map-lower-mainland.jpg" alt="Map of completed Hayden Painting projects across the Lower Mainland">
+          <img src="assets/map-lower-mainland.jpg" width="1011" height="463" loading="lazy" decoding="async" alt="Map of completed Hayden Painting projects across the Lower Mainland">
         </div>
         <span class="map-tag"><span class="live"></span> Lower Mainland &amp; Fraser Valley</span>
       </div>
@@ -563,7 +762,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
         </div>
         <h3>Interior Painting</h3>
         <p>Walls, ceilings and trim, done with as little disruption to your home as we can manage. Premium interior paint on every job.</p>
-        <div class="svc-quote">&ldquo;While we were away visiting our kids, they came in and transformed the upstairs giving us that &ldquo;New House&rdquo; feeling when we arrived back home. Nothing but professionals, and we would highly recommend this company to any of our family and friends.&rdquo;<cite>Paul &amp; Denise Mend</cite></div>
+        <div class="svc-quote">&ldquo;While we were away visiting our kids, they came in and transformed the upstairs giving us that &lsquo;New House&rsquo; feeling when we arrived back home. Nothing but professionals, and we would highly recommend this company to any of our family and friends.&rdquo;<cite>Paul &amp; Denise Mend</cite></div>
       </div>
       <div class="svc-card fade-up">
         <div class="svc-icon">
@@ -598,13 +797,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
   <div class="wrap" style="padding-top: 0;">
     <div class="eyebrow fade-up">Fresh from the spray shop</div>
     <h2 class="fade-up">Kitchen cabinets,<br>sprayed in our shop.</h2>
-    <p class="lede fade-up">Doors and drawers come off to our spray shop, then go back on with the hinges and hardware. Drag a slider to compare.</p>
+    <p class="lede fade-up">Drag a slider to see what a new finish does for a kitchen.</p>
     <div class="cab-grid">
       <div>
         <div class="ba-frame portrait fade-up">
-          <img src="assets/cab2-after.jpg" alt="Real Hayden client kitchen after cabinets refinished bright white">
+          <img src="assets/cab2-after.jpg" loading="lazy" decoding="async" alt="Real Hayden client kitchen after cabinets refinished bright white">
           <div class="ba-clip">
-            <img src="assets/cab2-before.jpg" alt="Real Hayden client kitchen with warm greige shaker cabinets before refinishing">
+            <img src="assets/cab2-before.jpg" loading="lazy" decoding="async" alt="Real Hayden client kitchen with warm greige shaker cabinets before refinishing">
           </div>
           <div class="ba-handle">
             <div class="ba-knob">
@@ -618,9 +817,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
       </div>
       <div>
         <div class="ba-frame fade-up">
-          <img src="assets/cab-after.jpg" alt="Illustration of kitchen cabinets after spray refinishing in white">
+          <img src="assets/cab-after.jpg" loading="lazy" decoding="async" alt="Illustration of kitchen cabinets after spray refinishing in white">
           <div class="ba-clip">
-            <img src="assets/cab-before.jpg" alt="Illustration of dated honey-oak kitchen cabinets before refinishing">
+            <img src="assets/cab-before.jpg" loading="lazy" decoding="async" alt="Illustration of dated honey-oak kitchen cabinets before refinishing">
           </div>
           <div class="ba-handle">
             <div class="ba-knob">
@@ -636,15 +835,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
           <span>Crisp white</span><span>Navy</span><span>Sage</span><span>Charcoal</span><span>Custom colour</span>
         </div>
         <a class="btn-primary magnetic fade-up" href="#contact" data-job="Cabinets" style="margin-top: 26px;">
-          Get a cabinet quote
+          Get a cabinet estimate
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </div>
     </div>
     <div class="ba-frame fade-up" style="margin-top: 48px;">
-      <img src="assets/cab3-after.jpg" alt="Illustration of a shaker kitchen after the cabinets are sprayed white">
+      <img src="assets/cab3-after.jpg" loading="lazy" decoding="async" alt="Illustration of a shaker kitchen after the cabinets are sprayed white">
       <div class="ba-clip">
-        <img src="assets/cab3-before.jpg" alt="Illustration of the same shaker kitchen in warm greige before refinishing">
+        <img src="assets/cab3-before.jpg" loading="lazy" decoding="async" alt="Illustration of the same shaker kitchen in warm greige before refinishing">
       </div>
       <div class="ba-handle">
         <div class="ba-knob">
@@ -658,10 +857,37 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-band" id="marquee">
-  <div class="marquee-track" id="marqueeTrack">
-    <div class="marquee-content" id="marqueeContent"></div>
+<!-- PAINT BAND: where we work. Screen readers get the sentence, the moving rows are decoration. -->
+<div class="paintband" id="marquee">
+  <p class="sr-only">We paint in Naramata, Penticton, Summerland and Peachland in the South Okanagan, and across the Lower Mainland: Vancouver, Burnaby, Richmond, Surrey, Coquitlam, Langley and Abbotsford.</p>
+  <div class="pb-coat" aria-hidden="true">
+    <div class="pb-clip">
+      <div class="pb-track" data-dir="-1">
+        <div class="pb-group">
+          <span class="pb-tag">South Okanagan</span>
+          <span class="pb-name">Naramata</span><i class="pb-dab"></i>
+          <span class="pb-name">Penticton</span><i class="pb-dab"></i>
+          <span class="pb-name">Summerland</span><i class="pb-dab"></i>
+          <span class="pb-name">Peachland</span><i class="pb-dab"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pb-wall" aria-hidden="true">
+    <div class="pb-clip">
+      <div class="pb-track" data-dir="1">
+        <div class="pb-group">
+          <span class="pb-tag">Lower Mainland</span>
+          <span class="pb-name">Vancouver</span><i class="pb-dab"></i>
+          <span class="pb-name">Burnaby</span><i class="pb-dab"></i>
+          <span class="pb-name">Richmond</span><i class="pb-dab"></i>
+          <span class="pb-name">Surrey</span><i class="pb-dab"></i>
+          <span class="pb-name">Coquitlam</span><i class="pb-dab"></i>
+          <span class="pb-name">Langley</span><i class="pb-dab"></i>
+          <span class="pb-name">Abbotsford</span><i class="pb-dab"></i>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -670,29 +896,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
   <div class="wrap">
     <div class="eyebrow fade-up">Why Hayden</div>
     <h2 class="fade-up">Why people<br>recommend us.</h2>
-    <div class="why-grid">
-      <div class="why-cell fade-up">
-        <h4><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8l6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8Z"/></svg>Premium Paint Only</h4>
+    <div class="why-grid fade-up">
+      <div class="why-cell">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8l6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8Z"/></svg>Premium Paint Only</h3>
         <p>Premium products on every job, so the finish looks sharp on day one and holds up for years.</p>
       </div>
-      <div class="why-cell fade-up">
-        <h4><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% Satisfaction</h4>
+      <div class="why-cell">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% Satisfaction</h3>
         <p>We don&rsquo;t take payment until you&rsquo;re satisfied with the work.</p>
       </div>
-      <div class="why-cell fade-up">
-        <h4><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>2-Year Warranty</h4>
+      <div class="why-cell">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>2-Year Warranty</h3>
         <p>Every paint application is backed by a 2-year craftsmanship warranty.</p>
       </div>
-      <div class="why-cell fade-up">
-        <h4><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3Z"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>Free Estimates</h4>
+      <div class="why-cell">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3Z"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>Free Estimates</h3>
         <p>Estimates are free. Call the office or send the form and we&rsquo;ll get back to you.</p>
       </div>
-      <div class="why-cell fade-up">
-        <h4><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>A+ BBB Rated</h4>
+      <div class="why-cell">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>A+ BBB Rated</h3>
         <p>Rated A+ with the Better Business Bureau.</p>
       </div>
-      <div class="why-cell fade-up">
-        <h4><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg>3,000+ Projects</h4>
+      <div class="why-cell">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg>3,000+ Projects</h3>
         <p>Over 3,000 jobs since 2005, in the South Okanagan and the Lower Mainland.</p>
       </div>
     </div>
@@ -708,8 +934,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
       <p class="lede fade-up" style="margin-bottom: 26px;">Tell us about the job and we&rsquo;ll get back to you to set up your free estimate. Prefer to talk? Call the office at <a href="tel:+12504601024">250.460.1024</a>.</p>
       <form class="quote-form fade-up" id="quoteForm" novalidate>
         <div class="qf-row">
-          <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
-          <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+          <label><span>Name</span><input type="text" name="name" autocomplete="name" aria-describedby="qfError" required></label>
+          <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="qfError" required></label>
         </div>
         <div class="qf-row">
           <label><span>Town</span>
@@ -718,7 +944,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
               <option>Penticton</option>
               <option>Summerland</option>
               <option>Peachland</option>
-              <option>Kaleden</option>
+              <option>Lower Mainland</option>
               <option>Somewhere else</option>
             </select>
           </label>
@@ -746,7 +972,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
         <span>Demo only: nothing was sent. On the live site this goes straight to the office inbox, and we call you back to set up your estimate.</span>
       </div>
       <div class="hours fade-up">
-        <b>Hours</b> &nbsp;Mon&ndash;Fri 7:00&ndash;6:00 &nbsp;&bull;&nbsp; Sat 7:00&ndash;5:00 &nbsp;&bull;&nbsp; Sun closed
+        <b>Hours</b> &nbsp;Mon&ndash;Fri 7 am&ndash;6 pm &nbsp;&bull;&nbsp; Sat 7 am&ndash;5 pm &nbsp;&bull;&nbsp; Sun closed
       </div>
     </div>
     <div class="contact-cards">
@@ -756,7 +982,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
       </a>
       <a class="contact-card fade-up" href="tel:+17782290236">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        <span><span class="cc-label">Lower Mainland</span><br><span class="cc-value">778.229.0236</span></span>
+        <span><span class="cc-label">Lower Mainland crew</span><br><span class="cc-value">778.229.0236</span></span>
       </a>
       <a class="contact-card fade-up" href="mailto:service@haydenpainting.ca">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -766,9 +992,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <p>&copy; 2026 Hayden Painting Ltd. &middot; Naramata, BC &middot; Serving the South Okanagan and the Lower Mainland</p>
+  <div class="foot-brand">
+    <span class="foot-logo"><img src="assets/hayden-logo-light.png" width="979" height="336" alt="Hayden Painting Solutions Ltd." loading="lazy"></span>
+    <p>&copy; 2026 Hayden Painting Ltd. &middot; Naramata, BC &middot; Serving the South Okanagan and the Lower Mainland</p>
+  </div>
   <div class="foot-links">
     <a href="https://www.instagram.com/haydenpaintingsolutions/" rel="noopener">Instagram</a>
     <a href="https://www.facebook.com/haydenpainting.ca/" rel="noopener">Facebook</a>
@@ -778,8 +1008,111 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script>
+/* If the animation library did not load (weak signal, a content blocker), show the page as plain
+   content instead of leaving the loader up. The main script further down stops at its first line then. */
+if (!window.gsap || !window.ScrollTrigger) {
+  document.documentElement.classList.add('no-gsap');
+  document.getElementById('nav').classList.add('solid'); /* nothing tracks scrolling now, so the bar stays in its dark state */
+  document.querySelectorAll('.odo').forEach(function(o) {
+    var d = o.querySelector('.digits');
+    if (d) d.textContent = o.getAttribute('data-value');
+  });
+}
+</script>
+<script>
+/* ============ QUOTE FORM (demo: nothing is sent) ============ */
+/* In its own script so it always attaches, whatever happens to the animation code. */
+(function() {
+  var form = document.getElementById('quoteForm');
+  if (!form) return;
+  var err = document.getElementById('qfError');
+  var done = document.getElementById('qfDone');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var nameField = form.elements.namedItem('name');
+    var phoneField = form.elements.namedItem('phone');
+    var hasName = nameField.value.trim().length > 0;
+    var hasPhone = phoneField.value.replace(/\D/g, '').length >= 7;
+    nameField.setAttribute('aria-invalid', String(!hasName));
+    phoneField.setAttribute('aria-invalid', String(!hasPhone));
+    if (!hasName || !hasPhone) {
+      err.hidden = false;
+      (hasName ? phoneField : nameField).focus();
+      return;
+    }
+    err.hidden = true;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+  document.querySelectorAll('[data-job]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      var sel = document.getElementById('qfJob');
+      if (sel) sel.value = link.getAttribute('data-job');
+    });
+  });
+})();
+</script>
+<script>
+/* ============ PAINT BANDS (what we paint, under the hero; the towns, further down) ============ */
+/* In its own script, with no library, so the words still show and move if the animation code fails.
+   Rows drift in the direction their data-dir gives, and scrolling pushes them along and leans the type. */
+[].forEach.call(document.querySelectorAll('.paintband'), function(band) {
+  var rows = [].slice.call(band.querySelectorAll('.pb-track')).map(function(track) {
+    var group = track.firstElementChild;
+    track.appendChild(group.cloneNode(true));
+    track.appendChild(group.cloneNode(true));
+    return { track: track, group: group, dir: +track.getAttribute('data-dir') || -1, x: 0, w: 0 };
+  });
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; /* the towns stay put */
+  function measure() { rows.forEach(function(r) { r.w = r.group.offsetWidth; }); }
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  var lastY = window.scrollY, lastT = 0, lean = 0, running = false;
+  function frame(t) {
+    if (!running) return;
+    var dt = lastT ? Math.min((t - lastT) / 16.67, 3) : 1;
+    lastT = t;
+    var dy = Math.max(-90, Math.min(90, window.scrollY - lastY));
+    lastY = window.scrollY;
+    lean += (Math.max(-8, Math.min(8, dy * 0.3)) - lean) * (1 - Math.pow(0.86, dt)); /* eases back the same at any frame rate */
+    rows.forEach(function(r, i) {
+      if (!r.w) return;
+      r.x += r.dir * ((i ? 0.55 : 0.85) * dt + dy * 0.5);
+      r.x %= r.w;
+      if (r.x > 0) r.x -= r.w;
+      r.track.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,0,0) skewX(' + (-r.dir * lean).toFixed(2) + 'deg)';
+    });
+    requestAnimationFrame(frame);
+  }
+  function setRunning(on) {
+    if (on === running) return;
+    running = on;
+    if (on) { lastT = 0; lastY = window.scrollY; requestAnimationFrame(frame); }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries) { setRunning(entries[0].isIntersecting); }, { rootMargin: '120px 0px' }).observe(band);
+    /* Roll the coat on once, when about a third of the band is on screen. */
+    band.classList.add('pb-wait');
+    var rollOn = new IntersectionObserver(function(entries) {
+      if (!entries[0].isIntersecting) return;
+      band.classList.remove('pb-wait');
+      rollOn.disconnect();
+    }, { threshold: 0.35 });
+    rollOn.observe(band);
+  } else {
+    setRunning(true);
+  }
+});
+</script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
+var reduceMotion =!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /* ============ HERO CANVAS FRAME SCRUB ============ */
 var FRAME_COUNT = window.__FRAME_COUNT__ || 193; /* patched after ffmpeg extraction */
@@ -819,10 +1152,19 @@ for (var i = 1; i <= FRAME_COUNT; i++) {
 }
 setTimeout(hideLoader, 9000); /* absolute fallback */
 
+/* Where the house sits in every frame (all 193 share one camera position, 1280 x 720):
+   the roof peak is 68px down, and everything above row 60 is sky. */
+var ROOF_TOP = 68 / 720;
+var SKY_SAFE = 60 / 720;
+var navEl = document.getElementById('nav');
+var heroClear = 96; /* the roof must start below this line: the nav's lower edge plus breathing room */
+
 function resize() {
   var w = window.innerWidth, h = window.innerHeight;
   canvas.width = w; canvas.height = h;
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+  /* measured only at the top of the page, where the nav is at its tallest */
+  if (navEl && !navEl.classList.contains('solid')) heroClear = navEl.getBoundingClientRect().bottom + 14;
 }
 window.addEventListener('resize', function() { resize(); drawFrame(lastFrame); });
 resize();
@@ -835,7 +1177,19 @@ function drawFrame(idx) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   var r = Math.max(canvas.width / f.width, canvas.height / f.height);
   var w = f.width * r, h = f.height * r;
-  ctx.drawImage(f, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  var x = (canvas.width - w) / 2;
+  /* Centred, unless that would put the roof under the nav (wide, short windows crop the top of the
+     frame): then the frame slides down just far enough for the roof to clear it. */
+  var y = Math.round(Math.min(Math.max((canvas.height - h) / 2, heroClear - ROOF_TOP * h), SKY_SAFE * h));
+  ctx.drawImage(f, x, y, w, h);
+  if (y > 0) {
+    /* the frame now starts below the top of the window: continue its sky upward as a reflection */
+    ctx.save();
+    ctx.translate(0, y);
+    ctx.scale(1, -1);
+    ctx.drawImage(f, 0, 0, f.width, y / r, x, 0, w, y);
+    ctx.restore();
+  }
 }
 
 gsap.to({ frame: 0 }, {
@@ -885,25 +1239,56 @@ gsap.utils.toArray('.fade-up').forEach(function(el) {
 function initSlider(frame) {
   var clip = frame.querySelector('.ba-clip');
   var handle = frame.querySelector('.ba-handle');
-  var dragging = false;
+  var dragging = false, startX = null, pos = 50;
+  frame.tabIndex = 0;
+  frame.setAttribute('role', 'slider');
+  frame.setAttribute('aria-label', 'Before and after comparison. Use the left and right arrow keys to compare.');
+  frame.setAttribute('aria-valuemin', '0');
+  frame.setAttribute('aria-valuemax', '100');
   function set(p) {
     p = Math.max(2, Math.min(98, p));
+    pos = p;
     clip.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
     handle.style.left = p + '%';
+    frame.setAttribute('aria-valuenow', String(Math.round(p)));
+    frame.setAttribute('aria-valuetext', Math.round(p) + ' percent before, ' + Math.round(100 - p) + ' percent after');
   }
   set(50);
   function move(clientX) {
     var r = frame.getBoundingClientRect();
     set((clientX - r.left) / r.width * 100);
   }
-  frame.addEventListener('pointerdown', function(e) { dragging = true; move(e.clientX); frame.setPointerCapture(e.pointerId); });
-  frame.addEventListener('pointermove', function(e) { if (dragging) move(e.clientX); });
-  frame.addEventListener('pointerup', function() { dragging = false; });
-  frame.addEventListener('pointercancel', function() { dragging = false; });
+  /* Mouse: drag straight away. Touch: wait for a sideways move, so scrolling past does not shift the slider. */
+  frame.addEventListener('pointerdown', function(e) {
+    if (e.pointerType === 'mouse') { dragging = true; move(e.clientX); try { frame.setPointerCapture(e.pointerId); } catch (err) {} }
+    else { startX = e.clientX; }
+  });
+  frame.addEventListener('pointermove', function(e) {
+    if (!dragging && startX !== null && Math.abs(e.clientX - startX) > 6) {
+      dragging = true;
+      try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    if (dragging) move(e.clientX);
+  });
+  frame.addEventListener('pointerup', function(e) {
+    if (!dragging && startX !== null) move(e.clientX); /* a tap moves the handle to the tap */
+    dragging = false; startX = null;
+  });
+  frame.addEventListener('pointercancel', function() { dragging = false; startX = null; });
+  frame.addEventListener('keydown', function(e) {
+    var step = e.shiftKey ? 20 : 5;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(pos - step);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(pos + step);
+    else if (e.key === 'Home') set(0);
+    else if (e.key === 'End') set(100);
+    else return;
+    e.preventDefault();
+  });
   /* gentle auto-tease until first interaction */
   ScrollTrigger.create({
     trigger: frame, start: 'top 70%', once: true,
     onEnter: function() {
+      if (reduceMotion) return;
       gsap.to({ p: 50 }, { p: 62, duration: 1.2, ease: 'power2.inOut', yoyo: true, repeat: 1, onUpdate: function() { if (!dragging) set(this.targets()[0].p); } });
     }
   });
@@ -991,28 +1376,6 @@ document.querySelectorAll('.svc-card').forEach(function(card) {
   card.addEventListener('mouseleave', function() { card.style.transform = ''; });
 });
 
-/* ============ KINETIC MARQUEE ============ */
-var cities = ['Naramata', 'Penticton', 'Summerland', 'Peachland', 'Kaleden', 'Vancouver', 'Surrey', 'Langley', 'Abbotsford', 'Chilliwack', 'Burnaby', 'Coquitlam', 'Richmond'];
-var mc = document.getElementById('marqueeContent');
-var brushSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.6 14.2 19 13a7 7 0 0 0-9-9l-1.2 1.4"/></svg>';
-mc.innerHTML = cities.map(function(c) { return '<span>' + c + '</span>' + brushSvg; }).join('');
-var track = document.getElementById('marqueeTrack');
-track.appendChild(mc.cloneNode(true));
-track.appendChild(mc.cloneNode(true));
-var mqX = 0, mqVel = 0;
-ScrollTrigger.create({
-  trigger: '#marquee', start: 'top bottom', end: 'bottom top',
-  onUpdate: function(self) { mqVel = self.getVelocity() * 0.00012; }
-});
-(function mqLoop() {
-  var w = mc.offsetWidth;
-  mqX -= (0.8 + Math.min(Math.abs(mqVel), 4)) ;
-  if (w > 0 && -mqX >= w) mqX += w;
-  track.style.transform = 'translateX(' + mqX + 'px)';
-  mqVel *= 0.94;
-  requestAnimationFrame(mqLoop);
-})();
-
 /* ============ MAGNETIC BUTTONS ============ */
 document.querySelectorAll('.magnetic').forEach(function(btn) {
   btn.addEventListener('mousemove', function(e) {
@@ -1023,35 +1386,6 @@ document.querySelectorAll('.magnetic').forEach(function(btn) {
   btn.addEventListener('mouseleave', function() { btn.style.transform = 'translate(0,0)'; });
 });
 
-/* ============ QUOTE FORM (demo: nothing is sent) ============ */
-(function() {
-  var form = document.getElementById('quoteForm');
-  if (!form) return;
-  var err = document.getElementById('qfError');
-  var done = document.getElementById('qfDone');
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    var nameField = form.elements.namedItem('name');
-    var phoneField = form.elements.namedItem('phone');
-    var hasName = nameField.value.trim().length > 0;
-    var hasPhone = phoneField.value.replace(/\D/g, '').length >= 7;
-    if (!hasName || !hasPhone) {
-      err.hidden = false;
-      (hasName ? phoneField : nameField).focus();
-      return;
-    }
-    err.hidden = true;
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-  });
-  document.querySelectorAll('[data-job]').forEach(function(link) {
-    link.addEventListener('click', function() {
-      var sel = document.getElementById('qfJob');
-      if (sel) sel.value = link.getAttribute('data-job');
-    });
-  });
-})();
 </script>
 </body>
 </html>
