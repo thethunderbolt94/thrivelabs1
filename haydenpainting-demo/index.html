@@ -463,6 +463,8 @@ footer a:hover { color: var(--text); }
   font-size: 13.5px; color: #e4ded8; margin-top: 16px; display: inline-block;
   background: rgba(12, 10, 8, 0.7); padding: 5px 14px; backdrop-filter: blur(4px); border-radius: 3px;
 }
+.hero-note { text-wrap: balance; } /* on a phone the two sentences share two even lines */
+.hero-note .nb { white-space: nowrap; }
 @media (max-width: 720px) { .hero-eyebrow { font-size: 11px; letter-spacing: 2.5px; } }
 .btn-ghost svg { flex: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; }
@@ -610,7 +612,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
           Call 250.460.1024
         </a>
       </div>
-      <span class="hero-note">Also in Summerland and Peachland<span class="wide-only"> &middot; </span><br class="narrow-only">Plus a crew in Vancouver</span>
+      <span class="hero-note">Plus Summerland and Peachland<span class="wide-only"> &middot; </span><span class="narrow-only">. </span>Also serving <span class="nb">Greater Vancouver</span> and <span class="nb">the Lower Mainland</span></span>
     </div>
     <span class="scroll-hint">
       Scroll to repaint
@@ -707,7 +709,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hot); ou
         <div class="eyebrow fade-up">About us</div>
         <h2 class="fade-up">Family owned and operated since 2005.</h2>
         <p class="lede fade-up">Hayden Painting is a family business. Ryan and his wife run it together.</p>
-        <p class="lede fade-up">We&rsquo;re based in Naramata and paint in Penticton, Summerland and Peachland. We have a crew in the Lower Mainland too, painting from Vancouver to Abbotsford.</p>
+        <p class="lede fade-up">We&rsquo;re based in Naramata and paint in Penticton, Summerland and Peachland. We also serve Greater Vancouver and the Lower Mainland, out to Abbotsford.</p>
         <p class="lede fade-up">We&rsquo;re busy all year, not only in summer, and we work around you: tight timelines, evenings and weekends. Most of our work comes from referrals and satisfied customers.</p>
         <div class="placeholder-note fade-up">
           <b>Placeholder</b>
