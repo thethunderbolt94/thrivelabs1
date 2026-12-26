@@ -45,7 +45,16 @@ export function createPager(options) {
   }
 
   // ── frame update: returns true while anything is still moving ──
+  // How long this device is really taking per frame (wall clock, not the clamped dt callers pass in). The wheel
+  // handler needs it: on a struggling computer wheel events arrive at most once per frame, so the spacing that
+  // means "the gesture paused" has to stretch with the frame time.
+  let fLast = 0, frameMs = 0;
   function update(dt) {
+    const fNow = performance.now(), fGap = fLast ? fNow - fLast : 1e9;
+    if (fGap >= 4) {                                               // a page may call update() several times in one frame: count the frame once
+      fLast = fNow;
+      frameMs = fGap < 1500 ? Math.max(fGap, frameMs * 0.9) : frameMs * 0.5;   // a longer gap means the loop was asleep, not slow
+    }
     dt = Math.min(Math.max(dt, 0), 0.05);
     if (dt === 0) return drag !== null || pos !== target;
     const before = pos;
@@ -117,7 +126,8 @@ export function createPager(options) {
     // Use the time the input happened, not the time this handler got to run: on a busy device the page can stall for
     // longer than the pause limit, and the tail of one flick would then look like a fresh push.
     const now = e.timeStamp || performance.now(), a = Math.abs(d);
-    if (now - wLast > 170) { wLock = false; wAcc = 0; }            // a pause ends the gesture
+    const pause = Math.min(900, Math.max(170, frameMs * 4));       // 170 ms normally; longer when frames themselves are slow
+    if (now - wLast > pause) { wLock = false; wAcc = 0; }          // a pause ends the gesture
     wLast = now;
     if (wLock) {                                                   // riding the tail of a flick that already moved one
       wLow = Math.min(wLow, a);
