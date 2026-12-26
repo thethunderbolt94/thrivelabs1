@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1ece4">
+<title>Our work · Thrive Labs</title>
+<meta name="description" content="Websites, apps and AI agents, built for small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%23f4f1ec'/%3E%3Cpath d='M38 18 L58 24 L62 42 L48 60 L24 56 L18 34 Z' fill='%23FFB020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap">
+<!--
+  DAYLIGHT. Thick panes of glass float in a sunlit atrium; each one carries a site, and the sun throws that site's colours
+  on the floor like a stained-glass window.
+  Techniques: ray-marched glass slabs (true bevels, refraction, thin-film edge, travelling streak) with per-pane lens blur
+              from the same ray; one procedural room shader (arches, leaf shadow, shafts, contact shadows, stained light);
+              spring-driven poses through a shift lens; a look down the page inside the glass on hover.
+  Palette:    porcelain #f4f1ec, shadow greys, ink #14120f, the iridescent edge, one thread of amber #FFB020.
+  Type:       Familjen Grotesk, tight, with Newsreader italic as the single accent.
+-->
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../shared/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="mark" href="https://thrivelabs.ca/">Thrive Labs</a>
+  <p>Websites, apps and AI agents, built for small businesses.</p>
+</header>
+<div id="tip" aria-hidden="true">
+  <p class="tipTop"><b id="tipName"></b><em id="tipKind"></em></p>
+  <p id="tipLine"></p>
+  <span id="tipDo"></span>
+</div>
+<main>
+<section id="pfCard" aria-label="Project in front" data-pager-surface>
+  <div id="track" aria-hidden="true"><i></i></div>
+  <div id="pfText" aria-live="polite">
+    <p class="kind"><em id="pfKind"></em><span id="pfSector"></span></p>
+    <h1 id="pfName"></h1>
+    <p id="pfMeta"></p>
+    <p id="pfBlurb"></p>
+  </div>
+  <div class="row">
+    <button id="pfPrev" aria-label="Back to the previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+    <a id="pfOpen" target="_blank" rel="noopener"><span id="pfOpenText">Open site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+    <button id="pfNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+</section>
+<nav id="pfList" aria-label="All projects"></nav>
+</main>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

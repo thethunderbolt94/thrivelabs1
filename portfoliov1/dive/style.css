@@ -1,0 +1,96 @@
+:root { --space: #05060b; --acc: #d8452f; --amber: #FFB020; --pad: 16px; --count: 110px;
+  --display: "League Gothic", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --mono: "Martian Mono", ui-monospace, Menlo, monospace;
+  --text: "Sofia Sans Semi Condensed", "Avenir Next Condensed", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--space); color: #fff; font: 400 17px/1.36 var(--text);
+  touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+p, h1 { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* header */
+#top { position: fixed; z-index: 6; top: env(safe-area-inset-top); left: calc(var(--pad) + env(safe-area-inset-left)); right: var(--pad); display: flex; align-items: center; gap: 22px; height: 52px; pointer-events: none; }
+.mark { pointer-events: auto; font: 400 23px/44px var(--display); letter-spacing: .035em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.line { font-size: 15px; color: #aab2c6; display: none; }
+
+/* the stop counter: its size and place are set by the layout, its motion by the flight */
+#count { position: fixed; z-index: 5; left: 0; top: 0; pointer-events: none; font: 400 var(--count)/.78 var(--display); transform-origin: 0 0; will-change: transform, opacity; white-space: nowrap; }
+#countNow { display: inline-block; letter-spacing: -.01em; }
+#countAll { font-size: .3em; line-height: 1; margin-left: .18em; color: #98a1b8; letter-spacing: .03em; }
+
+/* names of the windows ahead */
+#ahead div { position: fixed; z-index: 3; left: 0; top: 0; pointer-events: none; white-space: nowrap; will-change: transform, opacity; font: 600 15px/1.15 var(--text); text-shadow: 0 0 10px var(--space), 0 0 3px var(--space); }
+#ahead div span { display: block; margin-top: 2px; font: 400 11px/1.2 var(--mono); font-stretch: 75%; color: #b3bbcd; }
+
+html:not(.side) #ahead div { font-size: 16px; } html:not(.side) #ahead div span { font: 400 13px/1.2 var(--text); }
+
+/* the hover note above the front window */
+#tag { position: fixed; z-index: 5; left: 0; top: 0; width: 330px; pointer-events: none; opacity: 0; transition: opacity .18s; }
+#tag.on { opacity: 1; }
+#tagName { font: 400 40px/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+#tagKind { margin-left: 12px; font: 500 12px/1 var(--mono); font-stretch: 75%; color: #fff; padding: 5px 8px 4px; border: 1px solid var(--acc); border-radius: 3px; vertical-align: 7px; }
+#tagLine { margin-top: 6px; color: #d9deea; font-size: 17px; line-height: 1.3; text-wrap: balance; }
+
+/* the card */
+#pfCard { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; padding: 14px var(--pad) calc(14px + env(safe-area-inset-bottom)); }
+#pfCard::before { content: ""; position: absolute; z-index: -1; inset: -10px 0 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(5 6 11 / .66) 46px, rgb(5 6 11 / .92)); }
+#gauge { display: flex; gap: 5px; margin-bottom: 14px; }
+#gauge i { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .18); overflow: hidden; }
+#gauge i::after { content: ""; display: block; height: 100%; background: var(--acc); transform: scaleX(var(--v, 0)); transform-origin: 0 50%; }
+#pfKind { display: flex; align-items: baseline; gap: 8px; font: 400 15px/1.3 var(--text); white-space: nowrap; }
+#pfKind i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 12px 1px var(--acc); flex: none; }
+#kindLabel { font-weight: 600; }
+#sector { color: #b1b9cc; overflow: hidden; text-overflow: ellipsis; }
+#pfName { font: 400 50px/.95 var(--display); letter-spacing: .004em; text-transform: uppercase; margin: 8px 0 6px; white-space: nowrap; }
+#pfBlurb { color: #d5dae7; text-wrap: pretty; }
+.row { display: flex; gap: 8px; margin-top: 14px; }
+.row button, .row a { min-height: 52px; min-width: 78px; padding: 0 16px; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
+  font: 600 17px/1 var(--text); color: #fff; background: rgb(35 38 51 / .86); border: 0; text-decoration: none; transition: background .16s, transform .16s, color .16s; }
+.row a { flex: 1; background: #fff; color: #07080e; }
+.row a svg { width: 13px; height: 13px; }
+.row button:disabled { color: rgb(255 255 255 / .38); background: rgb(24 26 36 / .7); cursor: default; }
+.row button:active:not(:disabled), .row a:active { transform: scale(.96); }
+html.end .row a { background: var(--amber); }
+@media (hover: hover) { .row button:hover:not(:disabled) { background: rgb(66 71 92 / .95); } .row a:hover { background: var(--acc); color: #fff; } html.end .row a:hover { background: #ffc658; color: #07080e; } }
+
+/* new words come out of the distance, the way the windows do */
+@keyframes arrive { from { opacity: 0; transform: scale(.72); filter: blur(5px); } }
+#words.new > * { animation: arrive .52s cubic-bezier(.16,.9,.24,1) backwards; transform-origin: 0 100%; }
+#words.new > :nth-child(2) { animation-delay: .05s; } #words.new > :nth-child(3) { animation-delay: .1s; }
+
+@media (max-width: 374px) { #pfKind { font-size: 14px; gap: 7px; } }
+@media (min-width: 421px) and (max-width: 700px) { #pfName { font-size: 56px; } #pfBlurb { font-size: 18px; } }
+
+/* side by side: desktop, and a phone held sideways */
+html.side #pfCard { right: auto; width: var(--col); left: var(--colx); bottom: var(--colb); padding: 0; }
+html.side #pfCard::before { position: fixed; inset: 0 auto 0 0; width: calc(var(--colx) + var(--col) + 22px); background: linear-gradient(to right, rgb(5 6 11 / .9) 30%, rgb(5 6 11 / .72) 65%, transparent); }
+html.side #pfName { font-size: min(8.3vw, 13.4vh, 150px); line-height: .88; white-space: pre; margin: 16px 0 14px -.02em; }
+html.side #pfBlurb { font-size: clamp(16px, 1.4vw, 20px); }
+html.side #gauge { margin-bottom: 20px; }
+@media (min-width: 1000px) { :root { --pad: 56px; } #top { height: 84px; } .mark { font-size: 28px; } .line { display: block; } .row { margin-top: 26px; } #pfKind { font-size: clamp(14px, 1.2vw, 17px); } #ahead div { font-size: 17px; } #ahead div span { font-size: 12px; } }
+@media (max-height: 460px) { html.side #pfName { font-size: 44px; white-space: normal; margin: 8px 0 4px; } html.side #gauge { margin-bottom: 12px; } #top { height: 46px; } html.side #pfBlurb { font-size: 16px; line-height: 1.28; } html.side #pfKind { font-size: 14px; gap: 7px; } .row { margin-top: 12px; } .row button, .row a { min-height: 46px; min-width: 66px; padding: 0 10px; } }
+@media (max-width: 420px) and (max-height: 620px) { #pfName { font-size: 40px; margin: 5px 0 3px; } #pfBlurb { font-size: 16px; line-height: 1.28; } #gauge { margin-bottom: 10px; } .row { margin-top: 10px; } .row button, .row a { min-height: 48px; } #pfCard { padding-top: 10px; padding-bottom: 10px; } #top { height: 44px; } }
+
+/* first second */
+#boot { position: fixed; z-index: 6; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .3s; }
+#boot i { width: min(44vw, 260px); height: 2px; background: linear-gradient(90deg, #fff, #fff) no-repeat 0 0 / var(--load, 8%) 100% rgb(255 255 255 / .15); transition: background-size .3s; }
+html.ready #boot { opacity: 0; }
+#count, #pfCard, #ahead { transition: opacity .5s; }
+html:not(.ready) :is(#count, #ahead) { opacity: 0 !important; }
+
+/* the plain list: hidden while the scene works, the whole page when it cannot */
+#pfList { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html.flat, html.flat body { overflow: auto; height: auto; touch-action: auto; user-select: auto; -webkit-user-select: auto; }
+html.flat :is(#gl, #pfCard, #count, #ahead, #tag, #boot) { display: none; }
+html.flat #top { position: static; padding: 0 var(--pad); }
+html.flat #pfList { position: static; width: auto; height: auto; clip-path: none; white-space: normal; display: grid; gap: 34px 26px; padding: 18px max(var(--pad), 4vw) 80px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+html.flat #pfList a { text-decoration: none; display: block; }
+html.flat #pfList img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 14px; }
+html.flat #pfList b { font: 400 40px/1 var(--display); text-transform: uppercase; display: block; }
+html.flat #pfList span { font: 500 12px/1 var(--mono); display: block; margin: 8px 0; color: #ffcb6b; }
+html.flat #pfList em { font-style: normal; color: #d5dae7; }
+@media (prefers-reduced-motion: reduce) { #words.new > * { animation: none; } }

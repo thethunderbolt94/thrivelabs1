@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05060b">
+<title>Our work · Thrive Labs</title>
+<meta name="description" content="Websites, apps and AI agents, built for small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M38 18 L58 24 L62 42 L48 60 L24 56 L18 34 Z' fill='%23FFB020'/%3E%3C/svg%3E">
+<!--
+  THROUGH. You do not scroll past the work, you fly through it.
+  Concept     six windows and a doorway hang one behind another in deep space; moving on means flying into the one in front.
+  Techniques  1 warp shader: the front window is ray-cast full screen, zoom-blurred, then pulled out into tunnel walls made of its
+                own pixels, and torn open from the middle to show the next one
+              2 light threads: points at rest, long streaks in flight, coloured from where you are and where you are going
+              3 depth stack: the next three windows glow in the distance, joined by rails, and can be tapped
+              4 type you fly between: the next name, one letter per depth, with echoes; a big stop counter
+              5 lens: bloom from each picture's own mip chain (one sample), vignette, grain, bank and field-of-view kick
+  Palette     #05060b space, white, each project's accent as light. Amber only at the last stop and for focus.
+  Type        League Gothic (names, counter), Martian Mono (data), Sofia Sans Semi Condensed (sentences)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Martian+Mono:wdth,wght@75,400..600&family=Sofia+Sans+Semi+Condensed:wght@400;600&display=swap">
+<link rel="modulepreload" href="../shared/vendor/three.module.min.js">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../shared/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="mark" href="https://thrivelabs.ca/">Thrive Labs</a>
+  <p class="line">Websites, apps and AI agents, built for small businesses.</p>
+</header>
+
+<div id="count" aria-hidden="true"><span id="countNow">1</span><span id="countAll">/7</span></div>
+<div id="ahead" aria-hidden="true"></div>
+<div id="tag" aria-hidden="true"><b id="tagName"></b><span id="tagKind"></span><p id="tagLine"></p></div>
+
+<section id="pfCard" aria-live="polite" aria-label="Project in front">
+  <div id="gauge" aria-hidden="true"></div>
+  <div id="words">
+    <p id="pfKind"><i></i><b id="kindLabel"></b><span id="sector"></span></p>
+    <h1 id="pfName"></h1>
+    <p id="pfBlurb"></p>
+  </div>
+  <div class="row">
+    <button id="pfPrev" type="button">Back</button>
+    <a id="pfOpen" target="_blank" rel="noopener" href="https://www.thompsonpainting.ca/"></a>
+    <button id="pfNext" type="button">Next</button>
+  </div>
+</section>
+
+<!-- a plain list of the work: for screen readers, search engines and anyone without WebGL -->
+<nav id="pfList" aria-label="All projects">
+  <a data-id="thompson" href="https://www.thompsonpainting.ca/"><b>Thompson Painting</b> <span>Client site</span> <em>A family painting company’s story, rebuilt around its own job photos.</em></a>
+  <a data-id="vahan" href="https://vahanbedros.com/"><b>Vahan Bedros</b> <span>Client site</span> <em>A coach’s brand site, built to be found by people, Google and AI assistants.</em></a>
+  <a data-id="pocketchief" href="https://pocketchief.app/"><b>Pocket Chief</b> <span>Our product</span> <em>One voice note in. A LinkedIn post in your own voice out, published when you approve.</em></a>
+  <a data-id="nats" href="https://thrivelabs.ca/natsnursery-demo/"><b>NATS Nursery</b> <span>Concept build</span> <em>A proposed site for a wholesale native-plant grower. A concept, not commissioned work.</em></a>
+  <a data-id="younme" href="https://thrivelabs.ca/younme-demo/"><b>You N Me’ Café</b> <span>Concept build</span> <em>A proposed site that opens on one line: order a coffee. A concept, not commissioned work.</em></a>
+  <a data-id="hunter" href="https://thrivelabs.ca/hunterexpress-demo/"><b>Hunter Express</b> <span>Concept build</span> <em>A proposed site for a cross-border truckload carrier. A concept, not commissioned work.</em></a>
+  <a data-id="cta" href="https://thrivelabs.ca/#contact"><b>Your project</b> <span>Open slot</span> <em>Tell us what you’re building. We reply within 24 hours.</em></a>
+</nav>
+
+<div id="boot" aria-hidden="true"><i></i></div>
+<noscript><style>#gl,#pfCard,#count,#boot{display:none}#pfList{all:revert;padding:80px 20px}#pfList a{display:block;margin:0 0 20px;color:#fff}html,body{overflow:auto;height:auto}</style></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

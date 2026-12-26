@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050506">
+<title>Work · Thrive Labs</title>
+<meta name="description" content="Websites, apps and AI agents, built for small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050506'/%3E%3Crect x='21' y='10' width='22' height='34' fill='%23efe9dc'/%3E%3Cpath d='M21 47h22l5 9H16z' fill='%23efe9dc' opacity='.35'/%3E%3C/svg%3E">
+<!--
+  THE NIGHT GALLERY
+  A dark showroom after closing time. The screens are the only light in the room.
+  Techniques: planar mirror floor with wet and dry stone, ripples and speed smear · a live light atlas (the room is
+  lit by whatever is on the screen right now) · haze shafts · a level view camera on a dolly with a focus pull ·
+  screens that browse their own site · numerals lettered on the back wall.
+  Palette: near-black, graphite, bone. Every other colour comes from the work.
+  Type: Bodoni Moda for the room, Familjen Grotesk for the labels.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<style>
+  :root { --bone: #efe9dc; --dim: #cbc6ba; --line: rgba(239, 233, 220, .22); --ink: #050506; --pad: 20px; --serif: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; --sans: "Familjen Grotesk", "Avenir Next", "Helvetica Neue", sans-serif;
+    --top: env(safe-area-inset-top, 0px); --bot: env(safe-area-inset-bottom, 0px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--bone); font: 400 15px/1.45 var(--sans);
+    touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; }
+  .on #gl { opacity: 1; }
+  /* the floor falls into shadow towards the viewer, which is where the label is read */
+  #shade { position: fixed; inset: var(--foot, 70%) 0 0; pointer-events: none; background: linear-gradient(to bottom, rgba(5,5,6,0), rgba(5,5,6,.10) 6%, rgba(5,5,6,.60) 27%, rgba(5,5,6,.80) 80%); }
+
+  header { position: fixed; z-index: 3; top: 0; left: 0; right: 0; padding: calc(8px + var(--top)) var(--pad) 0; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  header a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; font: 500 21px/1 var(--serif); letter-spacing: -.01em; text-decoration: none; }
+  header p { display: flex; gap: 28px; margin: 0; font-size: 13px; color: var(--dim); text-align: right; }
+
+  #pfCard { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) calc(18px + var(--bot)); pointer-events: none; }
+  #pfCard a, #pfCard button { pointer-events: auto; }
+  #pfKind { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.3; color: var(--dim); white-space: nowrap; }
+  #pfKind b { font-weight: 600; color: var(--bone); border: 1px solid var(--line); padding: 3px 8px 4px; }
+  #pfKind span { overflow: hidden; text-overflow: ellipsis; }
+  #pfName { margin: 8px 0 5px; font: 500 34px/1.04 var(--serif); letter-spacing: -.022em; font-optical-sizing: none; font-variation-settings: "opsz" 20; }
+  #pfBlurb { margin: 0 0 14px; font-size: 14.5px; line-height: 1.42; color: #cfcabf; min-height: 2.84em; text-wrap: pretty; }
+  .row { display: flex; gap: 8px; }
+  .row > * { min-height: 52px; min-width: 56px; border-radius: 0; font: 600 16px/1 var(--sans); display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .15s; }
+  .row button { background: rgba(5,5,6,.62); color: var(--bone); border: 1px solid var(--line); padding: 0; }
+  .row button:disabled { opacity: .32; cursor: default; }
+  .row a { flex: 1; background: var(--bone); color: #0b0a08; text-decoration: none; }
+  .row > *:active { transform: scale(.975); }
+  .row svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .row .word { display: none; }
+  :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+  @media (hover: hover) { .row a:hover { background: #fff; } .row button:not(:disabled):hover { border-color: var(--bone); } }
+
+  .swap { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .swap:nth-child(2) { animation-delay: .05s; } .swap:nth-child(3) { animation-delay: .1s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+  /* the label that appears above a slab under the mouse */
+  #tip { position: fixed; z-index: 4; left: 0; top: 0; width: 460px; padding: 0 0 16px; pointer-events: none; opacity: 0; transition: opacity .28s; }
+  #tip.show { opacity: 1; }
+  #tip div { transform: translateY(10px); transition: transform .45s cubic-bezier(.2,.7,.2,1); background: rgba(5,5,6,.88); padding: 13px 16px 14px; border-bottom: 1px solid var(--bone); }
+  #tip.show div { transform: none; }
+  #tip strong { font: 500 25px/1.1 var(--serif); letter-spacing: -.015em; }
+  #tip em { font-style: normal; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); padding: 2px 7px 3px; margin-left: 10px; vertical-align: 4px; }
+  #tip p { margin: 5px 0 0; font-size: 14px; line-height: 1.4; color: #cfcabf; }
+
+  /* first second: the doors are open, the lights are not on yet */
+  #boot { position: fixed; z-index: 2; inset: 0; pointer-events: none; transition: opacity .8s; }
+  #boot::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(300px, 62vw); height: 1px; background: linear-gradient(90deg, transparent, var(--bone), transparent); transform: translateX(-50%) scaleX(.12); animation: door 1.5s ease-in-out infinite alternate; }
+  @keyframes door { to { transform: translateX(-50%) scaleX(1); } }
+  .ready #boot { opacity: 0; } .ready #boot::before { animation-play-state: paused; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 599px) { header p { font-size: 13px; } header .long { display: none; } }
+  @media (max-width: 599px) and (max-height: 620px) {
+    #pfName { font-size: 27px; margin: 6px 0 3px; } #pfBlurb { font-size: 13.5px; margin-bottom: 10px; } .row > * { min-height: 48px; } #pfCard { padding-bottom: calc(12px + var(--bot)); }
+  }
+  /* desktop and tablets: the label runs along the foot of the room */
+  @media (min-width: 600px) and (min-height: 480px) {
+    :root { --pad: clamp(28px, 3.6vw, 60px); }
+    header { padding-top: 20px; } header a { font-size: 26px; } header p { font-size: 15px; }
+    #pfCard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; column-gap: clamp(28px, 4vw, 72px); align-items: end; padding-bottom: clamp(26px, 4.2vh, 44px); }
+    #pfKind { grid-column: 1; font-size: 14px; } #pfName { grid-column: 1; grid-row: 2; margin: 12px 0 0; font-size: clamp(38px, 4.3vw, 66px); line-height: .98; white-space: nowrap; font-variation-settings: "opsz" 36; }
+    #pfBlurb { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: 16.5px; max-width: 34em; min-height: 0; padding-bottom: 3px; }
+    .row { grid-column: 3; grid-row: 1 / 3; } .row a { flex: none; padding: 0 30px; } .row > * { min-height: 56px; }
+  }
+  @media (min-width: 600px) and (max-width: 999px) and (min-height: 480px) { #pfCard { grid-template-columns: 1fr auto; } #pfBlurb { grid-column: 1; grid-row: 3; margin-top: 12px; } .row { grid-column: 2; grid-row: 1 / 4; } }
+  /* a phone on its side: slab on the left, label on the right */
+  @media (min-width: 560px) and (max-height: 479px) {
+    :root { --pad: 24px; }
+    header .long { display: none; }
+    #pfCard { left: auto; right: env(safe-area-inset-right, 0px); width: 318px; bottom: 0; padding: 0 24px calc(16px + var(--bot)) 0; }
+    #pfKind { flex-wrap: wrap; white-space: normal; gap: 6px 10px; } #pfName { font-size: 32px; }
+    #shade { inset: 0 0 0 auto; width: 480px; height: auto; background: linear-gradient(to right, rgba(5,5,6,0), rgba(5,5,6,.86) 42%); }
+  }
+
+  /* no WebGL: the same work as a plain, well-set list */
+  .plain, .plain body { overflow: auto; height: auto; touch-action: auto; user-select: text; }
+  .plain #gl, .plain #shade, .plain #pfCard, .plain #tip, .plain #boot { display: none; }
+  .plain header { position: static; }
+  .plain #pfList { position: static; width: auto; height: auto; clip-path: none; white-space: normal; padding: 24px var(--pad) 60px; max-width: 900px; margin: 0 auto; display: block; }
+  .plain #pfList a { display: block; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--dim); }
+  .plain #pfList strong { display: block; font: 500 34px/1.1 var(--serif); color: var(--bone); margin-bottom: 6px; } .plain #pfList em { font-style: normal; color: var(--bone); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .swap, #boot::before { animation: none; } #gl, #boot, #tip, #tip div { transition: none; } }
+</style>
+<script type="importmap">{ "imports": { "three": "../shared/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<div id="boot"></div>
+<header><a href="https://thrivelabs.ca/">Thrive Labs</a><p><span class="long" id="line">Websites, apps and AI agents, built for small businesses.</span><span id="count" class="short"></span></p></header>
+<nav id="pfList" class="sr-only" aria-label="All projects"></nav>
+<section id="pfCard" aria-live="polite">
+  <p id="pfKind"></p>
+  <h1 id="pfName"></h1>
+  <p id="pfBlurb"></p>
+  <div class="row">
+    <button id="pfPrev" aria-label="Back to the previous project"><svg viewBox="0 0 20 20"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+    <a id="pfOpen" target="_blank" rel="noopener"><span id="pfOpenText">Open site</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+    <button id="pfNext" aria-label="Next project"><svg viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+  </div>
+</section>
+<div id="tip" aria-hidden="true"><div><strong></strong><em></em><p></p></div></div>
+<noscript><p style="position:fixed;top:40%;left:20px;right:20px">This page needs JavaScript. You can see our work at <a href="https://thrivelabs.ca/">thrivelabs.ca</a>.</p></noscript>
+
+<script type="module">
+import { PROJECTS, STUDIO } from '../shared/projects.js';
+import { createPager } from '../shared/pager.js';
+import { createGallery } from './gallery.js';
+
+const $ = (id) => document.getElementById(id), root = document.documentElement, N = PROJECTS.length;
+$('pfList').innerHTML = PROJECTS.map((p) => `<a href="${p.url}" tabindex="-1"><strong>${p.name}</strong><em>${p.kindLabel}</em> · ${p.sector}<br>${p.blurb}</a>`).join('');
+$('line').textContent = STUDIO.line;
+
+let gallery = null;
+const pager = createPager({
+  count: N, stiffness: 8.5,
+  onChange: (i, was) => { fillCard(i, true); if (gallery) gallery.approach(i, Math.sign(i - was)); },
+  onWake: () => gallery && gallery.wake(),
+  onTap: ({ x, y, touch }) => {
+    if (!gallery) return;
+    let i = gallery.pick(x, y);
+    if (i < 0 && touch) {                                        // a thumb beside the front slab means the one peeking in there
+      const r = gallery.rectOf(pager.active);
+      if (r && y > r.y && y < r.y + r.h) i = x < r.x ? pager.active - 1 : x > r.x + r.w ? pager.active + 1 : -1;
+    }
+    if (i === pager.active) $('pfOpen').click(); else if (i >= 0 && i < N) pager.goTo(i);
+  },
+});
+
+function fillCard(i, animate) {
+  const p = PROJECTS[i];
+  $('pfKind').innerHTML = `<b>${p.kindLabel}</b><span>${p.sector}</span>`;
+  $('pfName').textContent = p.name; $('pfBlurb').textContent = p.blurb;
+  $('pfOpen').href = p.url; $('pfOpenText').textContent = p.cta || 'Open site';
+  $('pfPrev').disabled = i === 0; $('pfNext').disabled = i === N - 1;
+  $('count').textContent = ` ${i + 1} of ${N}`;
+  if (animate) for (const id of ['pfKind', 'pfName', 'pfBlurb']) { const e = $(id); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }
+}
+$('pfPrev').addEventListener('click', () => pager.prev());
+$('pfNext').addEventListener('click', () => pager.next());
+fillCard(0);
+
+// where the front slab stands, in CSS pixels, for each kind of screen
+function layout() {
+  const w = innerWidth, h = innerHeight, card = $('pfCard').getBoundingClientRect();
+  let box, set = 'wide';
+  if (w < 600 && h > w) {                                        // a phone, upright
+    set = 'phone';
+    const roomy = h > 620, bottom = card.top - (roomy ? 26 : 18), bw = Math.round(w * 0.79), top = Math.max(roomy ? 118 : 88, bottom - bw * 1.5);
+    box = { x: (w - bw) / 2, y: top, w: bw, h: bottom - top };
+    box.num = { dx: 0, y: roomy ? 56 : 50, h: roomy ? 104 : 62 };
+  } else if (h < 480) {                                          // a phone on its side
+    const bh = h - 104, bw = Math.min(bh * 1.575, w * 0.52), hh = bw / 1.575;
+    box = { x: 36, y: 58 + (bh - hh) * 0.5, w: bw, h: hh }; box.num = { dx: bw * 0.28, y: box.y - 50, h: 82 };
+  } else {
+    const bottom = Math.min(card.top - 44, h * 0.785), top0 = Math.max(150, h * 0.205), bw = Math.min((bottom - top0) * 1.575, w * 0.60), bh = bw / 1.575, top = bottom - bh;
+    box = { x: (w - bw) / 2, y: top, w: bw, h: bh }; box.num = { dx: 0, y: top - 122, h: 196 };
+  }
+  gallery.place(box, set);
+  if (set !== 'side') root.style.setProperty('--foot', box.y + box.h + 'px');
+}
+
+const pf = window.__pf = { ready: false, pager, rectOf: (i) => gallery ? gallery.rectOf(i) : null, pick: (x, y) => gallery ? gallery.pick(x, y) : -1, get hover() { return gallery ? gallery.hover : -1; } };
+try {
+  gallery = createGallery({ canvas: $('gl'), pager, serif: '"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif',
+    onFirstImage: () => requestAnimationFrame(() => requestAnimationFrame(() => { pf.ready = true; root.classList.add('ready'); })) });
+} catch (e) { root.classList.add('plain'); document.querySelectorAll('#pfList a').forEach((a) => a.removeAttribute('tabindex')); }
+
+if (gallery) {
+  root.classList.add('on');
+  layout(); gallery.letter();
+  addEventListener('resize', layout);
+  Promise.all([document.fonts.load('500 40px "Bodoni Moda"', '0123456789Yourpject'), document.fonts.load('500 16px "Familjen Grotesk"')]).then(() => { layout(); gallery.letter(); }).catch(() => {});
+
+  // mouse: hover, hand cursor, the label above the slab, and a little parallax
+  const cv = $('gl'), tip = $('tip'); let mouse = null, tipFor = -1, tipH = 0, tipAt = '';
+  const look = (moving) => {                                     // while the room is moving the label waits: it would only chase the slab
+    const i = mouse && !moving ? gallery.pick(mouse.x, mouse.y) : -1; if (i !== gallery.hover) { gallery.hover = i; cv.style.cursor = i >= 0 ? 'pointer' : ''; tip.classList.toggle('show', i >= 0); }
+    if (i < 0) return;
+    if (i !== tipFor) { tipFor = i; const p = PROJECTS[i]; tip.querySelector('strong').textContent = p.name; tip.querySelector('em').textContent = p.kindLabel; tip.querySelector('p').textContent = p.blurb; tipH = tip.offsetHeight; }
+    const r = gallery.rectOf(i); if (!r) return;
+    const x = Math.min(innerWidth - 476, Math.max(16, r.x + r.w / 2 - 230)), y = Math.max(8, r.y - tipH), at = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    if (at !== tipAt) tip.style.transform = tipAt = at;
+  };
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mouse = e.target === cv ? { x: e.clientX, y: e.clientY } : null; gallery.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
+  document.addEventListener('pointerleave', () => { mouse = null; gallery.point(0, 0); });
+  gallery.onFrame = (moving) => { if (mouse || gallery.hover >= 0) look(moving); };
+}
+</script>
+</body>
+</html>
