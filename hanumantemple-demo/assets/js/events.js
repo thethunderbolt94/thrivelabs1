@@ -46,7 +46,7 @@
     photo: 'poster', picture: 'poster', image: 'poster', flyer: 'poster' };
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var TEMPLE_ADDRESS = 'Sri Yoga Hanuman Temple, #4, 13415 Comber Way, Surrey, BC V3W 5V8';
-  var WHATSAPP = 'https://chat.whatsapp.com/LIwqp2LYYLUKSenubdQ9kr';
+  var WHATSAPP = 'https://whatsapp.com/channel/0029VbAVSZd0lwgxDHMPMT0H';  // the temple's official channel (same as build.py)
   var PHONE = '+1 778-780-1914';
   var TEL = 'tel:+17787801914';
 
@@ -449,9 +449,9 @@
   function drawEmpty(doc, box, level) {
     var empty = el(doc, 'div', 'ev-empty');
     empty.appendChild(el(doc, level, 'display display--sm', 'No dates are listed just now.'));
-    empty.appendChild(el(doc, 'p', '', 'The weekly chanting carries on every Tuesday and Saturday at 6 pm. For a festival or pooja date, join the community or call the temple.'));
+    empty.appendChild(el(doc, 'p', '', 'The weekly chanting carries on every Tuesday and Saturday at 6 pm. For a festival or pooja date, follow the temple\'s WhatsApp channel or call the temple.'));
     var row = el(doc, 'div', 'btn-row');
-    row.appendChild(newTab(doc, 'btn btn--maroon', WHATSAPP, 'Join the WhatsApp community'));
+    row.appendChild(newTab(doc, 'btn btn--maroon', WHATSAPP, 'Follow the WhatsApp channel'));
     var tel = el(doc, 'a', 'btn btn--line', 'Call ' + PHONE);
     tel.href = TEL;
     row.appendChild(tel);

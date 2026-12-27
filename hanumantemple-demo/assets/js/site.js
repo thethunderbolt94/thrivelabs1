@@ -212,20 +212,23 @@
       current = mode;
     };
 
-    // Suggested amounts. Zeffy takes the amount on its own page, so the card says which amount to enter there.
+    // Suggested amounts, the same four as on the temple's Zeffy form. Zeffy reads ?amount= from its address, so its
+    // page opens with the chosen amount already picked. "Another amount" opens it as it is.
     var amounts = $$('[data-amts] input', card), go = $('[data-give-label]', card);
     var next = $('[data-give-next]', card), et = $('[data-give-et]', card);
-    var LAMP = { '21': 0.9, '51': 1, '108': 1.12, '251': 1.26 };
+    var LAMP = { '99': 0.9, '199': 1, '499': 1.12, '999': 1.26 };
+    var form = go ? go.parentNode.getAttribute('href') : '';
     var paintAmount = function (animate) {
       var picked = amounts.filter(function (r) { return r.checked; })[0];
       var v = picked ? picked.value : '';
       if (go) {
         go.textContent = v ? 'Give $' + v + ' every month' : 'Give Monthly on Zeffy';
         var btn = go.parentNode;
+        btn.setAttribute('href', v ? form + '?amount=' + v : form);
         btn.classList.remove('is-swap');
         if (animate) { void btn.offsetWidth; btn.classList.add('is-swap'); }
       }
-      if (next) next.textContent = v ? 'Zeffy, the temple\'s giving page, opens next. Type $' + v + ' in the box marked Other.' : 'You choose your amount on Zeffy, the temple\'s giving page.';
+      if (next) next.textContent = v ? 'Zeffy, the temple\'s giving page, opens with $' + v + ' a month already chosen.' : 'You choose your amount on Zeffy, the temple\'s giving page.';
       if (et) et.textContent = v ? 'Send $' + v + ' each month to' : 'Send your monthly gift to';
       card.style.setProperty('--lamp', String(LAMP[v] || 1));
     };
