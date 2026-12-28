@@ -195,14 +195,14 @@ function buildLeash() {
 <g transform="translate(${ex} ${ey}) scale(${col ? .74 : lw < 230 ? .9 : 1.12})"><g class="tag"><path d="M0-6v14" stroke="#2B1410" stroke-width="17"/><path d="M0-6v14" stroke="#D9DEE2" stroke-width="10"/><path d="M-9 20a11 11 0 1 0 18 0c-2-4-6-6-9-9-3 3-7 5-9 9z" fill="none" style="fill:none" stroke="#2B1410" stroke-width="9"/><path d="M-9 20a11 11 0 1 0 18 0c-2-4-6-6-9-9-3 3-7 5-9 9z" stroke="#D9DEE2" stroke-width="4"/><circle cx="0" cy="62" r="27" fill="#FFC149" stroke="#2B1410" stroke-width="4" style="fill:#FFC149"/><circle cx="0" cy="42" r="3.500" style="fill:#2B1410"/><svg x="-15" y="48" width="30" height="30" style="color:#2B1410"><use href="#i-paw"/></svg></g></g>`;
   walk.prepend(s); leash = $('mask path', s); tag = $('.tag', s); leashLen = leash.getTotalLength(); leash.style.strokeDasharray = leashLen; leash.style.strokeDashoffset = 0;
 }
-const bar = $('.bar'), dock = $('#dock'), cta = $('.hero-cta'), req = $('#desk'), sb = $('#suds-b'), sf = $('#suds-f'), ovals = $('.ovals'), dog = $('.dog');
+const bar = $('.bar'), dock = $('#dock'), cta = $('.hero-cta'), req = $('#desk'), sb = $('#suds-b'), sf = $('#suds-f'), ovals = $('.ovals'), dog = $('.dog'), live = $('.live');
 let queued = false;
 const prog = (el, from, to) => { const r = el.getBoundingClientRect(), h = innerHeight; return clamp((h * from - r.top) / (h * (from - to))); };
 function frame() {
   queued = false; const y = scrollY, h = innerHeight;
   bar.classList.toggle('stuck', y > 80);
   const rq = req.getBoundingClientRect();
-  dock.classList.toggle('off', cta.getBoundingClientRect().bottom > 0 || (rq.top < h * .8 && rq.bottom > h * .4));
+  dock.classList.toggle('off', cta.getBoundingClientRect().bottom > 0 || (rq.top < h * .8 && rq.bottom > h * .4) || live.getBoundingClientRect().top < h - 96);
   if (calm) return;
   if (y < h * 1.1) { ovals.style.translate = `0 ${y * .1}px`; dog.style.translate = `0 ${y * .06}px`; const k = clamp(y / h); sb.style.translate = `${-k * 22}px ${-k * 6}px`; sf.style.translate = `0 ${-k * 14}px`; }
   if (inView(lit)) { const p = prog(lit, .88, .3); litW.forEach((s, i) => s.style.setProperty('--o', clamp(.55 + (p * (litW.length + 6) - i) * .2, .55, 1).toFixed(2))); }

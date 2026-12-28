@@ -572,6 +572,13 @@ details[open] p{animation:up .35s var(--out)}
 .foot-b p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
 .foot-b a{padding:10px 0}
 .foot-b small{font-size:15px;color:#E3CFC2}
+/* a note from the builder, kept visibly apart from the spa's own footer */
+.live{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;margin-top:26px;padding:clamp(24px,2.6vw,36px) clamp(24px,3vw,44px);border-radius:var(--r);background:var(--paper);color:var(--ink)}
+.live-t{flex:1 1 320px;min-width:0}
+.live-k{font-weight:700;font-size:15px;line-height:1.3;color:var(--ink-3);margin-bottom:10px}
+.foot .live h2{font-size:clamp(27px,2.7vw,42px);line-height:1;color:var(--ink);margin-bottom:10px}
+.live-t p:last-child{font-size:19px;font-weight:600;text-wrap:balance}
+.live-cta{display:flex;flex-wrap:wrap;gap:16px}
 
 .dock{display:none}
 
@@ -806,6 +813,8 @@ details[open] p{animation:up .35s var(--out)}
   .foot-cta{flex-wrap:nowrap;gap:10px;margin:22px 0 34px}.foot-cta .btn{flex:1 1 auto;padding:0 10px;font-size:16px;min-height:54px;gap:.4em}.foot-cta .btn-gold .i{display:none}
   .foot-g{grid-template-columns:1fr 1fr;gap:18px 14px}.foot-g>:nth-child(4){grid-column:1/-1}.foot-g{font-size:16px}.foot-logo{display:none}.foot h2{margin-bottom:2px}
   .foot-b{flex-direction:column;margin-top:26px;padding-top:12px;gap:2px}
+  .js .foot{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .live{margin-top:18px;padding:22px 20px 26px;border-radius:26px;gap:18px}.live-t{flex-basis:100%}.live-cta{width:100%;flex-direction:column;gap:14px}.live-cta .btn{font-size:17px;padding:0 12px;min-height:54px}
   .dock{position:fixed;z-index:40;inset:auto 0 0;display:flex;gap:10px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));transition:transform .4s var(--out);background:linear-gradient(transparent,rgba(43,20,16,.28))}
   .dock .btn{min-height:54px;font-size:17px;padding:0 18px;box-shadow:0 8px 20px -6px rgba(43,20,16,.6)}
   .dock .btn-dark{flex:1;box-shadow:0 0 0 2.5px var(--gold),0 8px 20px -6px rgba(43,20,16,.6)}
@@ -821,6 +830,7 @@ details[open] p{animation:up .35s var(--out)}
   .c-extra{grid-template-columns:104px 1fr;gap:14px}.c-extra h3{font-size:26px}
   .addr>.i{width:40px;height:40px;right:12px;top:14px}.addr address{font-size:20px}.hours .pill{font-size:14px;padding-inline:12px}
   .foot-cta .btn{font-size:15px;padding:0 6px}.foot-cta .i{display:none}.foot-g h2{font-size:19px}
+  .live{padding-inline:16px}.live-cta .btn{font-size:15px;padding:0 6px}
   .c-nail .add{white-space:nowrap}.gal figcaption{font-size:14px}
 }
 @media(max-width:345px){.bar .pill b{display:none}}
