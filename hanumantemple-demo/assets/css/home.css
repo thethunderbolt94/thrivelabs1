@@ -363,14 +363,14 @@ html:not(.js) .today-band .pan, html:not(.js) .pan-day { display: none; }
 .today-band .today__note { margin-top: .55rem; font-size: .93rem; line-height: 1.45; color: var(--ink-soft); }
 
 /* Guruji and the spirit of seva (round 13) */
-/* A maroon band between Coming up (cream) and Ask for a seva (sandal). One small shrine in lamplight, the festival
-   murti in its flowers, in the same arch as the seva doorways below, and Guruji's way of seva beside it.
+/* A maroon band between Coming up (cream) and Ask for a seva (sandal). Guruji's portrait in lamplight,
+   in the same arch as the seva doorways below, and Guruji's way of seva beside it.
    Phones: the arch stands at the right and the words wrap round its dome, so the band stays short.
    Wider: the words and the arch side by side, centred, as the seva heading below is centred, and the arch
    stands on a gold step as each seva doorway does. */
 .guruji { isolation: isolate; overflow-x: clip; padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 7.5vw, 5.75rem); }
 .guruji__in { display: flow-root; }
-.guruji__arch { float: right; width: 6.4rem; margin: .35rem 0 .5rem 1rem; shape-outside: inset(0 round 50% 50% 0 0 / 33% 33% 0 0) border-box; shape-margin: .9rem; }
+.guruji__arch { float: right; width: clamp(6.4rem, 34vw, 9rem); margin: .35rem 0 .5rem 1rem; shape-outside: inset(0 round 50% 50% 0 0 / 33% 33% 0 0) border-box; shape-margin: .9rem; }
 /* the lamplight behind it: warm, never a grey shadow */
 .guruji__arch::before { content: ""; position: absolute; inset: -30% -60% -10%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(243, 182, 31, .36), rgba(243, 182, 31, 0) 72%); }
 .guruji__words > * + * { margin-top: 1rem; }
@@ -378,7 +378,7 @@ html:not(.js) .today-band .pan, html:not(.js) .pan-day { display: none; }
 .guruji__more .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (min-width: 48rem) {
   .guruji__in { display: grid; grid-template-columns: minmax(0, 34rem) auto; justify-content: center; align-items: center; column-gap: clamp(2.5rem, 6vw, 5.5rem); }
-  .guruji__arch { float: none; grid-column: 2; grid-row: 1; width: clamp(9.5rem, 14vw, 12.5rem); margin: 0 1.25rem 2px; shape-outside: none; }
+  .guruji__arch { float: none; grid-column: 2; grid-row: 1; width: clamp(12.5rem, 19vw, 16rem); margin: 0 1.25rem 2px; shape-outside: none; }
   .guruji__arch::after { content: ""; position: absolute; left: -1.25rem; right: -1.25rem; bottom: -2px; height: 2px; border-radius: 2px; background: var(--zari); }
   .guruji__words { grid-column: 1; grid-row: 1; }
 }
