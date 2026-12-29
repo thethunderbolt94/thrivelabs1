@@ -313,7 +313,7 @@ figcaption{font-weight:750}
 .arrows button{width:60px;height:60px;border:0;border-radius:18px;background:var(--ink);color:var(--cream);display:grid;place-items:center;transition:transform .2s var(--spring)}
 .arrows button:first-child .i{rotate:180deg}
 .arrows button:active{transform:scale(.9)}
-.gal{--c:clamp(150px,18vw,250px);display:flex;gap:clamp(18px,1.9vw,30px);overflow-x:auto;padding:38px max(var(--pad),calc((100vw - 1440px)/2 + var(--pad))) 42px;scrollbar-width:none;cursor:grab;background:radial-gradient(circle,rgba(43,70,0,.3) 0 2.6px,transparent 3.2px) 0 0/26px 26px,#A3D34C;box-shadow:inset 0 10px 0 #7FB02A,inset 0 -10px 0 #7FB02A;-webkit-user-select:none;user-select:none}
+.gal{--c:clamp(150px,18vw,250px);display:flex;gap:clamp(18px,1.9vw,30px);overflow-x:auto;overflow-y:hidden;padding:38px max(var(--pad),calc((100vw - 1440px)/2 + var(--pad))) 42px;scrollbar-width:none;cursor:grab;background:radial-gradient(circle,rgba(43,70,0,.3) 0 2.6px,transparent 3.2px) 0 0/26px 26px,#A3D34C;box-shadow:inset 0 10px 0 #7FB02A,inset 0 -10px 0 #7FB02A;-webkit-user-select:none;user-select:none}
 .gal::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
 .gal.drag{cursor:grabbing}
 .gal.drag img,.gal.drag a{pointer-events:none}
@@ -698,7 +698,7 @@ details[open] p{animation:up .35s var(--out)}
   .c-extra{grid-template-columns:128px 1fr;gap:18px;padding:16px 16px 18px}
   .ex-img{width:100%;aspect-ratio:1}
   .c-extra .card-b{align-self:center}
-  .c-extra .bub{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:5px 16px;gap:8px;scrollbar-width:none}.bub li{flex:none;font-size:15.5px;padding:9px 15px;white-space:nowrap}
+  .c-extra .bub{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin-inline:-16px;padding:5px 16px;gap:8px;scrollbar-width:none}.bub li{flex:none;font-size:15.5px;padding:9px 15px;white-space:nowrap}
   /* nervous */
   .nerv-top{display:block}
   .nerv-w{font-size:15.4vw;white-space:normal;line-height:.92}
@@ -711,7 +711,9 @@ details[open] p{animation:up .35s var(--out)}
   .ways span{width:46px;height:46px}.ways .i{width:25px;height:25px}
   .ways h3{font-size:17.5px}.ways p{font-size:15px;line-height:1.35}
   .lit-q{margin:40px 0 30px}
-  .rail{display:flex!important;columns:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  /* overflow-y:hidden on every sideways strip: with only overflow-x set, the other axis turns into "auto", and while cards
+     animate in the strip is a few px taller than its box, so an up or down swipe that starts on it moves the strip, not the page */
+  .rail{display:flex!important;columns:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
   .rail>figure{flex:none;width:80%;scroll-snap-align:start;margin-bottom:0}
   .nq .nq-photo{width:58%;height:auto;order:0;rotate:none}
   .nq-photo img{min-height:0;height:100%;position:absolute;inset:0}
