@@ -496,16 +496,21 @@ html:not(.js) .amts { display: none; }
 }
 
 /* ---------- expansion ---------- */
-.phases { display: grid; grid-template-columns: minmax(13.5rem, 3fr) minmax(0, 8fr); gap: 6px; margin-block: 2rem .4rem; }
-.phase { padding: 1.1rem 1.2rem 1.3rem; color: var(--malli); display: grid; gap: .3rem; align-content: start; min-height: 9.5rem; }
-.phase--1 { background: var(--kumkum); border-radius: 10px 2px 2px 10px; }
-.phase--2 { background: var(--arakku); border-radius: 2px 10px 10px 2px; }
+/* the expansion's phases, one row each: the sum at the left, what it is for at the right (stacked on phones) */
+.phases { list-style: none; padding: 0; display: grid; gap: 6px; margin-block: 2rem .4rem; }
+.phase { padding: 1.15rem 1.3rem 1.25rem; color: var(--malli); display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .5rem 1.4rem; align-items: center; border-radius: 3px; }
+.phase:first-child { border-radius: 10px 10px 3px 3px; }
+.phase:last-child { border-radius: 3px 3px 10px 10px; }
+.phase--1 { background: var(--kumkum); }
+.phase--2 { background: #911f1c; }
+.phase--3 { background: var(--arakku); }
+.phase__sum { display: grid; gap: .3rem; }
 .phase__n { font-stretch: 88%; font-weight: 600; color: var(--malli); }
 .phase__amt { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.15rem); line-height: 1; white-space: nowrap; }
-.phase__what { font-size: .95rem; line-height: 1.35; }
-/* a finished part of a phase, said in words on a light pill */
-.phase__done { justify-self: start; margin-top: .4rem; padding: .2rem .65rem; border-radius: 99px; background: var(--malli); color: var(--arakku-deep); font-size: .84rem; font-weight: 600; font-stretch: 90%; line-height: 1.3; }
-@media (max-width: 40rem) { .phases { grid-template-columns: 1fr; } .phase { min-height: 0; border-radius: 10px; } }
+.phase__what { font-size: 1.02rem; line-height: 1.35; text-wrap: balance; }
+/* where a phase stands, said in words on a light pill */
+.phase__done { display: inline-block; margin: .5rem .2rem 0 0; padding: .2rem .65rem; border-radius: 99px; background: var(--malli); color: var(--arakku-deep); font-size: .84rem; font-weight: 600; font-stretch: 90%; line-height: 1.3; }
+@media (max-width: 40rem) { .phase { grid-template-columns: minmax(0, 1fr); } .phase__sum { grid-auto-flow: column; justify-content: space-between; align-items: baseline; } }
 
 .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.6vw, 1.2rem); margin-top: clamp(2rem, 4vw, 3rem); }
 .tier { position: relative; display: grid; gap: .55rem; align-content: start; padding: 4.6rem 1.25rem 1.4rem; border-radius: 12px; background: var(--malli); box-shadow: inset 0 0 0 1px rgba(90, 13, 26, .2); }
@@ -887,8 +892,6 @@ html:not(.js) .amts { display: none; }
 .build__text > * + * { margin-top: 1.15rem; }
 .build .phases { margin: 0; }
 @media (max-width: 54rem) { .build { grid-template-columns: minmax(0, 1fr); } }
-/* between a tablet and a wide desktop the column beside the text is too narrow for two phases side by side: stack them */
-@media (min-width: 54.01rem) and (max-width: 66rem) { .build .phases { grid-template-columns: minmax(0, 1fr); } .build .phase { min-height: 0; border-radius: 10px; } }
 
 /* phones: sections sit a little closer, and the home page does not repeat the hours and address it has just shown */
 @media (max-width: 47.99rem) {
