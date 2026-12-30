@@ -4,8 +4,10 @@
 .aboutquote .pull--big::before { content: ""; display: block; width: 3.5rem; height: 4px; background: var(--manjal); margin: 0 auto 1.6rem; }
 
 .aboutpair { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.aboutwide { max-width: 64rem; margin-inline: auto; }
-@media (max-width: 40rem) { .aboutwide { aspect-ratio: 4/3 !important; } }
+/* Guruji beside the full sanctum: one height, his picture the narrower of the two */
+.aboutshots { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.25rem; max-width: 64rem; height: 25rem; margin-inline: auto; }
+.aboutshots .frame { min-height: 0; }
+@media (max-width: 60rem) { .aboutshots { grid-template-columns: 2fr 3fr; gap: .5rem; height: clamp(13rem, 52vw, 25rem); } }
 
 .aboutfuture { display: grid; gap: 1.75rem; max-width: 46rem; }
 .aboutfuture .lede { max-width: none; }
